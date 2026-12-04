@@ -471,12 +471,15 @@ async function exportTemplate(mk){
     }
     const added = [];
     sortedArticles().forEach(a => {
-      const full = normName(a.name), base = normName(baseName(a.name)), un = normUnit(a.unit);
+      const full = normName(a.name), base = normName(baseName(a.name)), un = normUnit(a.unit), old = normName(a.tpl);
       const own = Ls.find(x => normName(x.sh.name) === normName(a.grp));
       let hit = null;
       for (const x of [own, ...Ls].filter(Boolean)) {
         const cands = x.L.items.filter(it => !it.used && (normName(it.name) === full || normName(it.name) === base));
         if (cands.length) { hit = { x, it: cands.find(it => normName(it.name) === full && normUnit(it.unit) === un) || cands.find(it => normUnit(it.unit) === un) || cands[0] }; break; }
+        // Renamed in the app: use the product's old row and write the new name into it.
+        const ren = old && x.L.items.find(it => !it.used && (normName(it.name) === old || normName(it.name) === normName(baseName(a.tpl))));
+        if (ren) { hit = { x, it: ren }; setVal(x.sh.doc, "A"+ren.r, a.name); break; }
       }
       if (!hit) { // Product not in the template yet: add a row at the end of its sheet, in the style of the last product row.
         const x = own || Ls[Ls.length-1]; if (!x || !x.L.items.length) return;
@@ -996,7 +999,7 @@ function saveArticle(id){
   const name = $("#f_name").value.trim(); if (!name) return;
   const mv = $("#f_min").value.trim().replace(",", "."), min = mv === "" || isNaN(parseFloat(mv)) ? null : parseFloat(mv);
   const vals = { name, grp: $("#f_grp").value.trim(), cat: $("#f_cat").value.trim(), unit: $("#f_unit").value.trim(), nr: $("#f_nr").value.trim(), min };
-  if (id) Object.assign(S.articles.find(a=>a.id===id), vals); else S.articles.push({ id: uid(), ...vals });
+  if (id) { const a = S.articles.find(x=>x.id===id); if (a.name !== vals.name && !a.tpl) vals.tpl = a.name; Object.assign(a, vals); } else S.articles.push({ id: uid(), ...vals });
   Store.saveArticles(); closeSheet(); render();
 }
 

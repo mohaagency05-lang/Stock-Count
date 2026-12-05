@@ -1,5 +1,5 @@
 // Keeps the app usable offline: the page loads from the network when it can, from the cache otherwise.
-const CACHE = "stock-count-v2";
+const CACHE = "stock-count-v7";
 const CORE = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png",
   "https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js",
   "https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"];

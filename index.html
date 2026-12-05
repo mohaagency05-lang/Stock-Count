@@ -10,18 +10,20 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icon-192.png">
-<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
+<style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
 </head>
 <body>
 <title>Weekly Stock Count</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="theme-color" content="#1d3f9e">
+<meta name="theme-color" content="#f3f5fa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e1220" media="(prefers-color-scheme: dark)">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <style>
-/* Layout: one-screen phone app. Top tabs, then either the counting card + big keypad, or a scrolling list. */
+/* Layout: the page itself scrolls, so the tab bar and the browser bars slide away on phones.
+   On the keypad screen (body.kp) the keypad fills what is left of the screen. */
 :root{
   --bg:#f3f5fa; --surface:#ffffff; --fg:#141a2b; --muted:#5a6480; --line:#d6dcea;
   --accent:#1d3f9e; --accent-fg:#ffffff; --accent-soft:#e3e9fb;
@@ -45,7 +47,7 @@
   --g1:#d9b3f0; --g1-bg:#35214a; --g2:#9fd6ef; --g2-bg:#16364a; --g3:#f2c873; --g3-bg:#3d2d0e; --g4:#f4a9c0; --g4-bg:#45202d; --g5:#b5dea0; --g5-bg:#223a18; color-scheme:dark}
 *{box-sizing:border-box}
 html,body{height:100%}
-body{background:var(--bg);color:var(--fg);font-family:var(--font);font-size:18px;line-height:1.35;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font);font-size:18px;line-height:1.35;-webkit-tap-highlight-color:transparent}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
@@ -208,6 +210,41 @@ input[type=password]{width:100%;border:2px solid var(--line);background:var(--su
 .photo .btns{display:flex;flex-direction:column;gap:8px;flex:1}
 label.btn{display:block;cursor:pointer}
 .kpi.k5{--kf:#b02a85}.kpi.wide{grid-column:1/-1;flex-direction:row;align-items:center;gap:12px}.kpi.wide b{min-width:1.4em}
+/* Phone layout */
+html,body{height:auto}
+body{min-height:100vh;min-height:100dvh}
+#app{height:auto;min-height:100vh;min-height:100dvh}
+main{flex:none;display:block}
+#main>.scroll{overflow:visible;padding-block:8px calc(32px + env(safe-area-inset-bottom,0px))}
+nav.tabs{position:sticky;top:0;z-index:10;padding-top:calc(8px + env(safe-area-inset-top,0px));background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:saturate(1.6) blur(14px);backdrop-filter:saturate(1.6) blur(14px);transition:transform .25s ease,box-shadow .2s ease;will-change:transform}
+nav.tabs button{font-size:clamp(13px,3.9vw,16px);letter-spacing:-.005em}
+nav.tabs.scrolled{box-shadow:0 1px 0 var(--line),0 8px 18px -12px rgba(0,0,0,.35)}
+nav.tabs.away{transform:translateY(-105%);box-shadow:none}
+body.sheet-open{overflow:hidden}
+.sheet{max-height:88vh;max-height:88dvh}
+.toast{pointer-events:none}
+/* Counting screen (old layout): fills the screen below the tab bar and the keypad takes the space that is left.
+   On a short phone the page scrolls instead of cutting off the bottom, and the tab bar slides away. */
+body.kp main{flex:1 0 auto;display:flex;flex-direction:column}
+body.kp .count{flex:1 0 auto;min-height:0;overflow:visible;gap:8px;padding-bottom:calc(10px + env(safe-area-inset-bottom,0px))}
+body.kp .keys{min-height:200px}
+/* Dashboard on phones: one row of four small tiles, smaller hero */
+.hero{padding:14px 8px 12px 16px;grid-template-columns:minmax(0,1fr) 92px}
+.hero svg{width:92px;height:92px}
+.hero h1{font-size:25px}
+.kpis{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.kpi{padding:10px 6px 9px;border-radius:16px;align-items:center;text-align:center}
+.kpi b{font-size:28px}
+.kpi span{font-size:13px;line-height:1.15}
+.kpi.wide{text-align:left;padding:12px 14px}
+.kpi.wide b{font-size:32px}
+#dlist{scroll-margin-top:12px}
+.gcard{grid-template-columns:38px minmax(0,1fr);padding:12px 8px;gap:8px}
+.gcard svg{width:38px;height:38px}
+.gcard b{overflow-wrap:break-word}
+.hbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.hbtns .btn{padding:12px 8px;font-size:16px}
+#plist{display:flex;flex-direction:column;gap:12px}
 @media (prefers-reduced-motion: reduce){*{transition:none!important}}
 </style>
 
@@ -226,7 +263,7 @@ label.btn{display:block;cursor:pointer}
 (function(){
 "use strict";
 // ---------- State ----------
-const S = { articles: [], counts: {}, mode: "lokal", ready: false, tab: "count", idx: 0, entry: "", entryKey: "", fresh: true, sheet: null, detail: null, offline: false, area: "", sortMode: false, checked: "", dgrp: "", dfilt: "", imgs: {} };
+const S = { articles: [], counts: {}, mode: "lokal", ready: false, tab: "count", idx: 0, entry: "", entryKey: "", fresh: true, sheet: null, detail: null, offline: false, area: "", sortMode: false, checked: "", dgrp: "", dfilt: "", imgs: {}, pq: "", kp: false };
 const SAMPLE = [["Acai bucket", "Toppings", "Units", "Toppings"], ["Condensed milk", "Toppings", "Units", "Toppings"], ["Powdered milk", "Toppings", "Units", "Toppings"], ["Coconut flakes", "Toppings", "Kilo", "Toppings"], ["Ovomaltine muesli", "Toppings", "Units", "Toppings"], ["Keto granola", "Toppings", "Units", "Toppings"], ["Oats", "Toppings", "Kilo", "Toppings"], ["Plain granola", "Toppings", "Units", "Toppings"], ["Almonds", "Toppings", "Kilo", "Toppings"], ["Cashew nuts", "Toppings", "Kilo", "Toppings"], ["Paçoca Zero", "Toppings", "Units", "Toppings"], ["Honey", "Toppings", "Units", "Toppings"], ["Peanut butter", "Toppings", "Units", "Toppings"], ["Pistachio cream", "Toppings", "Units", "Toppings"], ["Hazelnut Choco Cream", "Toppings", "Units", "Toppings"], ["Whey protein", "Toppings", "Units", "Toppings"], ["Plant protein", "Toppings", "Units", "Toppings"], ["Collagen", "Toppings", "Units", "Toppings"], ["Chia seeds", "Toppings", "Kilo", "Toppings"], ["Flaxseed", "Toppings", "Kilo", "Toppings"], ["Sunflower seeds", "Toppings", "Kilo", "Toppings"], ["Cacao nibs", "Toppings", "Kilo", "Toppings"], ["Coco chips", "Toppings", "Units", "Toppings"], ["Matcha powder", "Toppings", "Kilo", "Toppings"], ["Strawberry puree", "Toppings", "Units", "Toppings"], ["Mango puree", "Toppings", "Units", "Toppings"], ["Yoghurt", "Toppings", "Units", "Toppings"], ["Classic", "Serving Supplies", "Package", "Supplies"], ["Works", "Serving Supplies", "Package", "Supplies"], ["Oak", "Serving Supplies", "Package", "Supplies"], ["Spoons (Package)", "Serving Supplies", "Package", "Supplies"], ["Spoons (Box)", "Serving Supplies", "Box", "Supplies"], ["Straws", "Serving Supplies", "Package", "Supplies"], ["Lids", "Serving Supplies", "Package", "Supplies"], ["Coffee cups", "Serving Supplies", "Package", "Supplies"], ["Coffee cup lids", "Serving Supplies", "Package", "Supplies"], ["Oatmeal bowls", "Serving Supplies", "Package", "Supplies"], ["Napkins", "Serving Supplies", "Package", "Supplies"], ["Paper bags", "Delivery", "Box", "Supplies"], ["Cup holders", "Delivery", "Row", "Supplies"], ["Stickers", "Delivery", "Units", "Supplies"], ["Staples", "Delivery", "Package", "Supplies"], ["Dish Soap", "Cleaning", "Units", "Supplies"], ["Bleach", "Cleaning", "Units", "Supplies"], ["Floor cleaner", "Cleaning", "Units", "Supplies"], ["Kitchen paper", "Cleaning", "Units", "Supplies"], ["Toilett cleaner", "Cleaning", "Units", "Supplies"], ["Toilett paper", "Cleaning", "Units", "Supplies"], ["Hand soap", "Cleaning", "Units", "Supplies"], ["Hand paper", "Cleaning", "Units", "Supplies"], ["Glass cleaner", "Cleaning", "Units", "Supplies"], ["Sponges", "Cleaning", "Units", "Supplies"], ["Gloves M", "Cleaning", "Units", "Supplies"], ["Desinfectant", "Cleaning", "Units", "Supplies"], ["Blue Trash bags", "Cleaning", "Roll", "Supplies"], ["Black trash bags", "Cleaning", "Roll", "Supplies"], ["Plastic Folie", "Cleaning", "Units", "Supplies"], ["Main printer paper", "Printing", "Units", "Supplies"], ["Envelopes", "Printing", "Units", "Supplies"], ["Oak Matcha Tea", "Drinks", "Units", "Other"], ["Still Water", "Drinks", "Units", "Other"], ["Sparkling Water", "Drinks", "Units", "Other"], ["CoconutWater", "Drinks", "Units", "Other"], ["Oat Milk", "Drinks", "Units", "Other"], ["Oat Barista", "Drinks", "Units", "Other"], ["Coconut Milk", "Drinks", "Units", "Other"], ["Almond Milk", "Drinks", "Units", "Other"], ["Cow Milk", "Drinks", "Units", "Other"], ["Oak Bar Chocolate Prailine", "Snacks", "Units", "Other"], ["Oak Bar Cookies and Cream", "Snacks", "Units", "Other"], ["Oak Bar Strawberry", "Snacks", "Units", "Other"], ["OakPac", "Snacks", "Units", "Other"], ["Peanut Butter 500gr", "Other", "Units", "Other"], ["Mini Keto Granola Bags", "Other", "Units", "Other"], ["Coffee Beans", "Other", "Units", "Other"], ["Matchaland cans", "Other", "Units", "Other"], ["Parrots", "Merchandise", "Units", "Merchandise"], ["Straw Bottle White", "Merchandise", "Units", "Merchandise"], ["Straw Bottle Black", "Merchandise", "Units", "Merchandise"], ["European Tour Bag", "Merchandise", "Units", "Merchandise"], ["Black Tote Bag", "Merchandise", "Units", "Merchandise"], ["European Tour T-Shirt", "Merchandise", "Units", "Merchandise"], ["Stay Cool Bottle White", "Merchandise", "Units", "Merchandise"], ["Stay Cool Bottle Black", "Merchandise", "Units", "Merchandise"], ["Stainless Bottle Green", "Merchandise", "Units", "Merchandise"], ["Stainless Bottle Purple", "Merchandise", "Units", "Merchandise"], ["Short Sleeve", "Uniforms", "Units", "Merchandise"], ["Long Sleeve", "Uniforms", "Units", "Merchandise"]];
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -702,12 +739,37 @@ function closeSheet(){ S.sheet = null; renderSheet(); }
 function render(){
   document.querySelectorAll("#tabs button").forEach(b => b.setAttribute("aria-current", b.dataset.tab === S.tab ? "page" : "false"));
   const m = $("#main");
-  if (!S.ready) { m.innerHTML = `<div class="scroll pad"><p class="muted">Loading data …</p></div>`; return; }
+  S.kp = false;
+  if (!S.ready) { m.innerHTML = `<div class="scroll pad"><p class="muted">Loading data …</p></div>`; document.body.classList.remove("kp"); return; }
   if (S.tab === "count") m.innerHTML = viewCount();
   else if (S.tab === "dash") m.innerHTML = viewDash();
   else if (S.tab === "history") m.innerHTML = S.detail && S.counts[S.detail] ? viewDetail(S.counts[S.detail]) : viewHistory();
   else m.innerHTML = viewArticles();
+  document.body.classList.toggle("kp", S.kp);
+  const view = S.tab + "|" + (S.tab === "history" ? S.detail || "" : "") + "|" + S.kp;
+  if (view !== Hdr.view) { Hdr.view = view; window.scrollTo(0, 0); Hdr.set(false); }
+  if (S.tab === "articles") applyPq();
   renderSheet();
+}
+// Tab bar slides away while scrolling down and comes back on the way up (like most phone apps).
+const Hdr = { view: "", away: false, y: 0,
+  set(a){ if (a === this.away) return; this.away = a; const t = $("#tabs"); if (t) t.classList.toggle("away", a); } };
+window.addEventListener("scroll", () => {
+  const max = Math.max(0, document.documentElement.scrollHeight - window.innerHeight), y = Math.min(max, Math.max(0, window.scrollY));
+  const t = $("#tabs"); if (t) t.classList.toggle("scrolled", y > 2);
+  if (S.sheet) return;
+  if (y < 80) { Hdr.set(false); Hdr.y = y; return; }
+  if (y > Hdr.y + 10) { Hdr.set(true); Hdr.y = y; } else if (y < Hdr.y - 10) { Hdr.set(false); Hdr.y = y; }
+}, { passive: true });
+document.addEventListener("focusin", e => { if (e.target.closest && e.target.closest("#tabs")) Hdr.set(false); });
+// Products tab: quick filter by name.
+function applyPq(){
+  const box = $("#plist"); if (!box) return;
+  const q = normName(S.pq); let shown = 0;
+  box.querySelectorAll(".list").forEach(l => { let k = 0;
+    l.querySelectorAll(".item").forEach(it => { const ok = !q || normName(it.textContent).includes(q); it.hidden = !ok; if (ok) k++; });
+    l.hidden = !k; if (l.previousElementSibling && l.previousElementSibling.tagName === "H2") l.previousElementSibling.hidden = !k; shown += k; });
+  const e = $("#pqEmpty"); if (e) e.hidden = shown > 0;
 }
 
 // ---------- Product pictures: own photo if one was added, otherwise a drawn icon that fits the product ----------
@@ -833,12 +895,12 @@ function viewDash(){
       ${x.w != null && x.q > 0 ? `<span class="wk">${weeksTxt(x.w)} · uses about ${fmtNum(x.u)} a week</span>` : ""}
       ${x.q != null ? `<span class="lv" aria-hidden="true"><i style="width:${x.q > 0 ? Math.max(4, Math.round(x.lvl*100)) : 0}%;background:${col}"></i></span>` : ""}
       ${ex ? `<span class="exl">${ex.d < 0 ? "Expired" : "Expires"} ${fmtDate(ex.e)}${ex.d >= 0 ? " ("+(ex.d === 0 ? "today" : "in "+ex.d+" day"+(ex.d===1?"":"s"))+")" : ""}</span>` : ""}</div>`; }).join("") + (cur !== null ? "</div>" : "");
-  const flabel = { order: "Order soon", ok: "In stock", low: "Running low", out: "Out of stock", exp: "Expiring soon" }[S.dfilt];
+  const flabel = { order: "Order soon", ok: "In stock", low: "Running low", out: "Out of stock", exp: "Expiring within 30 days" }[S.dfilt];
   return `<div class="scroll pad stack dash">
     ${hero("Stock overview", `Count of ${weekday(D.c.date)}, ${fmtDate(D.c.date)} · ${counted.length} products${oc ? " · a new count is in progress" : ""}`)}
-    <div class="kpis">${kpi("k5 wide","order",ord.length,"Order soon: out, low or gone within 2 weeks")}${kpi("k1","ok",n("ok"),"In stock")}${kpi("k2","low",n("low"),"Running low")}${kpi("k3","out",n("out"),"Out of stock")}${kpi("k4","exp",Object.keys(D.expMap).length,"Expire within 30 days")}</div>
+    <div class="kpis">${kpi("k5 wide","order",ord.length,"Order soon: out, low or gone within 2 weeks")}${kpi("k1","ok",n("ok"),"In stock")}${kpi("k2","low",n("low"),"Low")}${kpi("k3","out",n("out"),"Out")}${kpi("k4","exp",Object.keys(D.expMap).length,"Expiring")}</div>
     <div class="groups">${gcards}</div>
-    <div class="row"><span class="grow small muted">${S.dgrp || flabel ? "Showing "+esc([S.dgrp, flabel].filter(Boolean).join(" · "))+` (${shown.length})` : "Bar = stock compared with the highest of the last 8 counts. Weeks left come from how fast it went down between counts."}</span>${ordered && shown.length ? `<button class="iconbtn" data-act="copyorder">Copy list</button>` : ""}${S.dgrp || S.dfilt ? `<button class="iconbtn" data-act="dclear">Show all</button>` : ""}</div>
+    <div class="row" id="dlist"><span class="grow small muted">${S.dgrp || flabel ? "Showing "+esc([S.dgrp, flabel].filter(Boolean).join(" · "))+` (${shown.length})` : "Bar = stock compared with the highest of the last 8 counts. Weeks left come from how fast it went down between counts."}</span>${ordered && shown.length ? `<button class="iconbtn" data-act="copyorder">Copy list</button>` : ""}${S.dgrp || S.dfilt ? `<button class="iconbtn" data-act="dclear">Show all</button>` : ""}</div>
     ${rows || `<div class="card muted">Nothing here right now.</div>`}
   </div>`;
 }
@@ -896,8 +958,8 @@ const Sync = {
     Object.keys(data).forEach(k => { if (k.startsWith("img:") && data[k] && data[k].src) imgs[k.slice(4)] = data[k].src; });
     Object.keys(this.pending).forEach(k => { if (!k.startsWith("img:")) return; const id = k.slice(4); if (this.pending[k]) imgs[id] = this.pending[k].src; else delete imgs[id]; });
     const sig = JSON.stringify([arts, counts, imgs]);
-    if (S.offline) S.offline = false;
-    if (sig === this.sig && !push.size && !gone.length) return softRender();
+    const wasOff = S.offline; if (S.offline) S.offline = false;
+    if (sig === this.sig && !push.size && !gone.length) return wasOff ? softRender() : undefined;
     this.sig = sig; S.articles = arts.map(x => ({ ...x })); S.counts = JSON.parse(JSON.stringify(counts)); S.imgs = imgs;
     Store.saveLocal();
     push.forEach(id => { if (counts[id]) this.put("count:" + id, counts[id]); }); gone.forEach(id => this.put("count:" + id, null));
@@ -912,7 +974,7 @@ const Sync = {
   }
 };
 // Re-render, but never while a dialog is open (it would throw away what is being typed there).
-function softRender(){ if (S.ready && !S.sheet) render(); }
+function softRender(){ if (!S.ready || S.sheet) return; const f = document.activeElement; if (f && f.matches && f.matches("#main input, #main select, #main textarea")) return; render(); }
 function syncLock(){
   if (document.querySelector(".lock")) return;
   const d = document.createElement("div"); d.className = "lock";
@@ -987,6 +1049,7 @@ function viewCount(){
   if (S.entryKey !== c.id+"|"+a.id) { const v = c.qty[a.id]; S.entry = v != null ? fmtNum(v) : ""; S.fresh = true; S.entryKey = c.id+"|"+a.id; }
   const done = arts.filter(x => c.qty[x.id] != null).length;
   const prev = lastQty(a.id, c);
+  S.kp = true;
   return `<div class="count pad">${status}
     <div class="count-top">${areaSelect() || '<span class="grow"></span>'}
       <button class="iconbtn" data-act="search" aria-label="Search products">Search</button>
@@ -1031,8 +1094,8 @@ function viewHistory(){
     <div class="card stack" style="gap:10px"><h1 style="font-size:20px">Monthly inventory checklist</h1>
       <p class="muted small" style="margin:0">Fills the store’s Excel template: weekly counts, dates and month.</p>
       ${monthsWithCounts().map((mk, i) => `<button class="btn ${i === 0 ? "primary" : ""}" data-act="exporttpl" data-mk="${esc(mk)}">Excel for ${esc(monthName(mk))}</button>`).join("")}</div>
-    <button class="btn" data-act="exportall">All counts as a simple table</button>
-    <button class="btn" data-act="backup">Backup of all data (file)</button>
+    <div class="hbtns"><button class="btn" data-act="exportall">All counts (table)</button>
+    <button class="btn" data-act="backup">Backup file</button></div>
     <div class="list">${cs.map(c => { const k = Object.keys(c.qty).filter(id => S.articles.some(a=>a.id===id)).length; return `
       <button class="item" data-open="${esc(c.id)}"><span class="t"><b>${weekday(c.date)}, ${fmtDate(c.date)}</b><span class="muted small">${k} of ${S.articles.length} products counted</span></span>
       <span class="pill ${c.status==="offen"?"open":"ok"}">${c.status==="offen"?"in progress":"done"}</span></button>`; }).join("")}</div>
@@ -1068,17 +1131,19 @@ function viewArticles(){
     <div class="row"><button class="btn primary grow" data-act="add">+ Product</button><button class="btn grow" data-act="importsheet">Load list</button></div>
     <button class="btn ${S.sortMode ? "primary" : ""}" data-act="sortmode">${S.sortMode ? "Done sorting" : "Change order (walking route)"}</button>
     ${arts.some(a=>a.sample) ? `<div class="note">Sample products. “Load list” → “Replace list” swaps them for your real list.</div>` : ""}
+    ${S.sortMode ? "" : `<input type="search" id="pq" placeholder="Find a product …" autocomplete="off" value="${esc(S.pq)}" aria-label="Find a product">`}
     <p class="muted small" style="margin:0">${arts.length} products. Counting follows this order. ${S.sortMode ? "Move with ↑ ↓." : "Tap a product to edit it."}</p>
-    ${arts.map((a, i) => { let h = ""; if ((a.cat||"") !== cat) { cat = a.cat||"";
+    <div id="plist">${arts.map((a, i) => { let h = ""; if ((a.cat||"") !== cat) { cat = a.cat||"";
         h = (i ? "</div>" : "") + (S.sortMode ? `<h2 class="sorthead"><span>${tag(a) || "No area"}</span><span class="mv"><button data-act="catup" data-cat="${esc(cat)}" aria-label="Move area up">↑</button><button data-act="catdown" data-cat="${esc(cat)}" aria-label="Move area down">↓</button></span></h2>` : `<h2>${tag(a) || "No area"}</h2>`) + `<div class="list">`; }
       if (S.sortMode) { const same = x => x && (x.cat||"") === (a.cat||"");
         return h + `<div class="item"><span class="t"><b>${esc(a.name)}</b></span><span class="mv"><button data-act="up" data-id="${esc(a.id)}" ${same(arts[i-1]) ? "" : "disabled"} aria-label="Move up">↑</button><button data-act="down" data-id="${esc(a.id)}" ${same(arts[i+1]) ? "" : "disabled"} aria-label="Move down">↓</button></span></div>`; }
-      return h + `<button class="item" data-edit="${esc(a.id)}">${prodPic(a)}<span class="t"><b>${esc(a.name)}</b>${a.unit||a.nr||a.min!=null&&a.min!==""?`<span class="muted small">${esc([a.nr && "No. "+a.nr, a.unit, a.min!=null&&a.min!=="" && "Min. "+fmtNum(a.min)].filter(Boolean).join(" · "))}</span>`:""}</span><span class="muted">›</span></button>`; }).join("")}</div>
+      return h + `<button class="item" data-edit="${esc(a.id)}">${prodPic(a)}<span class="t"><b>${esc(a.name)}</b>${a.unit||a.nr||a.min!=null&&a.min!==""?`<span class="muted small">${esc([a.nr && "No. "+a.nr, a.unit, a.min!=null&&a.min!=="" && "Min. "+fmtNum(a.min)].filter(Boolean).join(" · "))}</span>`:""}</span><span class="muted">›</span></button>`; }).join("")}</div></div>
+    <p class="muted" id="pqEmpty" hidden>No product matches.</p>
     <p class="muted small">${S.mode === "online" ? "Saved in claude.ai – the same on every device that opens this link." : S.mode === "sheet" ? "Saved in your shared Google Sheet – the same on every phone that has the password." : "Saved only on this device, in this browser."}</p>
   </div>`;
 }
 function renderSheet(){
-  let bg = $(".sheet-bg"); if (!S.sheet) { if (bg) bg.remove(); return; }
+  let bg = $(".sheet-bg"); document.body.classList.toggle("sheet-open", !!S.sheet); if (!S.sheet) { if (bg) bg.remove(); return; }
   if (!bg) { bg = document.createElement("div"); bg.className = "sheet-bg"; document.body.appendChild(bg); bg.addEventListener("click", e => { if (e.target === bg) closeSheet(); }); }
   const {name, arg} = S.sheet; let html = "";
   if (name === "search") {
@@ -1171,13 +1236,16 @@ function saveArticle(id){
 // ---------- Events ----------
 document.addEventListener("click", e => {
   const t = e.target.closest("button"); if (!t) return;
-  if (t.dataset.tab) { if (S.tab === "count") commitEntry(); S.tab = t.dataset.tab; S.detail = null; if (S.tab === "count" && openCount()) goTo(S.idx); else render(); return; }
+  if (t.dataset.tab) {
+    // Tapping the tab you are on: back to the top (or back to the list from a count's details).
+    if (t.dataset.tab === S.tab) { if (S.tab === "history" && S.detail) { S.detail = null; return render(); } return window.scrollTo({ top: 0, behavior: "smooth" }); }
+    if (S.tab === "count") commitEntry(); S.tab = t.dataset.tab; S.detail = null; if (S.tab === "count" && openCount()) goTo(S.idx); else render(); return; }
   if (t.dataset.key) return key(t.dataset.key);
   if (t.dataset.jump != null) { closeSheet(); let i = countArts().findIndex(a => a.id === t.dataset.jump); if (i < 0) { S.area = ""; i = countArts().findIndex(a => a.id === t.dataset.jump); } return goTo(i); }
   if (t.dataset.open) { S.detail = t.dataset.open; return render(); }
   if (t.dataset.edit) return openSheet("edit", t.dataset.edit);
-  if (t.dataset.dgrp != null) { S.dgrp = S.dgrp === t.dataset.dgrp ? "" : t.dataset.dgrp; return render(); }
-  if (t.dataset.dfilt != null) { S.dfilt = S.dfilt === t.dataset.dfilt ? "" : t.dataset.dfilt; return render(); }
+  if (t.dataset.dgrp != null) { S.dgrp = S.dgrp === t.dataset.dgrp ? "" : t.dataset.dgrp; render(); return S.dgrp && showDashList(); }
+  if (t.dataset.dfilt != null) { S.dfilt = S.dfilt === t.dataset.dfilt ? "" : t.dataset.dfilt; render(); return S.dfilt && showDashList(); }
   const act = t.dataset.act, id = t.dataset.id;
   switch (act) {
     case "start": return startCount();
@@ -1227,8 +1295,11 @@ document.addEventListener("change", async e => {
   S.area = e.target.value; const c = openCount();
   if (c) { const arts = countArts(); const i = arts.findIndex(a => c.qty[a.id] == null); goTo(i >= 0 ? i : 0); } else render();
 });
+document.addEventListener("input", e => { if (e.target.id === "pq") { S.pq = e.target.value; applyPq(); } });
+// After tapping a dashboard tile, bring the filtered list into view if it starts far down the screen.
+function showDashList(){ const el = $("#dlist"); if (el && el.getBoundingClientRect().top > window.innerHeight * 0.55) el.scrollIntoView({ behavior: "smooth", block: "start" }); }
 document.addEventListener("keydown", e => {
-  if (S.tab !== "count" || S.sheet || !openCount() || e.target.matches("input,select,textarea")) return;
+  if (!S.kp || S.sheet || !openCount() || e.target.matches("input,select,textarea")) return;
   if (/^[0-9]$/.test(e.key)) key(e.key); else if (e.key === "," || e.key === ".") key(","); else if (e.key === "Backspace") key("del"); else if (e.key === "+") key("+"); else if (e.key === "Enter") next();
 });
 const _render = render; render = function(){ _render(); renderQty(); };
@@ -1241,6 +1312,4 @@ if (!window.claude && location.protocol === "https:") {
 }
 })();
 </script>
-
-</body>
-</html>
+</body></html>

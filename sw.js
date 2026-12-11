@@ -1,6 +1,6 @@
 // Keeps the app usable offline. Only the app's own files, the two Excel libraries and the font are stored;
 // the Google Sheet sync and anything else always go straight to the network. Error pages are never stored.
-const CACHE = "stock-count-v17";
+const CACHE = "stock-count-v18";
 const SHELL = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "icon-maskable-512.png"];
 const LIBRARIES = [
   "https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js",
@@ -33,7 +33,9 @@ self.addEventListener("fetch", event => {
   event.respondWith((async () => {
     const cache = await caches.open(CACHE);
     try {
-      const response = await fetch(request);
+      // Pages are always checked with the server (no 10-minute browser cache), so a new upload shows at the next start.
+      let response = await fetch(isPage ? new Request(request.url, { cache: "no-cache", credentials: "same-origin" }) : request);
+      if (isPage && response.redirected) response = new Response(await response.blob(), { status: response.status, statusText: response.statusText, headers: response.headers });
       if (response.ok || response.type === "opaque") {
         try { await cache.put(request, response.clone()); } catch (e) { /* storage full: the page still works */ }
       }

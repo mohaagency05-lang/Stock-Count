@@ -11,7 +11,29 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icon-192.png">
 <style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}
-#splash{position:fixed;inset:0;z-index:100;background:#503360;display:flex;align-items:center;justify-content:center;transition:opacity .3s}#splash svg{width:144px;height:144px}#splash.gone{opacity:0;pointer-events:none}</style>
+#splash{position:fixed;inset:0;z-index:100;background:#503360;display:flex;align-items:center;justify-content:center;transition:opacity .35s;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}#splash.gone{opacity:0;pointer-events:none}
+#splash svg{width:156px;height:156px;overflow:visible}#splash .sp-head,#splash .sp-hop,#splash .sp-eye,#splash .sp-badge,#splash .sp-wig,#splash .sp-t,#splash .sp-s{transform-box:fill-box}
+#splash .sp-name{position:absolute;left:0;right:0;top:calc(50% + 98px);text-align:center;color:#fff;font:700 25px/1.2 -apple-system,BlinkMacSystemFont,system-ui,"Segoe UI",Roboto,sans-serif;letter-spacing:.01em;animation:spUp .55s cubic-bezier(.2,.8,.2,1) 1.75s both}
+#splash .sp-dots{position:absolute;left:0;right:0;top:calc(50% + 150px);display:flex;justify-content:center;gap:7px;animation:spIn .4s ease 3.2s both}
+#splash .sp-dots i{width:7px;height:7px;border-radius:50%;background:#d9b8f5;animation:spDot 1s ease-in-out infinite}#splash .sp-dots i:nth-child(2){animation-delay:.15s}#splash .sp-dots i:nth-child(3){animation-delay:.3s}
+#splash .sp-head{transform-origin:50% 62%;animation:spPop .6s cubic-bezier(.34,1.56,.64,1) .1s both}
+#splash .sp-hop{transform-origin:50% 100%;animation:spHop .45s ease-out 1.95s both}
+#splash .sp-eye{transform-origin:50% 50%;animation:spBlink .24s ease-in-out .75s both,spBlink .24s ease-in-out 2.3s both}
+#splash .sp-badge{transform-origin:50% 50%;animation:spPop .5s cubic-bezier(.34,1.56,.64,1) .7s both}
+#splash .sp-wig{transform-origin:50% 50%;animation:spWig .55s ease-in-out 1.9s both}
+#splash .sp-t{transform-origin:50% 100%;animation:spGrow .26s cubic-bezier(.34,1.56,.64,1) both}
+#splash .sp-t:nth-of-type(1){animation-delay:1.05s}#splash .sp-t:nth-of-type(2){animation-delay:1.2s}#splash .sp-t:nth-of-type(3){animation-delay:1.35s}#splash .sp-t:nth-of-type(4){animation-delay:1.5s}
+#splash .sp-s{transform-origin:0% 50%;animation:spSweep .26s cubic-bezier(.5,0,.3,1) 1.66s both}
+@keyframes spPop{0%{transform:scale(0);opacity:0}55%{opacity:1}70%{transform:scale(1.07)}100%{transform:scale(1);opacity:1}}
+@keyframes spBlink{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.08)}}
+@keyframes spGrow{0%{transform:scaleY(0)}100%{transform:scaleY(1)}}
+@keyframes spSweep{0%{transform:scaleX(0)}100%{transform:scaleX(1)}}
+@keyframes spWig{0%,100%{transform:rotate(0)}30%{transform:rotate(-10deg)}65%{transform:rotate(6deg)}}
+@keyframes spHop{0%,100%{transform:translateY(0)}40%{transform:translateY(-22px)}}
+@keyframes spUp{0%{opacity:0;transform:translateY(12px)}100%{opacity:1;transform:none}}
+@keyframes spIn{0%{opacity:0}100%{opacity:1}}
+@keyframes spDot{0%,100%{opacity:.35;transform:scale(.8)}50%{opacity:1;transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){#splash *{animation-duration:1ms!important;animation-delay:0s!important;animation-iteration-count:1!important}}</style>
 <link rel="apple-touch-startup-image" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="splash-1320x2868.png">
 <link rel="apple-touch-startup-image" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="splash-1206x2622.png">
 <link rel="apple-touch-startup-image" media="(device-width: 420px) and (device-height: 912px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="splash-1260x2736.png">
@@ -26,9 +48,11 @@
 <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="splash-1242x2208.png">
 </head>
 <body>
-<div id="splash"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024"><rect width="1024" height="1024" fill="#503360"/><g transform="translate(470 470) scale(0.86) translate(-512 -512)"><ellipse cx="512" cy="292" rx="62" ry="112" fill="#ffffff"/><circle cx="512" cy="540" r="250" fill="#ffffff"/><circle cx="420" cy="500" r="40" fill="#503360"/><circle cx="604" cy="500" r="40" fill="#503360"/><path d="M424 566 Q512 514 600 566 Q608 640 540 704 Q512 730 484 704 Q416 640 424 566 Z" fill="#d9b8f5"/></g><circle cx="706" cy="706" r="150" fill="#503360"/><circle cx="706" cy="706" r="118" fill="#d9b8f5"/><rect x="640" y="652" width="22" height="108" rx="11" fill="#503360"/><rect x="676" y="652" width="22" height="108" rx="11" fill="#503360"/><rect x="712" y="652" width="22" height="108" rx="11" fill="#503360"/><rect x="748" y="652" width="22" height="108" rx="11" fill="#503360"/><rect x="622" y="695" width="168" height="22" rx="11" fill="#503360" transform="rotate(-28 706 706)"/></svg>
-</div>
-<script>setTimeout(function(){var s=document.getElementById("splash");if(s){s.className="gone";setTimeout(function(){s.remove()},400)}},6000)</script>
+<div id="splash" role="presentation"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024"><g class="sp-head"><g class="sp-hop"><g transform="translate(470 470) scale(0.86) translate(-512 -512)"><ellipse cx="512" cy="292" rx="62" ry="112" fill="#ffffff"/><circle cx="512" cy="540" r="250" fill="#ffffff"/><circle class="sp-eye" cx="420" cy="500" r="40" fill="#503360"/><circle class="sp-eye" cx="604" cy="500" r="40" fill="#503360"/><path d="M424 566 Q512 514 600 566 Q608 640 540 704 Q512 730 484 704 Q416 640 424 566 Z" fill="#d9b8f5"/></g></g></g><g class="sp-wig"><g class="sp-badge"><circle cx="706" cy="706" r="150" fill="#503360"/><circle cx="706" cy="706" r="118" fill="#d9b8f5"/><rect class="sp-t" x="640" y="652" width="22" height="108" rx="11" fill="#503360"/><rect class="sp-t" x="676" y="652" width="22" height="108" rx="11" fill="#503360"/><rect class="sp-t" x="712" y="652" width="22" height="108" rx="11" fill="#503360"/><rect class="sp-t" x="748" y="652" width="22" height="108" rx="11" fill="#503360"/><g transform="rotate(-28 706 706)"><rect class="sp-s" x="622" y="695" width="168" height="22" rx="11" fill="#503360"/></g></g></g></svg><div class="sp-name">Stock Count</div><div class="sp-dots"><i></i><i></i><i></i></div></div>
+<script>(function(){var s=document.getElementById("splash");if(!s)return;var t0=Date.now(),calm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches,MIN=calm?900:2700,ready=0,gone=0;
+function hide(){if(gone)return;gone=1;s.className="gone";setTimeout(function(){s.remove()},400)}
+window.splashReady=function(){if(ready)return;ready=1;var w=MIN-(Date.now()-t0);w>0?setTimeout(hide,w):hide()};
+s.addEventListener("click",function(){if(ready)hide()});setTimeout(hide,7000)})()</script>
 <title>Weekly Stock Count</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="theme-color" content="#f3f5fa" media="(prefers-color-scheme: light)">
@@ -344,6 +368,14 @@ html.big nav.tabs .tl{font-size:13px}
 #upd{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 10px);transform:translateX(-50%);z-index:40;display:flex;align-items:center;gap:10px;padding:7px 7px 7px 16px;border-radius:99px;background:var(--fg);color:var(--bg);font-size:15px;font-weight:700;box-shadow:0 8px 24px -8px rgba(0,0,0,.45);white-space:nowrap;max-width:calc(100% - 24px)}
 #upd button{border:0;border-radius:99px;background:var(--accent-soft);color:var(--accent);font:inherit;font-weight:700;padding:7px 14px}
 body.kp #upd,body.sheet-open #upd{display:none}
+.placesw{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.placesw button{border:0;border-radius:10px;padding:9px 6px;font:inherit;font-size:15px;font-weight:700;background:transparent;color:var(--muted)}
+.placesw button[aria-pressed="true"]{background:#503360;color:#fff}
+.lpill{display:inline-block;font-size:12px;font-weight:700;border-radius:99px;padding:3px 10px;background:#503360;color:#fff;white-space:nowrap}
+.inpill{display:inline-block;font-size:12px;font-weight:700;border-radius:99px;padding:1px 8px;background:color-mix(in srgb,#503360 14%,var(--surface));color:#6b3f86}
+.whn{color:#6b3f86}
+.dqwarn{margin:0;color:var(--danger);font-weight:700;font-size:14px}
+@media (prefers-color-scheme:dark){.inpill,.whn{color:#d9b8f5}}
 </style>
 
 <div id="app">
@@ -362,7 +394,7 @@ body.kp #upd,body.sheet-open #upd{display:none}
 (function(){
 "use strict";
 // ---------- State ----------
-const S = { articles: [], counts: {}, mode: "lokal", ready: false, tab: "dash", idx: 0, entry: "", entryKey: "", fresh: true, sheet: null, detail: null, offline: false, area: "", sortMode: false, checked: "", dgrp: "", dfilt: "", imgs: {}, pq: "", kp: false, dels: {}, dlvAll: false, dlvDraft: null, dlvF: "", dlvQ: "", dq: "", dqFresh: true };
+const S = { articles: [], counts: {}, mode: "lokal", ready: false, tab: "dash", idx: 0, entry: "", entryKey: "", fresh: true, sheet: null, detail: null, offline: false, area: "", sortMode: false, checked: "", dgrp: "", dfilt: "", imgs: {}, pq: "", kp: false, dels: {}, dlvAll: false, dlvDraft: null, dlvF: "", dlvQ: "", dq: "", dqFresh: true, place: "laden" };
 const SAMPLE = [["Acai bucket", "Toppings", "Units", "Toppings"], ["Condensed milk", "Toppings", "Units", "Toppings"], ["Powdered milk", "Toppings", "Units", "Toppings"], ["Coconut flakes", "Toppings", "Kilo", "Toppings"], ["Ovomaltine muesli", "Toppings", "Units", "Toppings"], ["Keto granola", "Toppings", "Units", "Toppings"], ["Oats", "Toppings", "Kilo", "Toppings"], ["Plain granola", "Toppings", "Units", "Toppings"], ["Almonds", "Toppings", "Kilo", "Toppings"], ["Cashew nuts", "Toppings", "Kilo", "Toppings"], ["Paçoca Zero", "Toppings", "Units", "Toppings"], ["Honey", "Toppings", "Units", "Toppings"], ["Peanut butter", "Toppings", "Units", "Toppings"], ["Pistachio cream", "Toppings", "Units", "Toppings"], ["Hazelnut Choco Cream", "Toppings", "Units", "Toppings"], ["Whey protein", "Toppings", "Units", "Toppings"], ["Plant protein", "Toppings", "Units", "Toppings"], ["Collagen", "Toppings", "Units", "Toppings"], ["Chia seeds", "Toppings", "Kilo", "Toppings"], ["Flaxseed", "Toppings", "Kilo", "Toppings"], ["Sunflower seeds", "Toppings", "Kilo", "Toppings"], ["Cacao nibs", "Toppings", "Kilo", "Toppings"], ["Coco chips", "Toppings", "Units", "Toppings"], ["Matcha powder", "Toppings", "Kilo", "Toppings"], ["Strawberry puree", "Toppings", "Units", "Toppings"], ["Mango puree", "Toppings", "Units", "Toppings"], ["Yoghurt", "Toppings", "Units", "Toppings"], ["Classic", "Serving Supplies", "Package", "Supplies"], ["Works", "Serving Supplies", "Package", "Supplies"], ["Oak", "Serving Supplies", "Package", "Supplies"], ["Spoons (Package)", "Serving Supplies", "Package", "Supplies"], ["Spoons (Box)", "Serving Supplies", "Box", "Supplies"], ["Straws", "Serving Supplies", "Package", "Supplies"], ["Lids", "Serving Supplies", "Package", "Supplies"], ["Coffee cups", "Serving Supplies", "Package", "Supplies"], ["Coffee cup lids", "Serving Supplies", "Package", "Supplies"], ["Oatmeal bowls", "Serving Supplies", "Package", "Supplies"], ["Napkins", "Serving Supplies", "Package", "Supplies"], ["Paper bags", "Delivery", "Box", "Supplies"], ["Cup holders", "Delivery", "Row", "Supplies"], ["Stickers", "Delivery", "Units", "Supplies"], ["Staples", "Delivery", "Package", "Supplies"], ["Dish Soap", "Cleaning", "Units", "Supplies"], ["Bleach", "Cleaning", "Units", "Supplies"], ["Floor cleaner", "Cleaning", "Units", "Supplies"], ["Kitchen paper", "Cleaning", "Units", "Supplies"], ["Toilett cleaner", "Cleaning", "Units", "Supplies"], ["Toilett paper", "Cleaning", "Units", "Supplies"], ["Hand soap", "Cleaning", "Units", "Supplies"], ["Hand paper", "Cleaning", "Units", "Supplies"], ["Glass cleaner", "Cleaning", "Units", "Supplies"], ["Sponges", "Cleaning", "Units", "Supplies"], ["Gloves M", "Cleaning", "Units", "Supplies"], ["Desinfectant", "Cleaning", "Units", "Supplies"], ["Blue Trash bags", "Cleaning", "Roll", "Supplies"], ["Black trash bags", "Cleaning", "Roll", "Supplies"], ["Plastic Folie", "Cleaning", "Units", "Supplies"], ["Main printer paper", "Printing", "Units", "Supplies"], ["Envelopes", "Printing", "Units", "Supplies"], ["Oak Matcha Tea", "Drinks", "Units", "Other"], ["Still Water", "Drinks", "Units", "Other"], ["Sparkling Water", "Drinks", "Units", "Other"], ["CoconutWater", "Drinks", "Units", "Other"], ["Oat Milk", "Drinks", "Units", "Other"], ["Oat Barista", "Drinks", "Units", "Other"], ["Coconut Milk", "Drinks", "Units", "Other"], ["Almond Milk", "Drinks", "Units", "Other"], ["Cow Milk", "Drinks", "Units", "Other"], ["Oak Bar Chocolate Prailine", "Snacks", "Units", "Other"], ["Oak Bar Cookies and Cream", "Snacks", "Units", "Other"], ["Oak Bar Strawberry", "Snacks", "Units", "Other"], ["OakPac", "Snacks", "Units", "Other"], ["Peanut Butter 500gr", "Other", "Units", "Other"], ["Mini Keto Granola Bags", "Other", "Units", "Other"], ["Coffee Beans", "Other", "Units", "Other"], ["Matchaland cans", "Other", "Units", "Other"], ["Parrots", "Merchandise", "Units", "Merchandise"], ["Straw Bottle White", "Merchandise", "Units", "Merchandise"], ["Straw Bottle Black", "Merchandise", "Units", "Merchandise"], ["European Tour Bag", "Merchandise", "Units", "Merchandise"], ["Black Tote Bag", "Merchandise", "Units", "Merchandise"], ["European Tour T-Shirt", "Merchandise", "Units", "Merchandise"], ["Stay Cool Bottle White", "Merchandise", "Units", "Merchandise"], ["Stay Cool Bottle Black", "Merchandise", "Units", "Merchandise"], ["Stainless Bottle Green", "Merchandise", "Units", "Merchandise"], ["Stainless Bottle Purple", "Merchandise", "Units", "Merchandise"], ["Short Sleeve", "Uniforms", "Units", "Merchandise"], ["Long Sleeve", "Uniforms", "Units", "Merchandise"]];
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -381,8 +413,14 @@ function areaLabel(a){ const g = a.grp||"", c = a.cat||""; return g && c && g.to
 function tag(a){ const g = a.grp||"", c = a.cat||""; if (!g && !c) return "";
   const inner = g && c && g.toLowerCase() !== c.toLowerCase() ? esc(g)+'<span class="sep">›</span>'+esc(c) : esc(c || g);
   return `<span class="tag ${groupClass(g||c)}">${inner}</span>`; }
+// Two places: the store and the boss's warehouse. A warehouse count has c.loc = "lager"; everything else is the store.
+const placeOf = c => c && c.loc === "lager" ? "lager" : "laden";
+const PL = { laden: "Store", lager: "Warehouse" };
+const minOf = (a, P) => P === "lager" ? a.lmin : a.min;
+const hasMinP = (a, P) => { const m = minOf(a, P); return m != null && m !== ""; };
+const placeSw = () => `<div class="placesw" role="group" aria-label="Store or warehouse">${["laden", "lager"].map(p => `<button data-place="${p}" aria-pressed="${S.place === p}">${PL[p]}</button>`).join("")}</div>`;
 const fmtDiff = d => d === 0 ? "±0" : (d > 0 ? "+" : "−") + fmtNum(Math.round(Math.abs(d)*1000)/1000);
-function prevCount(c){ return countsList().find(x => x.id !== c.id && x.status === "abgeschlossen" && (x.date+x.started) < (c.date+c.started)) || null; }
+function prevCount(c){ return countsList(placeOf(c)).find(x => x.id !== c.id && x.status === "abgeschlossen" && (x.date+x.started) < (c.date+c.started)) || null; }
 // A finished count keeps the product list it was counted with, so renaming or removing a product later does not change it.
 function articlesForCount(c){
   if (c.status === "abgeschlossen" && Array.isArray(c.articleSnapshot)) return c.articleSnapshot;
@@ -391,11 +429,11 @@ function articlesForCount(c){
   for (const id of Object.keys(c.qty || {})) if (!known.has(id)) rows.push(old.get(id) || { id, name: "Removed product", unit: "", cat: "", grp: "", nr: "" });
   return rows;
 }
-function reorderList(c){ return articlesForCount(c).filter(a => a.min != null && a.min !== "" && c.qty[a.id] != null && c.qty[a.id] <= +a.min); }
+function reorderList(c){ const P = placeOf(c); return articlesForCount(c).filter(a => hasMinP(a, P) && c.qty[a.id] != null && c.qty[a.id] <= +minOf(a, P)); }
 function areaOptions(){ const out = []; sortedArticles().forEach(a => { if (a.grp && !out.includes(a.grp)) out.push(a.grp); const l = areaLabel(a); if (l && !out.includes(l)) out.push(l); }); return out; }
 function inArea(a){ return !S.area || a.grp === S.area || areaLabel(a) === S.area; }
 function countArts(){ return sortedArticles().filter(inArea); }
-function lastExp(artId, c){ for (const x of countsList()) if (x.id !== c.id && x.status === "abgeschlossen" && (x.date+x.started) < (c.date+c.started) && (x.exp||{})[artId]) return x.exp[artId]; return ""; }
+function lastExp(artId, c){ for (const x of countsList(placeOf(c))) if (x.id !== c.id && x.status === "abgeschlossen" && (x.date+x.started) < (c.date+c.started) && (x.exp||{})[artId]) return x.exp[artId]; return ""; }
 const daysBetween = (a, b) => Math.round((new Date(b+"T12:00:00") - new Date(a+"T12:00:00")) / 86400000);
 function expiringList(c){ return articlesForCount(c).filter(a => (c.exp||{})[a.id] && daysBetween(c.date, c.exp[a.id]) <= 7).map(a => ({a, d: daysBetween(c.date, c.exp[a.id])})); }
 function expBox(c){ const ex = expiringList(c); if (!ex.length) return "";
@@ -448,8 +486,18 @@ function mergeCount(loc, rem){
   if (!out.articleSnapshot && loc.articleSnapshot && loc.closed === out.closed) out.articleSnapshot = loc.articleSnapshot;
   return out;
 }
-const countsList = () => Object.values(S.counts).sort((a,b)=> (b.date+b.started).localeCompare(a.date+a.started));
-const openCount = () => countsList().find(c => c.status === "offen");
+const countsList = (P = S.place) => Object.values(S.counts).filter(c => placeOf(c) === P).sort((a,b)=> (b.date+b.started).localeCompare(a.date+a.started));
+const openCount = (P = S.place) => countsList(P).find(c => c.status === "offen");
+// Sheet key of a count: warehouse counts have their own key, so phones with an older app version never mix them into the store.
+const ckey = c => (placeOf(c) === "lager" ? "lcount:" : "count:") + c.id;
+try { if (localStorage.getItem("sc-place") === "lager") S.place = "lager"; } catch(e) {}
+function setPlace(p){
+  if (S.tab === "count") commitEntry();
+  S.place = p === "lager" ? "lager" : "laden"; try { localStorage.setItem("sc-place", S.place); } catch(e) {}
+  S.dfilt = ""; S.dgrp = ""; S.detail = null; S.area = "";
+  const c = openCount(); if (S.tab === "count" && c) { const i = countArts().findIndex(a => c.qty[a.id] == null); return goTo(i >= 0 ? i : 0); }
+  render();
+}
 
 // ---------- Storage: claude.ai database when available, otherwise this phone's browser ----------
 const LS_KEY = "wochen-inventur-v1";
@@ -522,12 +570,12 @@ const Store = {
     delete this.pending[key];
   },
   saveArticles(){ if (S.mode === "sheet") { this.saveLocal(); return Sync.put("artikel", { items: S.articles }); } this.queue("__art", () => this.db.doc("stamm/artikel").set({items:S.articles, updated:new Date().toISOString()}), 300); },
-  saveCount(c, delay=700){ if (S.mode === "sheet") { this.saveLocal(); return Sync.put("count:"+c.id, S.counts[c.id]); } this.queue(c.id, () => this.db.doc("inventuren/"+c.id).set(JSON.parse(JSON.stringify(S.counts[c.id]))), delay); },
-  saveDel(d){ const w = isW(d); if (S.mode === "sheet") { this.saveLocal(); return Sync.put((w ? "wst:" : "del:")+d.id, d); } if (!this.db) return this.saveLocal();
+  saveCount(c, delay=700){ if (S.mode === "sheet") { this.saveLocal(); return Sync.put(ckey(c), S.counts[c.id]); } this.queue(c.id, () => this.db.doc("inventuren/"+c.id).set(JSON.parse(JSON.stringify(S.counts[c.id]))), delay); },
+  saveDel(d){ const k = kindOf(d), w = k === "w"; if (S.mode === "sheet") { this.saveLocal(); return Sync.put(MVKEY[k]+d.id, d); } if (!this.db) return this.saveLocal();
     this.db.doc((w ? "abfall/" : "lieferungen/")+d.id).set(JSON.parse(JSON.stringify(d))).catch(() => toast("Not saved – check the connection")); },
-  deleteDel(id, w){ if (S.mode === "sheet") { this.saveLocal(); return Sync.put((w ? "wst:" : "del:")+id, null); } if (!this.db) return this.saveLocal();
+  deleteDel(id, k){ const w = k === "w"; if (S.mode === "sheet") { this.saveLocal(); return Sync.put((MVKEY[k] || "del:")+id, null); } if (!this.db) return this.saveLocal();
     this.db.doc((w ? "abfall/" : "lieferungen/")+id).delete().catch(() => toast("Could not delete")); },
-  deleteCount(id){ if (S.mode === "sheet") { this.saveLocal(); return Sync.put("count:"+id, null); } if (!this.db) { this.saveLocal(); return; } this.db.doc("inventuren/"+id).delete().catch(()=>toast("Could not delete")); }
+  deleteCount(id, c){ if (S.mode === "sheet") { this.saveLocal(); return Sync.put(c ? ckey(c) : "count:"+id, null); } if (!this.db) { this.saveLocal(); return; } this.db.doc("inventuren/"+id).delete().catch(()=>toast("Could not delete")); }
 };
 
 // ---------- Files: import & export ----------
@@ -552,28 +600,28 @@ function downloadBlob(blob, filename){
 const csvCell = v => { let s = String(v ?? ""); if (typeof v !== "number" && /^[\s]*[=+@\-]|^[\t\r]/.test(s) && !/^-?\d+([.,]\d+)?$/.test(s)) s = "'" + s; return /[";\n\r]/.test(s) ? '"'+s.replace(/"/g,'""')+'"' : s; };
 const toCSV = rows => "﻿" + rows.map(r => r.map(csvCell).join(";")).join("\r\n");
 function countRows(c){
-  const pc = prevCount(c);
-  return articlesForCount(c).map(a => { const cur = c.qty[a.id], pv = pc ? pc.qty[a.id] : null, hasMin = a.min != null && a.min !== "";
+  const pc = prevCount(c), P = placeOf(c);
+  return articlesForCount(c).map(a => { const cur = c.qty[a.id], pv = pc ? pc.qty[a.id] : null, hasMin = hasMinP(a, P), mn = minOf(a, P);
     return [a.name, a.grp||"", a.cat||"", a.unit||"", cur != null ? fmtNum(cur) : "", pv != null ? fmtNum(pv) : "", cur != null && pv != null ? fmtNum(Math.round((cur-pv)*1000)/1000) : "",
-      hasMin ? fmtNum(a.min) : "", hasMin && cur != null && cur <= +a.min ? "YES" : "", (c.exp||{})[a.id] ? fmtDate(c.exp[a.id]) : "", (c.note||{})[a.id] || ""]; });
+      hasMin ? fmtNum(mn) : "", hasMin && cur != null && cur <= +mn ? "YES" : "", (c.exp||{})[a.id] ? fmtDate(c.exp[a.id]) : "", (c.note||{})[a.id] || ""]; });
 }
 function exportCount(c){
-  const rows = [["Stock count", fmtDate(c.date)], [], ["Product","Group","Area","Unit","Quantity","Last week","Change","Minimum","Reorder","Expiry date","Note"], ...countRows(c)];
+  const LG = placeOf(c) === "lager", rows = [[LG ? "Warehouse count" : "Stock count", fmtDate(c.date)], [], ["Product","Group","Area","Unit","Quantity","Last week","Change","Minimum","Reorder","Expiry date","Note"], ...countRows(c)];
   if (window.XLSX) {
     const ws = XLSX.utils.aoa_to_sheet(rows.map(r => r.map(v => typeof v === "string" && /^-?\d+(\.\d+)?$/.test(v) ? Number(v) : v)));
     ws["!cols"] = [{wch:30},{wch:13},{wch:16},{wch:9},{wch:9},{wch:10},{wch:8},{wch:9},{wch:8},{wch:12},{wch:40}];
     const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, "Count "+c.date);
-    saveFile("Stock_count_"+c.date+".xlsx", new Blob([XLSX.write(wb, {bookType:"xlsx", type:"array"})], {type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}));
-  } else saveFile("Stock_count_"+c.date+".csv", toCSV(rows));
+    saveFile((LG ? "Warehouse_count_" : "Stock_count_")+c.date+".xlsx", new Blob([XLSX.write(wb, {bookType:"xlsx", type:"array"})], {type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}));
+  } else saveFile((LG ? "Warehouse_count_" : "Stock_count_")+c.date+".csv", toCSV(rows));
 }
 function exportAll(){
-  const cs = countsList().slice().reverse();
+  const cs = countsList().slice().reverse(), LG = S.place === "lager", PRE = LG ? "Warehouse_counts_to_" : "Stock_counts_to_";
   if (!cs.length) { toast("No stock count saved yet"); return; }
   const head = ["Product","Group","Area","Unit","Minimum", ...cs.map(c=>fmtDate(c.date))];
   // A renamed product or a new unit gets its own row, filled only on the dates it was counted that way.
   const variants = new Map();
   cs.forEach((c, i) => articlesForCount(c).forEach(a => {
-    const meta = [a.name, a.grp||"", a.cat||"", a.unit||"", a.min ?? ""], key = JSON.stringify([a.id, ...meta]);
+    const meta = [a.name, a.grp||"", a.cat||"", a.unit||"", minOf(a, S.place) ?? ""], key = JSON.stringify([a.id, ...meta]);
     if (!variants.has(key)) variants.set(key, [...meta, ...cs.map(() => "")]);
     variants.get(key)[5 + i] = c.qty[a.id] ?? "";
   }));
@@ -586,16 +634,19 @@ function exportAll(){
     cs.forEach(c => articlesForCount(c).forEach(a => { const e = (c.exp||{})[a.id], n = (c.note||{})[a.id]; if (e || n) extra.push([fmtDate(c.date), a.name, a.cat||"", a.unit||"", c.qty[a.id] ?? "", e ? fmtDate(e) : "", n || ""]); }));
     const ws2 = XLSX.utils.aoa_to_sheet(extra); ws2["!cols"] = [{wch:11},{wch:32},{wch:16},{wch:10},{wch:8},{wch:12},{wch:40}];
     XLSX.utils.book_append_sheet(wb, ws2, "Expiry & notes");
+    const gi = LG ? goodsInList().slice().reverse() : [];
+    if (gi.length) { const rows = [["Date","Product","Unit","Goods in"], ...gi.map(d => { const a = S.articles.find(x => x.id === d.art); return [fmtDate(d.date), a ? a.name : "(deleted product)", a ? a.unit || "" : "", d.qty]; })];
+      const ws5 = XLSX.utils.aoa_to_sheet(rows); ws5["!cols"] = [{wch:11},{wch:32},{wch:10},{wch:10}]; XLSX.utils.book_append_sheet(wb, ws5, "Goods in"); }
     const dl = delsList().slice().reverse();
     if (dl.length) { const rows = [["Date","Product","Unit","Delivered"], ...dl.map(d => { const a = S.articles.find(x => x.id === d.art); return [fmtDate(d.date), a ? a.name : "(deleted product)", a ? a.unit || "" : "", d.qty]; })];
-      const ws3 = XLSX.utils.aoa_to_sheet(rows); ws3["!cols"] = [{wch:11},{wch:32},{wch:10},{wch:10}]; XLSX.utils.book_append_sheet(wb, ws3, "Deliveries"); }
-    const wl = wasteList().slice().reverse();
+      const ws3 = XLSX.utils.aoa_to_sheet(rows); ws3["!cols"] = [{wch:11},{wch:32},{wch:10},{wch:10}]; XLSX.utils.book_append_sheet(wb, ws3, LG ? "To the store" : "Deliveries"); }
+    const wl = LG ? [] : wasteList().slice().reverse();
     if (wl.length) { const rows = [["Date","Product","Unit","Thrown away","Why"], ...wl.map(d => { const a = S.articles.find(x => x.id === d.art); return [fmtDate(d.date), a ? a.name : "(deleted product)", a ? a.unit || "" : "", d.qty, WHY[d.why] || ""]; })];
       const ws4 = XLSX.utils.aoa_to_sheet(rows); ws4["!cols"] = [{wch:11},{wch:32},{wch:10},{wch:12},{wch:12}]; XLSX.utils.book_append_sheet(wb, ws4, "Thrown away"); }
     const out = XLSX.write(wb, {bookType:"xlsx", type:"array"});
-    saveFile("Stock_counts_to_"+cs[cs.length-1].date+".xlsx", new Blob([out], {type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}));
+    saveFile(PRE+cs[cs.length-1].date+".xlsx", new Blob([out], {type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}));
   } else {
-    saveFile("Stock_counts_to_"+cs[cs.length-1].date+".csv", toCSV([head, ...body.map(r=>r.map(fmtNum))]));
+    saveFile(PRE+cs[cs.length-1].date+".csv", toCSV([head, ...body.map(r=>r.map(fmtNum))]));
   }
 }
 // ---------- Excel export into the store's own template (Inventory Checklist.xlsx) ----------
@@ -614,10 +665,10 @@ const normName = s => String(s||"").toLowerCase().normalize("NFD").replace(/[\u0
 const normUnit = s => normName(s).replace(/s$/,"");
 const baseName = s => String(s||"").replace(/\s*\([^)]*\)\s*$/,"");
 const weekSlot = iso => Math.min(5, Math.ceil(+String(iso).slice(8,10)/7)) - 1;
-const monthsWithCounts = () => [...new Set(countsList().map(c => monthKey(c.date)))];
+const monthsWithCounts = () => [...new Set(countsList("laden").map(c => monthKey(c.date)))];
 async function exportTemplate(mk){
   if (!window.JSZip) { toast("The Excel export needs internet once. Try again online."); return; }
-  const all = Object.values(S.counts).sort((a,b)=>(a.date+a.started).localeCompare(b.date+b.started));
+  const all = Object.values(S.counts).filter(c => placeOf(c) === "laden").sort((a,b)=>(a.date+a.started).localeCompare(b.date+b.started));
   const counts = all.filter(c => monthKey(c.date) === mk);
   if (!counts.length) { toast("No stock count in "+monthName(mk)); return; }
   const before = all.filter(c => c.status === "abgeschlossen" && c.date < mk+"-01").pop() || null;
@@ -810,7 +861,7 @@ async function startCount(){
   let c = openCount();
   if (!c) {
     const id = today() + "-" + uid();
-    c = { id, date: today(), status: "offen", qty: {}, started: new Date().toISOString(), by: DEV };
+    c = { id, date: today(), status: "offen", qty: {}, started: new Date().toISOString(), by: DEV, ...(S.place === "lager" ? { loc: "lager" } : {}) };
     S.counts[id] = c; Store.saveCount(c, 0);
   }
   S.tab = "count"; const arts = countArts();
@@ -818,7 +869,7 @@ async function startCount(){
   goTo(firstOpen >= 0 ? firstOpen : 0);
 }
 function lastQty(artId, beforeCount){
-  const prev = countsList().filter(c => c.id !== beforeCount.id && c.status === "abgeschlossen" && (c.date+c.started) < (beforeCount.date+beforeCount.started));
+  const prev = countsList(placeOf(beforeCount)).filter(c => c.id !== beforeCount.id && c.status === "abgeschlossen" && (c.date+c.started) < (beforeCount.date+beforeCount.started));
   for (const c of prev) if (c.qty[artId] != null) return { v: c.qty[artId], date: c.date, c };
   return null;
 }
@@ -856,7 +907,7 @@ function next(force){
   const arts = countArts(), c = openCount(), a = arts[S.idx];
   // Typo check: a number far above last week's gets one "Sure?" before moving on.
   const v = a ? c.qty[a.id] : null, p0 = a ? lastQty(a.id, c) : null;
-  const t0 = p0 ? countedAt(p0.c, a.id) : 0, dl = p0 ? delivered(a.id, t0, Date.now()) : 0, wl = p0 ? wasted(a.id, t0, Date.now()) : 0, pv = p0 ? { v: Math.max(0, r3(p0.v + dl - wl)) } : null;
+  const P = placeOf(c), t0 = p0 ? countedAt(p0.c, a.id) : 0, dl = p0 ? flowIn(a.id, t0, Date.now(), P) : 0, wl = p0 ? flowOut(a.id, t0, Date.now(), P) : 0, pv = p0 ? { v: Math.max(0, r3(p0.v + dl - wl)) } : null;
   if (!force && v != null && S.checked !== a.id+":"+v && (v >= 1000 || (pv && pv.v > 0 && v >= pv.v*5 && v - pv.v >= 15) || (pv && pv.v === 0 && v >= 50))) {
     return openSheet("check", { v, pv: pv ? pv.v : null, dl });
   }
@@ -870,7 +921,7 @@ function next(force){
 function finishCount(){
   const c = openCount(); if (!c) return;
   c.status = "abgeschlossen"; c.closed = new Date().toISOString(); c.articleSnapshot = articlesForCount(c).map(a => ({...a})); touch(c, "s"); Store.saveCount(c, 0);
-  closeSheet(); S.tab = "history"; S.detail = c.id; toast("Stock count saved"); render();
+  closeSheet(); S.tab = "history"; S.detail = c.id; toast(placeOf(c) === "lager" ? "Warehouse count saved" : "Stock count saved"); render();
 }
 
 // Larger text, a setting per phone (Products tab).
@@ -999,34 +1050,42 @@ function setPhoto(id, src){
 // ---------- Deliveries: what came in between two counts, so usage = last count + deliveries − new count ----------
 const r3 = n => Math.round(n * 1000) / 1000;
 // Thrown-away goods are kept like deliveries, with k: "w" and a reason (why). They leave the stock.
-const isW = d => !!d && d.k === "w";
+// Three kinds of movement: t = from the warehouse to the store (a delivery), in = goods arriving at the warehouse, w = thrown away in the store.
+const kindOf = d => !d ? "" : d.k === "w" ? "w" : d.k === "in" ? "in" : "t";
+const isW = d => kindOf(d) === "w";
+const MVKEY = { t: "del:", w: "wst:", in: "lin:" };
 const WHY = { expired: "Expired", damaged: "Damaged", staff: "Staff use", other: "Other" };
 const movesList = () => Object.values(S.dels || {}).sort((a, b) => b.at - a.at);
-const delsList = () => movesList().filter(d => !isW(d));
+const delsList = () => movesList().filter(d => kindOf(d) === "t");
+const goodsInList = () => movesList().filter(d => kindOf(d) === "in");
 const wasteList = () => movesList().filter(isW);
 // The moment a product was counted: its own entry time in that count, otherwise when the count was started.
 function countedAt(c, id){
   const st = Date.parse(c.started) || Date.parse(c.date + "T12:00:00"), t = c.t && c.t["q:" + id], cl = Date.parse(c.closed || "");
   return t ? (cl ? Math.min(t, cl) : t) : st;
 }
-const delivered = (id, from, to) => r3(delsList().filter(d => d.art === id && d.at > from && d.at <= to).reduce((s, d) => s + d.qty, 0));
-const wasted = (id, from, to) => r3(wasteList().filter(d => d.art === id && d.at > from && d.at <= to).reduce((s, d) => s + d.qty, 0));
+// What adds to and what takes from each place. Store: deliveries in, thrown away out. Warehouse: goods in, deliveries to the store out.
+const FLOW = { laden: ["t", "w"], lager: ["in", "t"] };
+const sumMv = (kind, id, from, to) => r3(movesList().filter(d => kindOf(d) === kind && d.art === id && d.at > from && d.at <= to).reduce((s, d) => s + d.qty, 0));
+const flowIn = (id, from, to, P) => sumMv(FLOW[P][0], id, from, to);
+const flowOut = (id, from, to, P) => sumMv(FLOW[P][1], id, from, to);
 // Used between two counts. Without a recorded delivery a rise can't be explained, so that stretch counts as unknown.
 // u = everything that left the stock (used and thrown away); w = the part that was thrown away.
 function usedBetween(id, c1, c2){
   const a = c1.qty[id], b = c2.qty[id]; if (a == null || b == null) return null;
-  const t1 = countedAt(c1, id), t2 = countedAt(c2, id), dl = delivered(id, t1, t2), w = wasted(id, t1, t2), u = r3(a + dl - b);
+  const P = placeOf(c1), t1 = countedAt(c1, id), t2 = countedAt(c2, id), dl = flowIn(id, t1, t2, P), w = flowOut(id, t1, t2, P), u = r3(a + dl - b);
   return u >= w ? { u, dl, w } : null;
 }
-function removeDelivery(id){ const d = S.dels[id]; delete S.dels[id]; Store.deleteDel(id, isW(d)); }
+function removeDelivery(id){ const d = S.dels[id]; delete S.dels[id]; Store.deleteDel(id, kindOf(d)); }
 // More than possible since the count before (last count + deliveries − thrown away): usually a delivery that was not recorded.
 function riseList(c){
   const out = [];
   if (!c) return out;
+  const P = placeOf(c);
   articlesForCount(c).forEach(a => { const v = c.qty[a.id]; if (v == null) return; const p0 = lastQty(a.id, c); if (!p0) return;
-    const t0 = countedAt(p0.c, a.id), t1 = countedAt(c, a.id), dl = delivered(a.id, t0, t1), w = wasted(a.id, t0, t1), max = r3(p0.v + dl - w), rise = r3(v - max);
+    const t0 = countedAt(p0.c, a.id), t1 = countedAt(c, a.id), dl = flowIn(a.id, t0, t1, P), w = flowOut(a.id, t0, t1, P), max = r3(p0.v + dl - w), rise = r3(v - max);
     if (rise > 0 && (rise >= 1 || rise >= Math.max(max, 0) * 0.1))
-      out.push({ a, v, p0: p0.v, dl, w, rise, big: v >= 1000 || (max > 0 && v >= max * 5 && v - max >= 15) || (max <= 0 && v >= 50) });
+      out.push({ a, v, p0: p0.v, dl, w, rise, P, big: v >= 1000 || (max > 0 && v >= max * 5 && v - max >= 15) || (max <= 0 && v >= 50) });
   });
   return out;
 }
@@ -1035,21 +1094,21 @@ function lateAt(c, id){ const p0 = lastQty(id, c), t1 = countedAt(c, id), t0 = p
 function fdqOk(){
   const A = S.sheet && S.sheet.arg, c = A && S.counts[A.cid], n = entrySum(S.dq ?? ""); if (!c) return closeSheet();
   if (n == null || n <= 0) { toast("Type how much came in"); return; }
-  const b = "fx" + c.id, id = b + "_" + A.art, old = S.dels[id];
-  const d = { id, b, art: A.art, qty: r3((old ? old.qty : 0) + n), date: c.date, at: old ? old.at : lateAt(c, A.art), rec: Date.now(), by: DEV, late: 1 };
-  S.dels[id] = d; Store.saveDel(d); toast("Delivery added");
+  const b = "fx" + c.id, id = b + "_" + A.art, old = S.dels[id], L = placeOf(c) === "lager";
+  const d = { id, b, art: A.art, qty: r3((old ? old.qty : 0) + n), date: c.date, at: old ? old.at : lateAt(c, A.art), rec: Date.now(), by: DEV, late: 1, ...(L ? { k: "in" } : {}) };
+  S.dels[id] = d; Store.saveDel(d); toast(L ? "Goods in added" : "Delivery added");
   if (A.back === "finish" && openCount()) return openSheet("finish");
   closeSheet(); render();
 }
-const riseTxt = x => { const u = esc(x.a.unit || ""); return `Now ${fmtNum(x.v)} ${u}, last count ${fmtNum(x.p0)}${x.dl ? " + " + fmtNum(x.dl) + " delivered" : ""}${x.w ? " − " + fmtNum(x.w) + " thrown away" : ""}. That is ${fmtNum(x.rise)} more than possible${x.big ? " (typo?)" : ""}.`; };
-const riseRows = (c, list) => list.map(x => `<div class="fc-row"><span class="t"><b>${esc(x.a.name)}</b><span class="muted small">${riseTxt(x)}</span></span>${c.status === "offen" ? `<button class="iconbtn" data-jump="${esc(x.a.id)}">Fix</button>` : ""}<button class="iconbtn" data-act="fdq" data-id="${esc(x.a.id)}" data-cid="${esc(c.id)}">+ Delivery</button></div>`);
+const riseTxt = x => { const u = esc(x.a.unit || ""), L = x.P === "lager"; return `Now ${fmtNum(x.v)} ${u}, last count ${fmtNum(x.p0)}${x.dl ? " + " + fmtNum(x.dl) + (L ? " goods in" : " delivered") : ""}${x.w ? " − " + fmtNum(x.w) + (L ? " to the store" : " thrown away") : ""}. That is ${fmtNum(x.rise)} more than possible${x.big ? " (typo?)" : ""}.`; };
+const riseRows = (c, list) => list.map(x => `<div class="fc-row"><span class="t"><b>${esc(x.a.name)}</b><span class="muted small">${riseTxt(x)}</span></span>${c.status === "offen" ? `<button class="iconbtn" data-jump="${esc(x.a.id)}">Fix</button>` : ""}<button class="iconbtn" data-act="fdq" data-id="${esc(x.a.id)}" data-cid="${esc(c.id)}">${placeOf(c) === "lager" ? "+ Goods in" : "+ Delivery"}</button></div>`);
 const fcBox = (title, lead, rows, cls, more) => rows.length ? `<div class="fc ${cls || ""}"><h3>${title}</h3>${lead ? `<p class="muted small fc-hint">${lead}</p>` : ""}${rows.join("")}${more || ""}</div>` : "";
 const fmtUse = u => fmtNum(u >= 10 ? Math.round(u) : Math.round(u * 10) / 10);
 
 // ---------- Usage per week and weeks of stock left, from the finished counts ----------
 // With recorded deliveries: last count + deliveries − new count. Without: only weeks where stock went down.
-function usageOf(a){
-  const cs = countsList().filter(c => c.status === "abgeschlossen" && c.qty[a.id] != null).slice(0, 7).reverse();
+function usageOf(a, P = S.place){
+  const cs = countsList(P).filter(c => c.status === "abgeschlossen" && c.qty[a.id] != null).slice(0, 7).reverse();
   const rates = [];
   for (let i = 1; i < cs.length; i++) { const d = daysBetween(cs[i-1].date, cs[i].date), x = usedBetween(a.id, cs[i-1], cs[i]);
     if (d > 0 && x && (x.dl > 0 || x.u > 0)) rates.push(x.u / d * 7); }
@@ -1071,8 +1130,8 @@ const ART = {
 };
 const groupArt = g => { g = (g||"").toLowerCase(); return g.includes("topping") ? ART.bowl : g.includes("suppl") ? ART.cup : g.includes("merch") || g.includes("uniform") ? ART.shirt : g.includes("other") || g.includes("drink") || g.includes("snack") ? ART.bottle : ART.cup; };
 const gOf = a => a.grp || a.cat || "Other";
-function dashData(){
-  const closed = countsList().filter(c => c.status === "abgeschlossen");
+function dashData(P = S.place){
+  const closed = countsList(P).filter(c => c.status === "abgeschlossen");
   const c = closed[0]; if (!c) return null;
   const pc = closed[1] || null, recent = closed.slice(0, 8);
   const expMap = {};
@@ -1080,20 +1139,43 @@ function dashData(){
     const e = closed.map(x => (x.exp||{})[a.id]).find(Boolean);
     if (e) { const d = daysBetween(today(), e); if (d <= 30) expMap[a.id] = { e, d }; }
     const qc = c.qty[a.id]; if (qc == null) return { a, q: null, st: "none" };
-    const t0 = countedAt(c, a.id), ds = delivered(a.id, t0, Infinity), ws = wasted(a.id, t0, Infinity), q = Math.max(0, r3(qc + ds - ws));
+    const t0 = countedAt(c, a.id), ds = flowIn(a.id, t0, Infinity, P), ws = flowOut(a.id, t0, Infinity, P), q = Math.max(0, r3(qc + ds - ws));
     const hist = recent.map(x => x.qty[a.id]).filter(v => v != null);
-    const top = Math.max(q, ...hist), lvl = top > 0 ? q / top : 0, hasMin = a.min != null && a.min !== "";
-    const u = usageOf(a), w = u ? q / u : null;
-    const st = q <= 0 ? "out" : (hasMin && q <= +a.min) || (hist.length > 2 && lvl < 0.25) || (w != null && w < 1) ? "low" : "ok";
+    const top = Math.max(q, ...hist), lvl = top > 0 ? q / top : 0, hasMin = hasMinP(a, P);
+    const u = usageOf(a, P), w = u ? q / u : null;
+    const st = q <= 0 ? "out" : (hasMin && q <= +minOf(a, P)) || (hist.length > 2 && lvl < 0.25) || (w != null && w < 1) ? "low" : "ok";
     const pv = pc ? pc.qty[a.id] : null;
-    return { a, q, qc, ds, ws, lvl, st, u, w, d: pv != null ? Math.round((qc - pv)*1000)/1000 : null };
+    return { a, q, qc, ds, ws, lvl, st, u, w, top, d: pv != null ? Math.round((qc - pv)*1000)/1000 : null };
   });
-  return { c, pc, items, expMap };
+  return { c, pc, items, expMap, P };
+}
+// Warehouse stock per product (only known after a first warehouse count).
+function whStock(){ const L = dashData("lager"), m = {}; if (L) L.items.forEach(x => { if (x.q != null) m[x.a.id] = x.q; }); return m; }
+// Fill up the store from the warehouse: what runs low gets what is missing to its usual level
+// (the highest of the last 8 counts, at least one above the minimum), but never more than the warehouse has.
+// Once the warehouse is counted, products that aren't kept there are left out.
+function fillSugg(){
+  const D = dashData("laden"); if (!D) return [];
+  const wh = whStock(), hasWh = Object.keys(wh).length > 0, out = [];
+  D.items.forEach(x => { if (x.q == null || !(x.st !== "ok" || (x.w != null && x.w < 2))) return;
+    if (hasWh && wh[x.a.id] == null) return; // counted the warehouse, but this product isn't kept there
+    let n = Math.ceil(r3(Math.max(x.top || 0, hasMinP(x.a, "laden") ? +x.a.min + 1 : 0) - x.q));
+    if (wh[x.a.id] != null) n = Math.min(n, Math.floor(wh[x.a.id]));
+    if (n > 0) out.push({ id: x.a.id, n }); });
+  return out;
+}
+function fillUp(){
+  const list = fillSugg(); if (!list.length) { toast("Nothing to fill up right now"); return; }
+  if (!S.dlvDraft || S.dlvDraft.k) S.dlvDraft = { b: "", date: today(), items: {} };
+  let k = 0; list.forEach(x => { if (S.dlvDraft.items[x.id] == null) { S.dlvDraft.items[x.id] = x.n; k++; } });
+  saveDraft(); S.tab = "dlv"; S.detail = null; S.dlvF = "added"; S.dlvQ = "";
+  toast(k ? k + " product" + (k === 1 ? "" : "s") + " filled in. Check the amounts." : "Already in the list"); render();
 }
 function viewDash(){
-  const D = dashData(), oc = openCount();
+  const D = dashData(), oc = openCount(), LG = S.place === "lager";
   const hero = (t, s) => `<div class="hero"><div><h1>${t}</h1><p>${s}</p></div>${ART.bowl}</div>`;
-  if (!D) return `<div class="scroll pad stack dash">${hero("Stock overview", "Finish your first stock count and this page shows what is in the store.")}</div>`;
+  if (!D) return `<div class="scroll pad stack dash">${placeSw()}${LG ? hero("Warehouse stock", "Count the warehouse once. After that, goods in and deliveries to the store keep the stock up to date.") + (oc ? "" : `<button class="btn primary big" data-act="start">Start warehouse count</button>`) : hero("Stock overview", "Finish your first stock count and this page shows what is in the store.")}</div>`;
+  const wh = LG ? {} : whStock();
   const counted = D.items.filter(x => x.q != null), n = st => counted.filter(x => x.st === st).length;
   const kpi = (cls, f, num, label) => `<button class="kpi ${cls}" data-dfilt="${f}" aria-pressed="${S.dfilt === f}"><b>${num}</b><span>${label}</span></button>`;
   const ord = counted.filter(x => x.st !== "ok" || (x.w != null && x.w < 2)).sort((p, q) => (p.q > 0) - (q.q > 0) || (p.w ?? 99) - (q.w ?? 99));
@@ -1106,7 +1188,7 @@ function viewDash(){
   const list = S.dfilt === "order" ? null : D.items.filter(x => (S.dfilt === "exp" ? D.expMap[x.a.id] : x.q != null && (!S.dfilt || x.st === S.dfilt)) && (!S.dgrp || gOf(x.a) === S.dgrp));
   const rowHtml = x => { const a = x.a, ex = D.expMap[a.id], col = x.st === "out" ? "var(--outc)" : x.st === "low" ? "var(--lowc)" : "var(--okc)"; return `<div class="prod">${prodPic(a)}<span class="pn"><b>${esc(a.name)}</b>${x.st === "out" ? `<span class="st out">Out</span>` : x.st === "low" ? `<span class="st low">Low</span>` : ""}</span>
       <span class="q">${x.q != null ? fmtNum(x.q)+` <span class="muted small">${esc(a.unit||"")}</span>` : `<span class="muted small">not counted</span>`}${x.d && !x.ds && !x.ws ? `<span class="chg ${x.d > 0 ? "up" : "down"}">${fmtDiff(x.d)}</span>` : ""}</span>
-      ${(p => p.length ? `<span class="wk">${p.join(" · ")}</span>` : "")([x.ds && `<b class="dsn">+${fmtNum(x.ds)} delivered</b>`, x.ws && `<b class="wsn">−${fmtNum(x.ws)} thrown away</b>`, x.w != null && x.q > 0 && `${weeksTxt(x.w)} · uses about ${fmtUse(x.u)} a week`].filter(Boolean))}
+      ${(p => p.length ? `<span class="wk">${p.join(" · ")}</span>` : "")([x.ds && `<b class="dsn">+${fmtNum(x.ds)} ${LG ? "goods in" : "delivered"}</b>`, x.ws && (LG ? `<b class="whn">−${fmtNum(x.ws)} to the store</b>` : `<b class="wsn">−${fmtNum(x.ws)} thrown away</b>`), wh[a.id] != null && `<span class="whn">Warehouse ${fmtNum(wh[a.id])}</span>`, x.w != null && x.q > 0 && `${weeksTxt(x.w)} · uses about ${fmtUse(x.u)} a week`].filter(Boolean))}
       ${x.q != null ? `<span class="lv" aria-hidden="true"><i style="width:${x.q > 0 ? Math.max(4, Math.round(x.lvl*100)) : 0}%;background:${col}"></i></span>` : ""}
       ${ex ? `<span class="exl">${ex.d < 0 ? "Expired" : "Expires"} ${fmtDate(ex.e)}${ex.d >= 0 ? " ("+(ex.d === 0 ? "today" : "in "+ex.d+" day"+(ex.d===1?"":"s"))+")" : ""}</span>` : ""}</div>`; };
   const ordered = S.dfilt === "order";
@@ -1118,10 +1200,12 @@ function viewDash(){
     return h + rowHtml(x); }).join("") + (cur !== null ? "</div>" : "");
   const flabel = { order: "Order soon", ok: "In stock", low: "Running low", out: "Out of stock", exp: "Expiring within 30 days" }[S.dfilt];
   return `<div class="scroll pad stack dash">
-    ${hero("Stock overview", `Count of ${weekday(D.c.date)}, ${fmtDate(D.c.date)} · ${counted.length} products${oc ? " · a new count is in progress" : ""}`)}
-    <div class="kpis">${kpi("k5 wide","order",ord.length,"Order soon: out, low or gone within 2 weeks")}${kpi("k1","ok",n("ok"),"In stock")}${kpi("k2","low",n("low"),"Low")}${kpi("k3","out",n("out"),"Out")}${kpi("k4","exp",Object.keys(D.expMap).length,"Expiring")}</div>
+    ${placeSw()}
+    ${hero(LG ? "Warehouse stock" : "Stock overview", `${LG ? "Warehouse count" : "Count"} of ${weekday(D.c.date)}, ${fmtDate(D.c.date)} · ${counted.length} products${oc ? " · a new count is in progress" : ""}`)}
+    <div class="kpis">${kpi("k5 wide","order",ord.length,LG ? "Order from the supplier: out, low or gone within 2 weeks" : "Order soon: out, low or gone within 2 weeks")}${kpi("k1","ok",n("ok"),"In stock")}${kpi("k2","low",n("low"),"Low")}${kpi("k3","out",n("out"),"Out")}${kpi("k4","exp",Object.keys(D.expMap).length,"Expiring")}</div>
     <div class="groups">${gcards}</div>
-    <div class="row" id="dlist"><span class="grow small muted">${S.dgrp || flabel ? "Showing "+esc([S.dgrp, flabel].filter(Boolean).join(" · "))+` (${shown.length})` : "Bar = stock compared with the highest of the last 8 counts. Weeks left come from how fast it went down between counts."}</span>${ordered && shown.length ? `<button class="iconbtn" data-act="copyorder">Copy list</button>` : ""}${S.dgrp || S.dfilt ? `<button class="iconbtn" data-act="dclear">Show all</button>` : ""}</div>
+    <div class="row" id="dlist"><span class="grow small muted">${S.dgrp || flabel ? "Showing "+esc([S.dgrp, flabel].filter(Boolean).join(" · "))+` (${shown.length})` : "Bar = stock compared with the highest of the last 8 counts. Weeks left come from how fast it went down between counts."}</span>${S.dgrp || S.dfilt ? `<button class="iconbtn" data-act="dclear">Show all</button>` : ""}</div>
+    ${ordered && shown.length ? `<div class="row" style="gap:8px">${LG ? "" : `<button class="btn primary grow" data-act="fillup">Deliver from warehouse</button>`}<button class="btn grow" data-act="copyorder">Copy list</button></div>` : ""}
     ${rows || `<div class="card muted">Nothing here right now.</div>`}
   </div>`;
 }
@@ -1141,6 +1225,7 @@ const Sync = {
   savePending(){ try { localStorage.setItem("sc-pending", JSON.stringify(this.pending)); } catch(e) {} },
   // Every change is kept on the phone first and sent a moment later; without signal it is sent once the phone is back online.
   put(key, value){
+    this.local = true; // this phone changed something: the next pull applies the sheet even if it looks the same as last time
     this.pending[key] = value == null ? null : JSON.parse(JSON.stringify(value)); this.savePending();
     clearTimeout(this.timer); this.timer = setTimeout(() => this.flush(), 800);
   },
@@ -1161,33 +1246,34 @@ const Sync = {
   async pull(){
     const j = await this.call({ op: "load" }), data = j.data || {};
     // Empty sheet: the first phone uploads what it has (e.g. a loaded backup or the product list).
-    if (!("artikel" in data) && S.articles.length && !this.seeded) { this.seeded = true; this.put("artikel", { items: S.articles }); Object.values(S.counts).forEach(c => this.put("count:"+c.id, c)); Object.values(S.dels || {}).forEach(d => this.put((isW(d) ? "wst:" : "del:")+d.id, d)); return; }
+    if (!("artikel" in data) && S.articles.length && !this.seeded) { this.seeded = true; this.put("artikel", { items: S.articles }); Object.values(S.counts).forEach(c => this.put(ckey(c), c)); Object.values(S.dels || {}).forEach(d => this.put(MVKEY[kindOf(d)]+d.id, d)); return; }
     const arts = "artikel" in this.pending ? S.articles : ((data.artikel && data.artikel.items) || []);
     const counts = {}, push = new Set(), gone = [];
-    Object.keys(data).forEach(k => { if (k.startsWith("count:") && data[k]) counts[k.slice(6)] = data[k]; });
+    const isCK = k => k.startsWith("count:") || k.startsWith("lcount:"), ckId = k => k.slice(k.indexOf(":") + 1);
+    Object.keys(data).forEach(k => { if (isCK(k) && data[k]) counts[ckId(k)] = k[0] === "l" ? { ...data[k], loc: "lager" } : data[k]; });
     Object.keys(counts).forEach(id => { const loc = S.counts[id]; if (!loc) return;
       const m = mergeCount(loc, counts[id]); if (cSig(m) !== cSig(counts[id])) push.add(id); counts[id] = m; });
-    Object.keys(this.pending).forEach(k => { if (!k.startsWith("count:")) return; const id = k.slice(6);
+    Object.keys(this.pending).forEach(k => { if (!isCK(k)) return; const id = ckId(k);
       if (this.pending[k]) { if (!counts[id]) counts[id] = S.counts[id] || this.pending[k]; push.add(id); } else delete counts[id]; });
     // Two phones started a count on the same day: every phone shows them as one (the same one is kept everywhere).
     // The extra count's entries are copied into the kept one; only the phone that started it deletes it.
     const opens = Object.values(counts).filter(c => c.status === "offen").sort((x, y) => x.id < y.id ? -1 : 1);
-    opens.forEach(c => { const keep = opens.find(o => o.date === c.date && counts[o.id]); if (!keep || keep.id === c.id || !counts[c.id]) return;
+    opens.forEach(c => { const keep = opens.find(o => o.date === c.date && placeOf(o) === placeOf(c) && counts[o.id]); if (!keep || keep.id === c.id || !counts[c.id]) return;
       counts[keep.id] = mergeCount(c, counts[keep.id]); push.add(keep.id); delete counts[c.id]; push.delete(c.id);
-      if (!c.by || c.by === DEV) gone.push(c.id); });
+      if (!c.by || c.by === DEV) gone.push(c); });
     const imgs = {};
     Object.keys(data).forEach(k => { if (k.startsWith("img:") && data[k] && data[k].src) imgs[k.slice(4)] = data[k].src; });
     Object.keys(this.pending).forEach(k => { if (!k.startsWith("img:")) return; const id = k.slice(4); if (this.pending[k]) imgs[id] = this.pending[k].src; else delete imgs[id]; });
     const dels = {};
-    const mv = k => k.startsWith("del:") || k.startsWith("wst:");
-    Object.keys(data).forEach(k => { if (mv(k) && data[k] && data[k].art) dels[k.slice(4)] = k[0] === "w" ? { ...data[k], k: "w" } : data[k]; });
+    const mv = k => k.startsWith("del:") || k.startsWith("wst:") || k.startsWith("lin:");
+    Object.keys(data).forEach(k => { if (mv(k) && data[k] && data[k].art) dels[k.slice(4)] = k[0] === "w" ? { ...data[k], k: "w" } : k[0] === "l" ? { ...data[k], k: "in" } : data[k]; });
     Object.keys(this.pending).forEach(k => { if (!mv(k)) return; const id = k.slice(4); if (this.pending[k]) dels[id] = this.pending[k]; else delete dels[id]; });
     const sig = JSON.stringify([arts, counts, imgs, dels]);
     const wasOff = S.offline; if (S.offline) S.offline = false;
-    if (sig === this.sig && !push.size && !gone.length) return wasOff ? softRender() : undefined;
-    this.sig = sig; S.articles = arts.map(x => ({ ...x })); S.counts = JSON.parse(JSON.stringify(counts)); S.imgs = imgs; S.dels = JSON.parse(JSON.stringify(dels));
+    if (sig === this.sig && !this.local && !push.size && !gone.length) return wasOff ? softRender() : undefined;
+    this.sig = sig; this.local = false; S.articles = arts.map(x => ({ ...x })); S.counts = JSON.parse(JSON.stringify(counts)); S.imgs = imgs; S.dels = JSON.parse(JSON.stringify(dels));
     Store.saveLocal();
-    push.forEach(id => { if (counts[id]) this.put("count:" + id, counts[id]); }); gone.forEach(id => this.put("count:" + id, null));
+    push.forEach(id => { if (counts[id]) this.put(ckey(counts[id]), counts[id]); }); gone.forEach(c => this.put(ckey(c), null)); this.local = false;
     softRender();
   },
   start(){
@@ -1261,12 +1347,13 @@ function viewCount(){
   const status = S.offline ? `<div class="note">${S.mode === "sheet" ? "No connection right now. Counting still works; everything is sent as soon as the phone is online again." : "No connection to the database. The data shown may be out of date."}</div>` : "";
   if (!arts.length) return `<div class="scroll pad stack">${status}${noArticlesBox()}</div>`;
   if (!c) {
-    const last = countsList()[0];
-    return `<div class="scroll pad stack">${status}
-      <div class="card stack"><div class="muted small">${weekday(today())}, ${fmtDate(today())}</div><h1>This week’s stock count</h1>
-      <p class="muted" style="margin:0">${sortedArticles().length} products in the list.${last ? " Last count: "+fmtDate(last.date)+"." : ""}</p>
+    const last = countsList()[0], LG = S.place === "lager", other = LG ? "laden" : "lager", oo = openCount(other);
+    return `<div class="scroll pad stack">${status}${placeSw()}
+      ${oo ? `<div class="note row" style="gap:10px"><span class="grow">A ${PL[other].toLowerCase()} count is in progress.</span><button class="iconbtn" data-place="${other}">Go to it</button></div>` : ""}
+      <div class="card stack"><div class="muted small">${weekday(today())}, ${fmtDate(today())}</div><h1>${LG ? "Warehouse count" : "This week’s stock count"}</h1>
+      <p class="muted" style="margin:0">${sortedArticles().length} products in the list.${last ? " Last count: "+fmtDate(last.date)+"." : LG ? " Count what is in the warehouse once. After that the app keeps the warehouse stock up to date with goods in and deliveries to the store. Skip products that aren’t kept there." : ""}</p>
       ${areaOptions().length > 1 ? `<label class="stack" style="gap:4px"><span class="muted small">What to count?</span>${areaSelect()}</label>` : ""}
-      <button class="btn primary big" data-act="start">Start stock count</button></div>
+      <button class="btn primary big" data-act="start">${LG ? "Start warehouse count" : "Start stock count"}</button></div>
       ${arts.some(a=>a.sample) ? `<div class="note">These are sample products. Load your real list under “Products”.</div>` : ""}
     </div>`;
   }
@@ -1274,20 +1361,20 @@ function viewCount(){
   const a = arts[S.idx];
   if (S.entryKey !== c.id+"|"+a.id) { const v = c.qty[a.id]; S.entry = v != null ? fmtNum(v) : ""; S.fresh = true; S.entryKey = c.id+"|"+a.id; }
   const done = arts.filter(x => c.qty[x.id] != null).length;
-  const prev = lastQty(a.id, c);
+  const prev = lastQty(a.id, c), P = placeOf(c);
   S.kp = true;
   return `<div class="count pad">${status}
     <div class="count-top">${areaSelect() || '<span class="grow"></span>'}
       <button class="iconbtn" data-act="search" aria-label="Search products">Search</button>
       <button class="iconbtn" data-act="finishsheet">Finish</button></div>
-    <span class="pos">${S.idx+1} / ${arts.length} · ${done} counted${S.area ? " in this area" : ""}</span>
+    <span class="pos">${P === "lager" ? '<span class="lpill">Warehouse</span> ' : ""}${S.idx+1} / ${arts.length} · ${done} counted${S.area ? " in this area" : ""}</span>
     <div class="bar" aria-hidden="true"><i style="width:${Math.round(done/arts.length*100)}%"></i></div>
     <div class="article">
       <div class="ahead">${prodPic(a, "lg")}<div class="stack" style="gap:6px;min-width:0">${tag(a)}
       <div class="name">${esc(a.name)}</div></div></div>
-      ${a.nr || a.min != null && a.min !== "" ? `<div class="meta"><span>${a.nr ? "No. "+esc(a.nr) : ""}</span><span>${a.min != null && a.min !== "" ? "Minimum: "+fmtNum(a.min) : ""}</span></div>` : ""}
+      ${a.nr || hasMinP(a, P) ? `<div class="meta"><span>${a.nr ? "No. "+esc(a.nr) : ""}</span><span>${hasMinP(a, P) ? "Minimum: "+fmtNum(minOf(a, P)) : ""}</span></div>` : ""}
     </div>
-    ${prev ? `<button class="same" data-act="same">Same as last week: <b>${fmtNum(prev.v)}</b> ${esc(a.unit||"")} ›</button>` : ""}
+    ${prev ? `<button class="same" data-act="same">${P === "lager" ? "Same as last count:" : "Same as last week:"} <b>${fmtNum(prev.v)}</b> ${esc(a.unit||"")} ›</button>` : ""}
     <div class="extras">
       <button data-act="exp" class="${(c.exp||{})[a.id] ? "set" : ""}">${(c.exp||{})[a.id] ? "Expires: "+fmtDate(c.exp[a.id]) : "+ Expiry date"}</button>
       <button data-act="note" class="${(c.note||{})[a.id] ? "set" : ""}">${(c.note||{})[a.id] ? "Note: "+esc(c.note[a.id]) : "+ Note"}</button>
@@ -1313,13 +1400,13 @@ function renderQty(){
     : `<span class="num">${esc(S.entry)}</span>${unit}`;
 }
 function viewHistory(){
-  const cs = countsList();
-  if (!cs.length) return `<div class="scroll pad stack"><div class="card empty-state"><h1>No stock count yet</h1><p class="muted">Every count is saved here with its date and can be exported as an Excel file.</p></div></div>`;
+  const cs = countsList(), LG = S.place === "lager";
+  if (!cs.length) return `<div class="scroll pad stack">${placeSw()}<div class="card empty-state"><h1>${LG ? "No warehouse count yet" : "No stock count yet"}</h1><p class="muted">Every count is saved here with its date and can be exported as an Excel file.</p></div></div>`;
   const n = S.articles.length || 1;
-  return `<div class="scroll pad stack">
-    <div class="card stack" style="gap:10px"><h1 style="font-size:20px">Monthly inventory checklist</h1>
+  return `<div class="scroll pad stack">${placeSw()}
+    ${LG ? "" : `<div class="card stack" style="gap:10px"><h1 style="font-size:20px">Monthly inventory checklist</h1>
       <p class="muted small" style="margin:0">Fills the store’s Excel template: weekly counts, dates and month.</p>
-      ${monthsWithCounts().map((mk, i) => `<button class="btn ${i === 0 ? "primary" : ""}" data-act="exporttpl" data-mk="${esc(mk)}">Excel for ${esc(monthName(mk))}</button>`).join("")}</div>
+      ${monthsWithCounts().map((mk, i) => `<button class="btn ${i === 0 ? "primary" : ""}" data-act="exporttpl" data-mk="${esc(mk)}">Excel for ${esc(monthName(mk))}</button>`).join("")}</div>`}
     <div class="hbtns"><button class="btn" data-act="exportall">All counts (table)</button>
     <button class="btn" data-act="backup">Backup file</button></div>
     <div class="list">${cs.map(c => { const roster = articlesForCount(c), k = roster.filter(a => c.qty[a.id] != null).length; return `
@@ -1331,12 +1418,12 @@ function viewHistory(){
 const batchOf = d => d.b || "x" + d.id;
 function dlvBatches(){
   const m = new Map();
-  movesList().forEach(d => { const k = batchOf(d); if (!m.has(k)) m.set(k, { b: k, date: d.date, at: d.at, items: [], w: isW(d), why: d.why, late: !!d.late }); m.get(k).items.push(d); });
+  movesList().forEach(d => { const k = batchOf(d); if (!m.has(k)) m.set(k, { b: k, date: d.date, at: d.at, items: [], w: isW(d), k: kindOf(d), why: d.why, late: !!d.late }); m.get(k).items.push(d); });
   return [...m.values()].sort((x, y) => y.date.localeCompare(x.date) || y.at - x.at);
 }
-function startDraft(b, w){
-  if (!b) S.dlvDraft = w ? { b: "", k: "w", why: "expired", date: today(), items: {} } : { b: "", date: today(), items: {} };
-  else { const g = dlvBatches().find(x => x.b === b); if (!g) return; S.dlvDraft = { b, date: g.date, at: g.at, items: Object.fromEntries(g.items.map(d => [d.art, d.qty])), ...(g.w ? { k: "w", why: g.why || "other" } : {}) }; }
+function startDraft(b, k){
+  if (!b) S.dlvDraft = k === "w" ? { b: "", k: "w", why: "expired", date: today(), items: {} } : k === "in" ? { b: "", k: "in", date: today(), items: {} } : { b: "", date: today(), items: {} };
+  else { const g = dlvBatches().find(x => x.b === b); if (!g) return; S.dlvDraft = { b, date: g.date, at: g.at, items: Object.fromEntries(g.items.map(d => [d.art, d.qty])), ...(g.k === "w" ? { k: "w", why: g.why || "other" } : g.k === "in" ? { k: "in" } : {}) }; }
   S.dlvF = ""; S.dlvQ = ""; saveDraft(); render();
 }
 // One delivery = one entry per product, all with the same batch id (b) and date. Editing rewrites the batch.
@@ -1350,11 +1437,11 @@ function saveBatch(){
   old.forEach(d => { if (!keep.has(d.id)) removeDelivery(d.id); });
   ids.forEach(id => { const o = old.find(x => x.art === id), t = o && o.date === date ? o.at : fxc && fxc.date === date ? lateAt(fxc, id) : at;
     const d = { id: b + "_" + id, b, art: id, qty: D.items[id], date, at: t, rec: now, by: DEV };
-    if (W) { d.k = "w"; d.why = D.why || "other"; } if (fxc || (o && o.late)) d.late = 1;
+    if (W) { d.k = "w"; d.why = D.why || "other"; } if (D.k === "in") d.k = "in"; if (fxc || (o && o.late)) d.late = 1;
     S.dels[d.id] = d; Store.saveDel(d); });
   S.dlvDraft = null; saveDraft();
   const pn = ids.length + " product" + (ids.length === 1 ? "" : "s");
-  toast(W ? (ids.length ? "Saved: " + pn + " thrown away" : "Entry deleted") : ids.length ? "Delivery saved: " + pn : "Delivery deleted"); render();
+  toast(W ? (ids.length ? "Saved: " + pn + " thrown away" : "Entry deleted") : D.k === "in" ? (ids.length ? "Goods in saved: " + pn : "Entry deleted") : ids.length ? "Delivery saved: " + pn : "Delivery deleted"); render();
 }
 function viewDlv(){
   const D = S.dlvDraft, pos = {}; sortedArticles().forEach((a, i) => pos[a.id] = i);
@@ -1364,43 +1451,48 @@ function viewDlv(){
     const wtop = Object.entries(wsum).sort((x, y) => y[1] - x[1]).map(([id, q]) => { const a = S.articles.find(z => z.id === id); return a ? esc(a.name) + " " + fmtNum(q) + " " + esc(a.unit || "") : ""; }).filter(Boolean);
     return `<div class="scroll pad stack">
       <div class="card stack" style="gap:10px">
-        <p class="muted small" style="margin:0">When goods come in, add every product of that delivery in one go. Threw something away (expired, damaged)? Add that too. Then stock and usage stay right.</p>
-        <button class="btn primary big" data-act="dlvnew">+ New delivery</button>
-        <button class="btn" data-act="wstnew">Thrown away</button></div>
+        <p class="muted small" style="margin:0">Add every product of one delivery in one go. A delivery to the store comes out of the warehouse. Goods arriving at the warehouse and things thrown away in the store go here too. Then stock and usage stay right.</p>
+        <button class="btn primary big" data-act="dlvnew">+ Delivery to the store</button>
+        <button class="btn" data-act="innew">+ Goods in at the warehouse</button>
+        <button class="btn" data-act="wstnew">Thrown away in the store</button></div>
       ${wtop.length ? `<p class="small" style="margin:0"><b>Thrown away in ${esc(monthName(mk))}:</b> ${wtop.slice(0, 5).join(" · ")}${wtop.length > 5 ? " …" : ""}</p>` : ""}
-      ${gs.length ? `<h2>Past entries</h2>` + shown.map(g => `<div class="list"><div class="dg-head${g.w ? " w" : ""}"><span class="t"><b>${weekday(g.date)}, ${fmtDate(g.date)}</b><span class="muted small">${g.w ? `<span class="wpill">Thrown away · ${esc(WHY[g.why] || "Other")}</span> ` : ""}${g.items.length} product${g.items.length === 1 ? "" : "s"}${g.late ? " · added after the count" : ""}</span></span><button class="iconbtn" data-act="dlvedit" data-id="${esc(g.b)}">Edit</button></div>
+      ${gs.length ? `<h2>Past entries</h2>` + shown.map(g => `<div class="list"><div class="dg-head${g.w ? " w" : ""}"><span class="t"><b>${weekday(g.date)}, ${fmtDate(g.date)}</b><span class="muted small">${g.w ? `<span class="wpill">Thrown away · ${esc(WHY[g.why] || "Other")}</span> ` : g.k === "in" ? `<span class="inpill">Goods in · warehouse</span> ` : ""}${g.items.length} product${g.items.length === 1 ? "" : "s"}${g.late ? " · added after the count" : ""}</span></span><button class="iconbtn" data-act="dlvedit" data-id="${esc(g.b)}">Edit</button></div>
         ${g.items.slice().sort((x, y) => (pos[x.art] ?? 1e9) - (pos[y.art] ?? 1e9)).map(d => { const a = S.articles.find(z => z.id === d.art);
           return `<div class="dl-row">${a ? prodPic(a) : ""}<span class="t"><b>${esc(a ? a.name : "Deleted product")}</b></span><span class="v${g.w ? " w" : ""}">${g.w ? "−" : "+"}${fmtNum(d.qty)} <span class="muted small">${esc(a && a.unit || "")}</span></span></div>`; }).join("")}</div>`).join("")
         + (gs.length > 6 ? `<button class="btn" data-act="dlvall">${S.dlvAll ? "Show fewer" : "Show all " + gs.length + " entries"}</button>` : "")
       : `<p class="muted small" style="margin:0">No deliveries recorded yet.</p>`}
     </div>`;
   }
-  const DD = dashData(), stock = {}, ord = new Set(), W = D.k === "w", exp = new Set(DD ? Object.keys(DD.expMap) : []);
-  if (DD) DD.items.forEach(x => { if (x.q == null) return; stock[x.a.id] = x.q; if (x.st !== "ok" || (x.w != null && x.w < 2)) ord.add(x.a.id); });
+  const W = D.k === "w", IN = D.k === "in", DD = dashData("laden"), LD = dashData("lager"), stock = {}, wh = {}, ord = new Set(), exp = new Set(DD ? Object.keys(DD.expMap) : []);
+  if (DD) DD.items.forEach(x => { if (x.q == null) return; stock[x.a.id] = x.q; if (!IN && (x.st !== "ok" || (x.w != null && x.w < 2))) ord.add(x.a.id); });
+  if (LD) LD.items.forEach(x => { if (x.q == null) return; wh[x.a.id] = x.q; if (IN && (x.st !== "ok" || (x.w != null && x.w < 2))) ord.add(x.a.id); });
+  const fills = W || IN ? [] : fillSugg().filter(x => D.items[x.id] == null);
   const n = Object.keys(D.items).length;
   const list = sortedArticles().filter(a => S.dlvF === "order" ? ord.has(a.id) : S.dlvF === "exp" ? exp.has(a.id) : S.dlvF === "added" ? D.items[a.id] != null : true);
   let cat = null;
   const rows = list.map((a, i) => { let h = ""; if (i === 0 || (a.cat||"") !== cat) { h = (i ? "</div>" : "") + `<h2>${tag(a) || "No area"}</h2><div class="list">`; cat = a.cat||""; }
     const q = D.items[a.id], st = stock[a.id];
-    return h + `<button class="item" data-dqa="${esc(a.id)}" data-s="${esc(a.name + " " + (a.cat||"") + " " + (a.nr||""))}">${prodPic(a)}<span class="t"><b>${esc(a.name)}</b><span class="muted small">${st != null ? "In store: " + fmtNum(st) + " " + esc(a.unit||"") : esc(a.unit||"")}</span></span><span class="dqp${W ? " w" : ""} ${q != null ? "on" : ""}">${q != null ? (W ? "−" : "+") + fmtNum(q) : (W ? "−" : "+")}</span></button>`; }).join("") + (list.length ? "</div>" : "");
+    return h + `<button class="item" data-dqa="${esc(a.id)}" data-s="${esc(a.name + " " + (a.cat||"") + " " + (a.nr||""))}">${prodPic(a)}<span class="t"><b>${esc(a.name)}</b><span class="muted small">${(IN ? [wh[a.id] != null && "Warehouse: " + fmtNum(wh[a.id])] : W ? [st != null && "In store: " + fmtNum(st)] : [st != null && "Store: " + fmtNum(st), wh[a.id] != null && "Warehouse: " + fmtNum(wh[a.id])]).filter(Boolean).join(" · ") + " " + esc(a.unit||"")}</span></span><span class="dqp${W ? " w" : ""} ${q != null ? "on" : ""}">${q != null ? (W ? "−" : "+") + fmtNum(q) : (W ? "−" : "+")}</span></button>`; }).join("") + (list.length ? "</div>" : "");
   return `<div class="scroll pad stack">
-    <div class="card stack" style="gap:10px"><div class="dl-head"><h1>${W ? (D.b ? "Edit thrown away" : "Thrown away") : D.b ? "Edit delivery" : "New delivery"}</h1><button class="iconbtn" data-act="dlvcancel">Cancel</button></div>
-      <label class="stack" style="gap:4px"><span class="muted small">${W ? "Thrown away on" : "Delivered on"}</span><input type="date" id="dlvDate" value="${esc(D.date)}" max="${today()}"></label>
+    <div class="card stack" style="gap:10px"><div class="dl-head"><h1>${W ? (D.b ? "Edit thrown away" : "Thrown away") : IN ? (D.b ? "Edit goods in" : "Goods in at the warehouse") : D.b ? "Edit delivery" : "Warehouse → Store"}</h1><button class="iconbtn" data-act="dlvcancel">Cancel</button></div>
+      <label class="stack" style="gap:4px"><span class="muted small">${W ? "Thrown away on" : IN ? "Arrived on" : "Delivered on"}</span><input type="date" id="dlvDate" value="${esc(D.date)}" max="${today()}"></label>
       ${W ? `<div class="stack" style="gap:6px"><span class="muted small">Why?</span><div class="chips">${Object.entries(WHY).map(([k, l]) => `<button class="chipf" data-why="${k}" aria-pressed="${D.why === k}">${l}</button>`).join("")}</div></div>` : ""}
-      <p class="muted small" style="margin:0">${W ? "Tap each product you threw away and type the amount." : "Tap each product that came in and type the amount."} Save once at the end.</p></div>
-    <div class="chips"><button class="chipf" aria-pressed="${!S.dlvF}" data-dlvf="">All</button>${W ? (exp.size ? `<button class="chipf" aria-pressed="${S.dlvF === "exp"}" data-dlvf="exp">Expiring · ${exp.size}</button>` : "") : ord.size ? `<button class="chipf" aria-pressed="${S.dlvF === "order"}" data-dlvf="order">Order soon · ${ord.size}</button>` : ""}<button class="chipf" aria-pressed="${S.dlvF === "added"}" data-dlvf="added">Added · ${n}</button></div>
+      <p class="muted small" style="margin:0">${W ? "Tap each product you threw away and type the amount." : IN ? "Tap each product that arrived at the warehouse and type the amount." : "Tap each product you bring to the store and type the amount. It comes out of the warehouse stock."} Save once at the end.</p></div>
+    <div class="chips"><button class="chipf" aria-pressed="${!S.dlvF}" data-dlvf="">All</button>${W ? (exp.size ? `<button class="chipf" aria-pressed="${S.dlvF === "exp"}" data-dlvf="exp">Expiring · ${exp.size}</button>` : "") : ord.size ? `<button class="chipf" aria-pressed="${S.dlvF === "order"}" data-dlvf="order">${IN ? "To order" : "Store needs"} · ${ord.size}</button>` : ""}<button class="chipf" aria-pressed="${S.dlvF === "added"}" data-dlvf="added">Added · ${n}</button></div>
+    ${fills.length ? `<button class="btn" data-act="fillup">Fill up what runs low (${fills.length})</button>` : ""}
     <input type="search" id="dlq" placeholder="Find a product …" autocomplete="off" value="${esc(S.dlvQ)}" aria-label="Find a product">
     <div id="dlist2" class="stack" style="gap:12px">${rows}</div>
     <p class="muted" id="dlqEmpty" ${list.length ? "hidden" : ""}>${S.dlvF === "added" ? "Nothing added yet. Tap “All” and pick the products." : "No product matches."}</p>
-    <div class="dlvbar"><button class="btn primary big" data-act="dlvsave" ${n || D.b ? "" : "disabled"}>${W ? (n ? "Save · " + n + " product" + (n === 1 ? "" : "s") + " thrown away" : D.b ? "Save (removes this entry)" : "Save") : n ? "Save delivery · " + n + " product" + (n === 1 ? "" : "s") : D.b ? "Save (removes this delivery)" : "Save delivery"}</button></div>
-    ${D.b ? `<button class="btn danger" data-act="dlvdel">${W ? "Delete this entry" : "Delete this delivery"}</button>` : ""}
+    <div class="dlvbar"><button class="btn primary big" data-act="dlvsave" ${n || D.b ? "" : "disabled"}>${W ? (n ? "Save · " + n + " product" + (n === 1 ? "" : "s") + " thrown away" : D.b ? "Save (removes this entry)" : "Save") : IN ? (n ? "Save goods in · " + n + " product" + (n === 1 ? "" : "s") : D.b ? "Save (removes this entry)" : "Save goods in") : n ? "Save delivery · " + n + " product" + (n === 1 ? "" : "s") : D.b ? "Save (removes this delivery)" : "Save delivery"}</button></div>
+    ${D.b ? `<button class="btn danger" data-act="dlvdel">${W || IN ? "Delete this entry" : "Delete this delivery"}</button>` : ""}
   </div>`;
 }
 // Amount for one product of the delivery: same keypad as counting (12 + 8 adds up).
 function renderDq(){
   const el = $("#dqv"); if (!el || !S.sheet) return;
   const A = S.sheet.arg, a = S.articles.find(x => x.id === (A && A.art || A)), u = `<span class="unit">${esc(a && a.unit || "")}</span>`, e = String(S.dq ?? "");
-  const ask = S.sheet.name === "dq" && S.dlvDraft && S.dlvDraft.k === "w" ? "How many thrown away?" : "How many came in?";
+  const dk = S.sheet.name === "dq" && S.dlvDraft ? S.dlvDraft.k || "t" : "", ask = dk === "w" ? "How many thrown away?" : dk === "in" ? "How many arrived?" : dk === "t" ? "How many to the store?" : "How many came in?";
+  const wv = $("#dqwarn"); if (wv) { const n = entrySum(e), m = +wv.dataset.max; wv.hidden = !(n != null && n > m); }
   el.innerHTML = e === "" ? `<span class="num empty">${ask}</span>`
     : e.includes("+") ? `<span class="expr">${esc(e.replace(/\+/g, " + "))} =</span><span class="num">${fmtNum(entrySum(e) ?? 0)}</span>${u}`
     : `<span class="num">${esc(e)}</span>${u}`;
@@ -1416,28 +1508,29 @@ function dkey(k){
 function dqOk(){
   const id = S.sheet && S.sheet.arg, n = entrySum(S.dq ?? ""); if (!S.dlvDraft || !id) return closeSheet();
   if (n == null) delete S.dlvDraft.items[id];
-  else if (n <= 0) { toast(S.dlvDraft.k === "w" ? "Type how many were thrown away" : "Type how many came in"); return; }
+  else if (n <= 0) { toast(S.dlvDraft.k === "w" ? "Type how many were thrown away" : S.dlvDraft.k === "in" ? "Type how many arrived" : "Type how many came in"); return; }
   else S.dlvDraft.items[id] = n;
   saveDraft(); closeSheet(); render();
 }
 function viewDetail(c){
-  const arts = articlesForCount(c); let cat = null; const pc = prevCount(c); const ro = reorderList(c); const anyMin = arts.some(a => a.min != null && a.min !== "");
+  const P = placeOf(c), LG = P === "lager";
+  const arts = articlesForCount(c); let cat = null; const pc = prevCount(c); const ro = reorderList(c); const anyMin = arts.some(a => hasMinP(a, P));
   const rows = arts.map(a => { let h = ""; if ((a.cat||"") !== cat) { cat = a.cat||""; h = cat ? `<tr><th colspan="2">${tag(a)}</th></tr>` : ""; }
     const pv = pc ? pc.qty[a.id] : null; const cur = c.qty[a.id];
     const prevHtml = pv != null ? `<span class="prevline">before ${fmtNum(pv)}${cur != null ? " ("+fmtDiff(cur - pv)+")" : ""}</span>` : "";
     const ex = [(c.exp||{})[a.id] && "Expires: "+fmtDate(c.exp[a.id]), (c.note||{})[a.id] && "Note: "+c.note[a.id]].filter(Boolean).join(" · ");
     return h + `<tr><td>${esc(a.name)}${ex ? `<div class="extra-info">${esc(ex)}</div>` : ""}</td><td class="n">${cur != null ? fmtNum(cur) + " <span class='muted small'>"+esc(a.unit||"")+"</span>" : "<span class='muted'>–</span>"}${prevHtml}</td></tr>`; }).join("");
-  const roHtml = ro.length ? `<div class="reorder"><h3>Reorder (${ro.length})</h3><ul>${ro.map(a => `<li><b>${esc(a.name)}</b> – ${fmtNum(c.qty[a.id])} ${esc(a.unit||"")} left, minimum ${fmtNum(a.min)}</li>`).join("")}</ul></div>`
+  const roHtml = ro.length ? `<div class="reorder"><h3>Reorder (${ro.length})</h3><ul>${ro.map(a => `<li><b>${esc(a.name)}</b> – ${fmtNum(c.qty[a.id])} ${esc(a.unit||"")} left, minimum ${fmtNum(minOf(a, P))}</li>`).join("")}</ul></div>`
     : anyMin ? `<div class="note" style="background:var(--ok-soft);border-color:transparent">Nothing to reorder: everything is above its minimum.</div>`
     : `<p class="muted small" style="margin:0">Tip: set a minimum for a product under “Products”. The app then shows here what needs reordering.</p>`;
   return `<div class="scroll pad stack">
     <div class="row"><button class="iconbtn" data-act="back">‹ History</button><span class="grow"></span><span class="pill ${c.status==="offen"?"open":"ok"}">${c.status==="offen"?"in progress":"done"}</span></div>
-    <h1>Stock count, ${weekday(c.date)}, ${fmtDate(c.date)}</h1>
-    <div class="row"><button class="btn primary grow" data-act="exporttpl" data-mk="${esc(monthKey(c.date))}">Excel checklist ${esc(monthName(monthKey(c.date)))}</button></div>
+    <h1>${LG ? "Warehouse count" : "Stock count"}, ${weekday(c.date)}, ${fmtDate(c.date)}</h1>
+    ${LG ? "" : `<div class="row"><button class="btn primary grow" data-act="exporttpl" data-mk="${esc(monthKey(c.date))}">Excel checklist ${esc(monthName(monthKey(c.date)))}</button></div>`}
     <button class="btn" data-act="export" data-id="${esc(c.id)}">This count as a simple table</button>
     ${roHtml}
     ${expBox(c)}
-    ${c.status === "abgeschlossen" ? (rs => fcBox("More than possible (" + rs.length + ")", "Higher than the count before plus deliveries. Usually a delivery that wasn’t recorded. Adding it makes the usage right again.", riseRows(c, rs), "warn"))(riseList(c)) : ""}
+    ${c.status === "abgeschlossen" ? (rs => fcBox("More than possible (" + rs.length + ")", LG ? "Higher than the warehouse count before plus goods in, minus deliveries to the store. Usually goods in that weren’t recorded." : "Higher than the count before plus deliveries. Usually a delivery that wasn’t recorded. Adding it makes the usage right again.", riseRows(c, rs), "warn"))(riseList(c)) : ""}
     ${pc ? `<p class="muted small" style="margin:0">Compared with the count of ${fmtDate(pc.date)}.</p>` : ""}
     <div class="card" style="padding:4px 12px"><table><tbody>${rows}</tbody></table></div>
     <div class="row">${c.status==="abgeschlossen" && !openCount() ? `<button class="btn grow" data-act="reopen" data-id="${esc(c.id)}">Reopen</button>` : ""}
@@ -1457,7 +1550,7 @@ function viewArticles(){
         h = (i ? "</div>" : "") + (S.sortMode ? `<h2 class="sorthead"><span>${tag(a) || "No area"}</span><span class="mv"><button data-act="catup" data-cat="${esc(cat)}" aria-label="Move area up">↑</button><button data-act="catdown" data-cat="${esc(cat)}" aria-label="Move area down">↓</button></span></h2>` : `<h2>${tag(a) || "No area"}</h2>`) + `<div class="list">`; }
       if (S.sortMode) { const same = x => x && (x.cat||"") === (a.cat||"");
         return h + `<div class="item"><span class="t"><b>${esc(a.name)}</b></span><span class="mv"><button data-act="up" data-id="${esc(a.id)}" ${same(arts[i-1]) ? "" : "disabled"} aria-label="Move up">↑</button><button data-act="down" data-id="${esc(a.id)}" ${same(arts[i+1]) ? "" : "disabled"} aria-label="Move down">↓</button></span></div>`; }
-      return h + `<button class="item" data-edit="${esc(a.id)}">${prodPic(a)}<span class="t"><b>${esc(a.name)}</b>${a.unit||a.nr||a.min!=null&&a.min!==""?`<span class="muted small">${esc([a.nr && "No. "+a.nr, a.unit, a.min!=null&&a.min!=="" && "Min. "+fmtNum(a.min)].filter(Boolean).join(" · "))}</span>`:""}</span><span class="muted">›</span></button>`; }).join("")}</div></div>
+      return h + `<button class="item" data-edit="${esc(a.id)}">${prodPic(a)}<span class="t"><b>${esc(a.name)}</b>${a.unit||a.nr||a.min!=null&&a.min!==""||a.lmin!=null&&a.lmin!==""?`<span class="muted small">${esc([a.nr && "No. "+a.nr, a.unit, a.min!=null&&a.min!=="" && "Min. "+fmtNum(a.min), a.lmin!=null&&a.lmin!=="" && "Warehouse min. "+fmtNum(a.lmin)].filter(Boolean).join(" · "))}</span>`:""}</span><span class="muted">›</span></button>`; }).join("")}</div></div>
     <p class="muted" id="pqEmpty" hidden>No product matches.</p>
     <h2>Display</h2>
     <div class="list"><button class="item" data-act="bigtext" aria-pressed="${document.documentElement.classList.contains("big")}"><span class="t"><b>Larger text</b><span class="muted small">Only on this phone. The count keypad stays the same.</span></span><span class="sw" aria-hidden="true"><i></i></span></button></div>
@@ -1485,9 +1578,9 @@ function renderSheet(){
   } else if (name === "finish") {
     const c = openCount(), arts = sortedArticles(); if (!c) { S.sheet = null; return renderSheet(); }
     const missing = arts.filter(a => c.qty[a.id] == null), rises = riseList(c), mShown = S.finAll ? missing : missing.slice(0, 5);
-    html = `<div class="scroll pad stack"><h1>Finish this stock count?</h1>
+    html = `<div class="scroll pad stack"><h1>${placeOf(c) === "lager" ? "Finish this warehouse count?" : "Finish this stock count?"}</h1>
       <p style="margin:0">${arts.length - missing.length} of ${arts.length} products counted.${missing.length ? " <b>"+missing.length+" not counted yet</b> – they stay empty." : " Everything is counted."}</p>
-      ${fcBox("More than possible (" + rises.length + ")", "Higher than the last count plus deliveries. Usually a delivery that wasn’t recorded: add it. If it’s a typo, fix the number.", riseRows(c, rises), "warn")}
+      ${fcBox("More than possible (" + rises.length + ")", placeOf(c) === "lager" ? "Higher than the last warehouse count plus goods in, minus deliveries to the store. Usually goods in that weren’t recorded: add them. If it’s a typo, fix the number." : "Higher than the last count plus deliveries. Usually a delivery that wasn’t recorded: add it. If it’s a typo, fix the number.", riseRows(c, rises), "warn")}
       ${fcBox("Not counted yet (" + missing.length + ")", "", mShown.map(a => `<button class="fc-row" data-jump="${esc(a.id)}"><span class="t"><b>${esc(a.name)}</b><span class="muted small">${esc(areaLabel(a) || a.unit || "")}</span></span><span class="muted" aria-hidden="true">›</span></button>`), "", missing.length > 5 ? `<button class="more" data-act="finall">${S.finAll ? "Show fewer" : "Show all " + missing.length}</button>` : "")}
       ${expBox(c)}
       <button class="btn primary big" data-act="finish">Finish and save</button>
@@ -1501,7 +1594,9 @@ function renderSheet(){
       <div class="row"><label class="stack grow" style="gap:4px"><span class="muted small">Group</span><input type="text" id="f_grp" list="grplist" value="${esc(a.grp||"")}" placeholder="e.g. Supplies"></label>
       <label class="stack grow" style="gap:4px"><span class="muted small">Area</span><input type="text" id="f_cat" list="catlist" value="${esc(a.cat)}" placeholder="e.g. Cleaning"></label></div>
       <datalist id="catlist">${cats.map(c=>`<option value="${esc(c)}">`).join("")}</datalist><datalist id="grplist">${grps.map(c=>`<option value="${esc(c)}">`).join("")}</datalist>
-      <label class="stack" style="gap:4px"><span class="muted small">Minimum (at or below this: reorder)</span><input type="text" inputmode="decimal" id="f_min" value="${esc(a.min != null ? fmtNum(a.min) : "")}" placeholder="empty = none"></label>
+      <div class="row"><label class="stack grow" style="gap:4px"><span class="muted small">Minimum in the store</span><input type="text" inputmode="decimal" id="f_min" value="${esc(a.min != null ? fmtNum(a.min) : "")}" placeholder="empty = none"></label>
+      <label class="stack grow" style="gap:4px"><span class="muted small">Minimum in the warehouse</span><input type="text" inputmode="decimal" id="f_lmin" value="${esc(a.lmin != null ? fmtNum(a.lmin) : "")}" placeholder="empty = none"></label></div>
+      <p class="muted small" style="margin:-6px 0 0">At or below the minimum the product shows up under “Order soon”.</p>
       <div class="row"><label class="stack grow" style="gap:4px"><span class="muted small">Unit</span><input type="text" id="f_unit" value="${esc(a.unit)}" placeholder="Units"></label>
       <label class="stack grow" style="gap:4px"><span class="muted small">Item no. (optional)</span><input type="text" id="f_nr" value="${esc(a.nr||"")}"></label></div>
       <button class="btn primary big" type="submit">Save</button>
@@ -1509,11 +1604,13 @@ function renderSheet(){
       <button class="btn" type="button" data-act="close">Cancel</button></form>`;
   } else if (name === "dq") {
     const a = S.articles.find(x => x.id === arg); if (!a || !S.dlvDraft) { S.sheet = null; return renderSheet(); }
-    const has = S.dlvDraft.items[a.id] != null;
-    html = dqHtml(a, "", `<button class="btn ${has ? "danger" : ""}" data-act="${has ? "dqremove" : "close"}">${has ? "Remove" : "Cancel"}</button><button class="btn primary" data-act="dqok">${has ? "Update" : "Add"}</button>`);
+    const has = S.dlvDraft.items[a.id] != null, dk = S.dlvDraft.k || "t", whq = whStock()[a.id], DD = dashData("laden"), sx = DD && DD.items.find(x => x.a.id === a.id), stq = sx ? sx.q : null, u = esc(a.unit || "");
+    const lead = dk === "t" ? [stq != null && "Store: " + fmtNum(stq) + " " + u, whq != null && "Warehouse: " + fmtNum(whq) + " " + u].filter(Boolean).join(" · ") : dk === "in" && whq != null ? "Warehouse now: " + fmtNum(whq) + " " + u : "";
+    html = dqHtml(a, lead + (dk === "t" && whq != null ? `</p><p class="dqwarn" id="dqwarn" data-max="${whq}" hidden>More than the warehouse has (${fmtNum(whq)} ${u}). Fine if the warehouse count is out of date.` : ""), `<button class="btn ${has ? "danger" : ""}" data-act="${has ? "dqremove" : "close"}">${has ? "Remove" : "Cancel"}</button><button class="btn primary" data-act="dqok">${has ? "Update" : "Add"}</button>`);
   } else if (name === "fdq") {
     const a = S.articles.find(x => x.id === arg.art), c = S.counts[arg.cid]; if (!a || !c) { S.sheet = null; return renderSheet(); }
-    html = dqHtml(a, `A delivery before the count of ${fmtDate(c.date)} that was not recorded. How much came in? The suggestion is the smallest possible amount.`, `<button class="btn" data-act="fdqcancel">Cancel</button><button class="btn primary" data-act="fdqok">Add delivery</button>`);
+    const L = placeOf(c) === "lager";
+    html = dqHtml(a, L ? `Goods that arrived at the warehouse before the count of ${fmtDate(c.date)} but were not recorded. How much came in? The suggestion is the smallest possible amount.` : `A delivery before the count of ${fmtDate(c.date)} that was not recorded. How much came in? The suggestion is the smallest possible amount.`, `<button class="btn" data-act="fdqcancel">Cancel</button><button class="btn primary" data-act="fdqok">${L ? "Add goods in" : "Add delivery"}</button>`);
   } else if (name === "import") {
     html = `<div class="pad stack"><h1>Load product list</h1>
       <p class="muted small" style="margin:0">Excel (.xlsx) or CSV. First column, or a column called “Product”, is the name. Optional columns: “Group”, “Area”, “Unit”, “Minimum”, “No”.</p>
@@ -1536,7 +1633,7 @@ function renderSheet(){
     const a = countArts()[S.idx];
     html = `<div class="pad stack"><h1>Is this right?</h1>
       <p style="margin:0;font-size:20px"><b>${esc(a.name)}</b>: ${fmtNum(arg.v)} ${esc(a.unit||"")}</p>
-      <p class="muted" style="margin:0">${arg.pv != null ? (arg.dl ? "Last count plus the deliveries since then is only "+fmtNum(arg.pv)+"." : "Last week it was only "+fmtNum(arg.pv)+".") : "That is a very large number."}</p>
+      <p class="muted" style="margin:0">${arg.pv != null ? (arg.dl ? (S.place === "lager" ? "Last warehouse count plus the goods in since then is only " : "Last count plus the deliveries since then is only ")+fmtNum(arg.pv)+"." : "Last week it was only "+fmtNum(arg.pv)+".") : "That is a very large number."}</p>
       <button class="btn primary big" data-act="checkok">Yes, that’s right</button>
       <button class="btn" data-act="checkfix">Fix it</button></div>`;
   } else if (name === "share") {
@@ -1570,8 +1667,9 @@ function setExtra(kind, val){
 }
 function saveArticle(id){
   const name = $("#f_name").value.trim(); if (!name) return;
-  const mv = $("#f_min").value.trim().replace(",", "."), min = mv === "" || isNaN(parseFloat(mv)) ? null : parseFloat(mv);
-  const vals = { name, grp: $("#f_grp").value.trim(), cat: $("#f_cat").value.trim(), unit: $("#f_unit").value.trim(), nr: $("#f_nr").value.trim(), min };
+  const num = el => { const v = $(el).value.trim().replace(",", "."); return v === "" || isNaN(parseFloat(v)) ? null : parseFloat(v); };
+  const min = num("#f_min"), lmin = num("#f_lmin");
+  const vals = { name, grp: $("#f_grp").value.trim(), cat: $("#f_cat").value.trim(), unit: $("#f_unit").value.trim(), nr: $("#f_nr").value.trim(), min, lmin };
   if (id) { const a = S.articles.find(x=>x.id===id); if (a.name !== vals.name && !a.tpl) vals.tpl = a.name; Object.assign(a, vals); } else S.articles.push({ id: uid(), ...vals });
   Store.saveArticles(); closeSheet(); render();
 }
@@ -1590,6 +1688,7 @@ document.addEventListener("click", e => {
   if (t.dataset.dkey) return dkey(t.dataset.dkey);
   if (t.dataset.dqa) { const q = S.dlvDraft && S.dlvDraft.items[t.dataset.dqa]; S.dq = q != null ? fmtNum(q) : ""; S.dqFresh = true; return openSheet("dq", t.dataset.dqa); }
   if (t.dataset.dlvf != null) { S.dlvF = t.dataset.dlvf; return render(); }
+  if (t.dataset.place) return setPlace(t.dataset.place);
   if (t.dataset.why) { if (S.dlvDraft) { S.dlvDraft.why = t.dataset.why; saveDraft(); } return render(); }
   if (t.dataset.dgrp != null) { S.dgrp = S.dgrp === t.dataset.dgrp ? "" : t.dataset.dgrp; render(); return S.dgrp && showDashList(); }
   if (t.dataset.dfilt != null) { S.dfilt = S.dfilt === t.dataset.dfilt ? "" : t.dataset.dfilt; render(); return S.dfilt && showDashList(); }
@@ -1598,7 +1697,9 @@ document.addEventListener("click", e => {
     case "start": return startCount();
     case "dlvall": S.dlvAll = !S.dlvAll; return render();
     case "dlvnew": return startDraft("");
-    case "wstnew": return startDraft("", true);
+    case "wstnew": return startDraft("", "w");
+    case "innew": return startDraft("", "in");
+    case "fillup": return fillUp();
     case "fdq": { const x = riseList(S.counts[t.dataset.cid]).find(r => r.a.id === id); S.dq = x ? fmtNum(x.rise) : ""; S.dqFresh = true; return openSheet("fdq", { art: id, cid: t.dataset.cid, back: S.sheet ? S.sheet.name : "" }); }
     case "fdqok": return fdqOk();
     case "fdqcancel": if (S.sheet && S.sheet.arg.back === "finish" && openCount()) return openSheet("finish"); return closeSheet();
@@ -1607,9 +1708,9 @@ document.addEventListener("click", e => {
     case "update": return location.reload();
     case "dlvedit": return startDraft(id);
     case "dlvsave": return saveBatch();
-    case "dlvcancel": { const D = S.dlvDraft; if (D && !D.b && Object.keys(D.items).length) return openSheet("confirm", { title: D.k === "w" ? "Discard this entry?" : "Discard this delivery?", text: "The products you added are not saved.", yes: "Discard", run: () => { S.dlvDraft = null; saveDraft(); } });
+    case "dlvcancel": { const D = S.dlvDraft; if (D && !D.b && Object.keys(D.items).length) return openSheet("confirm", { title: D.k ? "Discard this entry?" : "Discard this delivery?", text: "The products you added are not saved.", yes: "Discard", run: () => { S.dlvDraft = null; saveDraft(); } });
       S.dlvDraft = null; saveDraft(); return render(); }
-    case "dlvdel": return openSheet("confirm", { title: S.dlvDraft && S.dlvDraft.k === "w" ? "Delete this entry?" : "Delete this delivery?", text: S.dlvDraft && S.dlvDraft.k === "w" ? "All products of this entry are removed." : "All products of this delivery are removed.", yes: "Delete", run: () => { S.dlvDraft.items = {}; saveBatch(); } });
+    case "dlvdel": return openSheet("confirm", { title: S.dlvDraft && S.dlvDraft.k ? "Delete this entry?" : "Delete this delivery?", text: S.dlvDraft && S.dlvDraft.k ? "All products of this entry are removed." : "All products of this delivery are removed.", yes: "Delete", run: () => { S.dlvDraft.items = {}; saveBatch(); } });
     case "dqok": return dqOk();
     case "dqremove": if (S.dlvDraft && S.sheet) { delete S.dlvDraft.items[S.sheet.arg]; saveDraft(); } closeSheet(); return render();
     case "next": return next();
@@ -1647,7 +1748,7 @@ document.addEventListener("click", e => {
     case "orderall": S.orderAll = !S.orderAll; return render();
     case "delphoto": setPhoto(id, null); return openSheet("edit", id);
     case "reopen": S.counts[id].status = "offen"; delete S.counts[id].closed; touch(S.counts[id], "s"); Store.saveCount(S.counts[id], 0); S.tab = "count"; S.detail = null; return startCount();
-    case "delcount": return openSheet("confirm", { title:"Delete stock count?", text:"The count of "+fmtDate(S.counts[id].date)+" will be deleted for good.", yes:"Delete for good", run:()=>{ delete S.counts[id]; Store.deleteCount(id); S.detail = null; } });
+    case "delcount": return openSheet("confirm", { title:"Delete stock count?", text:"The count of "+fmtDate(S.counts[id].date)+" will be deleted for good.", yes:"Delete for good", run:()=>{ const c0 = S.counts[id]; delete S.counts[id]; Store.deleteCount(id, c0); S.detail = null; } });
   }
 });
 document.addEventListener("change", async e => {
@@ -1674,9 +1775,9 @@ document.addEventListener("keydown", e => {
 });
 const _render = render; render = function(){ _render(); renderQty(); if (S.ready) hideSplash(); };
 // Start screen of the website (purple with the app icon): disappears as soon as the app has something to show.
-function hideSplash(){ const sp = document.getElementById("splash"); if (!sp || sp.classList.contains("gone")) return; sp.classList.add("gone"); setTimeout(() => sp.remove(), 400); }
+function hideSplash(){ if (window.splashReady) return window.splashReady(); const sp = document.getElementById("splash"); if (!sp || sp.classList.contains("gone")) return; sp.classList.add("gone"); setTimeout(() => sp.remove(), 400); }
 // New version: the website looks now and then whether a newer app was uploaded, and offers to switch.
-const APP_BUILD = "2026-12-11-0f09abfe";
+const APP_BUILD = "2026-12-11-25125e7d";
 const Upd = { last: 0, shown: false,
   async check(force){
     if (APP_BUILD === "dev" || this.shown || window.claude || location.protocol !== "https:") return;

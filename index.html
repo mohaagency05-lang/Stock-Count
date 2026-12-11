@@ -376,6 +376,25 @@ body.kp #upd,body.sheet-open #upd{display:none}
 .whn{color:#6b3f86}
 .dqwarn{margin:0;color:var(--danger);font-weight:700;font-size:14px}
 @media (prefers-color-scheme:dark){.inpill,.whn{color:#d9b8f5}}
+/* Date fields: iPhone Safari draws them its own way (centred text, own height, can spill out of the card). */
+input[type=date]{-webkit-appearance:none;appearance:none;display:block;min-width:0;max-width:100%;min-height:52px;line-height:24px;text-align:left;background-color:var(--surface)}
+input[type=date]::-webkit-date-and-time-value{text-align:left;margin:0}
+input[type=date]::-webkit-datetime-edit{padding:0}
+@supports (-webkit-touch-callout:none){input[type=date]{padding-right:44px;background:var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235a6480' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='16' rx='2'/%3E%3Cpath d='M3 10h18M8 3v4M16 3v4'/%3E%3C/svg%3E") no-repeat right 14px center/22px}}
+.drow{display:flex;align-items:center;gap:12px}
+.drow>span{flex:0 0 auto}
+.drow input[type=date]{flex:1;width:auto}
+.frow{align-items:flex-end}
+.qty.ex .num{font-size:40px;line-height:1.05}
+.qty.ex .expr{font-size:16px;line-height:1.25}
+@media (max-height:640px){.sheet .qty.ex .num{font-size:32px}}
+@media (max-width:440px){div.fc-row{flex-wrap:wrap;row-gap:8px}div.fc-row .t{flex-basis:100%}div.fc-row .iconbtn{flex:1}}
+@media (max-width:360px){.chipf{padding:6px 11px;font-size:14px}}
+.whys{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.whys .chipf{text-align:center}
+.srow{display:flex;gap:8px;align-items:stretch}
+.srow input{flex:1;min-width:0}
+.srow .btn{padding:10px 14px;white-space:nowrap;font-size:16px}
 </style>
 
 <div id="app">
@@ -1183,8 +1202,8 @@ function viewDash(){
   const groups = []; sortedArticles().forEach(a => { if (!groups.includes(gOf(a))) groups.push(gOf(a)); });
   const gcards = groups.map(g => { const its = counted.filter(x => gOf(x.a) === g), t = its.length || 1;
     const o = its.filter(x=>x.st==="ok").length, l = its.filter(x=>x.st==="low").length, z = its.filter(x=>x.st==="out").length;
-    return `<button class="gcard ${groupClass(g)}" data-dgrp="${esc(g)}" aria-pressed="${S.dgrp === g}">${groupArt(g)}<span class="gt"><b>${esc(g)}</b><span class="gs">${its.length} products · ${l || z ? [l && l+" low", z && z+" out"].filter(Boolean).join(", ") : "all good"}</span>
-      <span class="mix"><i style="width:${o/t*100}%;background:var(--okc)"></i><i style="width:${l/t*100}%;background:var(--lowc)"></i><i style="width:${z/t*100}%;background:var(--outc)"></i></span></span></button>`; }).join("");
+    return `<button class="gcard ${groupClass(g)}" data-dgrp="${esc(g)}" aria-pressed="${S.dgrp === g}">${groupArt(g)}<span class="gt"><b>${esc(g)}</b><span class="gs">${!its.length ? "Not counted yet" : its.length + " products · " + (l || z ? [l && l+" low", z && z+" out"].filter(Boolean).join(", ") : "all good")}</span>
+      <span class="mix"${its.length ? "" : " hidden"}><i style="width:${o/t*100}%;background:var(--okc)"></i><i style="width:${l/t*100}%;background:var(--lowc)"></i><i style="width:${z/t*100}%;background:var(--outc)"></i></span></span></button>`; }).join("");
   const list = S.dfilt === "order" ? null : D.items.filter(x => (S.dfilt === "exp" ? D.expMap[x.a.id] : x.q != null && (!S.dfilt || x.st === S.dfilt)) && (!S.dgrp || gOf(x.a) === S.dgrp));
   const rowHtml = x => { const a = x.a, ex = D.expMap[a.id], col = x.st === "out" ? "var(--outc)" : x.st === "low" ? "var(--lowc)" : "var(--okc)"; return `<div class="prod">${prodPic(a)}<span class="pn"><b>${esc(a.name)}</b>${x.st === "out" ? `<span class="st out">Out</span>` : x.st === "low" ? `<span class="st low">Low</span>` : ""}</span>
       <span class="q">${x.q != null ? fmtNum(x.q)+` <span class="muted small">${esc(a.unit||"")}</span>` : `<span class="muted small">not counted</span>`}${x.d && !x.ds && !x.ws ? `<span class="chg ${x.d > 0 ? "up" : "down"}">${fmtDiff(x.d)}</span>` : ""}</span>
@@ -1395,6 +1414,7 @@ function renderQty(){
   const a = countArts()[S.idx];
   S.entry = String(S.entry ?? "");
   const unit = `<span class="unit">${esc(a && a.unit || "")}</span>`;
+  el.classList.toggle("ex", S.entry.includes("+"));
   el.innerHTML = S.entry === "" ? `<span class="num empty">Type quantity</span>`
     : S.entry.includes("+") ? `<span class="expr">${esc(S.entry.replace(/\+/g, " + "))} =</span><span class="num">${fmtNum(entrySum(S.entry) ?? 0)}</span>${unit}`
     : `<span class="num">${esc(S.entry)}</span>${unit}`;
@@ -1451,7 +1471,7 @@ function viewDlv(){
     const wtop = Object.entries(wsum).sort((x, y) => y[1] - x[1]).map(([id, q]) => { const a = S.articles.find(z => z.id === id); return a ? esc(a.name) + " " + fmtNum(q) + " " + esc(a.unit || "") : ""; }).filter(Boolean);
     return `<div class="scroll pad stack">
       <div class="card stack" style="gap:10px">
-        <p class="muted small" style="margin:0">Add every product of one delivery in one go. A delivery to the store comes out of the warehouse. Goods arriving at the warehouse and things thrown away in the store go here too. Then stock and usage stay right.</p>
+        <p class="muted small" style="margin:0">Add all products of one delivery in one go. Then stock and usage stay right.</p>
         <button class="btn primary big" data-act="dlvnew">+ Delivery to the store</button>
         <button class="btn" data-act="innew">+ Goods in at the warehouse</button>
         <button class="btn" data-act="wstnew">Thrown away in the store</button></div>
@@ -1472,15 +1492,14 @@ function viewDlv(){
   let cat = null;
   const rows = list.map((a, i) => { let h = ""; if (i === 0 || (a.cat||"") !== cat) { h = (i ? "</div>" : "") + `<h2>${tag(a) || "No area"}</h2><div class="list">`; cat = a.cat||""; }
     const q = D.items[a.id], st = stock[a.id];
-    return h + `<button class="item" data-dqa="${esc(a.id)}" data-s="${esc(a.name + " " + (a.cat||"") + " " + (a.nr||""))}">${prodPic(a)}<span class="t"><b>${esc(a.name)}</b><span class="muted small">${(IN ? [wh[a.id] != null && "Warehouse: " + fmtNum(wh[a.id])] : W ? [st != null && "In store: " + fmtNum(st)] : [st != null && "Store: " + fmtNum(st), wh[a.id] != null && "Warehouse: " + fmtNum(wh[a.id])]).filter(Boolean).join(" · ") + " " + esc(a.unit||"")}</span></span><span class="dqp${W ? " w" : ""} ${q != null ? "on" : ""}">${q != null ? (W ? "−" : "+") + fmtNum(q) : (W ? "−" : "+")}</span></button>`; }).join("") + (list.length ? "</div>" : "");
+    return h + `<button class="item" data-dqa="${esc(a.id)}" data-s="${esc(a.name + " " + (a.cat||"") + " " + (a.nr||""))}">${prodPic(a)}<span class="t"><b>${esc(a.name)}</b><span class="muted small">${(IN ? [wh[a.id] != null && "Warehouse " + fmtNum(wh[a.id]) + " " + esc(a.unit||"")] : W ? [st != null && "In store " + fmtNum(st) + " " + esc(a.unit||"")] : [st != null && "Store " + fmtNum(st), wh[a.id] != null && "Warehouse " + fmtNum(wh[a.id])]).filter(Boolean).join(" · ") || esc(a.unit||"")}</span></span><span class="dqp${W ? " w" : ""} ${q != null ? "on" : ""}">${q != null ? (W ? "−" : "+") + fmtNum(q) : (W ? "−" : "+")}</span></button>`; }).join("") + (list.length ? "</div>" : "");
   return `<div class="scroll pad stack">
-    <div class="card stack" style="gap:10px"><div class="dl-head"><h1>${W ? (D.b ? "Edit thrown away" : "Thrown away") : IN ? (D.b ? "Edit goods in" : "Goods in at the warehouse") : D.b ? "Edit delivery" : "Warehouse → Store"}</h1><button class="iconbtn" data-act="dlvcancel">Cancel</button></div>
-      <label class="stack" style="gap:4px"><span class="muted small">${W ? "Thrown away on" : IN ? "Arrived on" : "Delivered on"}</span><input type="date" id="dlvDate" value="${esc(D.date)}" max="${today()}"></label>
-      ${W ? `<div class="stack" style="gap:6px"><span class="muted small">Why?</span><div class="chips">${Object.entries(WHY).map(([k, l]) => `<button class="chipf" data-why="${k}" aria-pressed="${D.why === k}">${l}</button>`).join("")}</div></div>` : ""}
-      <p class="muted small" style="margin:0">${W ? "Tap each product you threw away and type the amount." : IN ? "Tap each product that arrived at the warehouse and type the amount." : "Tap each product you bring to the store and type the amount. It comes out of the warehouse stock."} Save once at the end.</p></div>
+    <div class="card stack" style="gap:10px"><div class="dl-head"><h1>${W ? (D.b ? "Edit thrown away" : "Thrown away") : IN ? (D.b ? "Edit goods in" : "Goods in") : D.b ? "Edit delivery" : "Warehouse → Store"}</h1><button class="iconbtn" data-act="dlvcancel">Cancel</button></div>
+      <label class="drow"><span class="muted small">${W ? "Thrown away on" : IN ? "Arrived on" : "Delivered on"}</span><input type="date" id="dlvDate" value="${esc(D.date)}" max="${today()}"></label>
+      ${W ? `<div class="stack" style="gap:6px"><span class="muted small">Why?</span><div class="whys">${Object.entries(WHY).map(([k, l]) => `<button class="chipf" data-why="${k}" aria-pressed="${D.why === k}">${l}</button>`).join("")}</div></div>` : ""}
+</div>
     <div class="chips"><button class="chipf" aria-pressed="${!S.dlvF}" data-dlvf="">All</button>${W ? (exp.size ? `<button class="chipf" aria-pressed="${S.dlvF === "exp"}" data-dlvf="exp">Expiring · ${exp.size}</button>` : "") : ord.size ? `<button class="chipf" aria-pressed="${S.dlvF === "order"}" data-dlvf="order">${IN ? "To order" : "Store needs"} · ${ord.size}</button>` : ""}<button class="chipf" aria-pressed="${S.dlvF === "added"}" data-dlvf="added">Added · ${n}</button></div>
-    ${fills.length ? `<button class="btn" data-act="fillup">Fill up what runs low (${fills.length})</button>` : ""}
-    <input type="search" id="dlq" placeholder="Find a product …" autocomplete="off" value="${esc(S.dlvQ)}" aria-label="Find a product">
+    <div class="srow"><input type="search" id="dlq" placeholder="Find a product …" autocomplete="off" value="${esc(S.dlvQ)}" aria-label="Find a product">${fills.length ? `<button class="btn" data-act="fillup" aria-label="Fill up what runs low (${fills.length} products)">Fill up · ${fills.length}</button>` : ""}</div>
     <div id="dlist2" class="stack" style="gap:12px">${rows}</div>
     <p class="muted" id="dlqEmpty" ${list.length ? "hidden" : ""}>${S.dlvF === "added" ? "Nothing added yet. Tap “All” and pick the products." : "No product matches."}</p>
     <div class="dlvbar"><button class="btn primary big" data-act="dlvsave" ${n || D.b ? "" : "disabled"}>${W ? (n ? "Save · " + n + " product" + (n === 1 ? "" : "s") + " thrown away" : D.b ? "Save (removes this entry)" : "Save") : IN ? (n ? "Save goods in · " + n + " product" + (n === 1 ? "" : "s") : D.b ? "Save (removes this entry)" : "Save goods in") : n ? "Save delivery · " + n + " product" + (n === 1 ? "" : "s") : D.b ? "Save (removes this delivery)" : "Save delivery"}</button></div>
@@ -1493,6 +1512,7 @@ function renderDq(){
   const A = S.sheet.arg, a = S.articles.find(x => x.id === (A && A.art || A)), u = `<span class="unit">${esc(a && a.unit || "")}</span>`, e = String(S.dq ?? "");
   const dk = S.sheet.name === "dq" && S.dlvDraft ? S.dlvDraft.k || "t" : "", ask = dk === "w" ? "How many thrown away?" : dk === "in" ? "How many arrived?" : dk === "t" ? "How many to the store?" : "How many came in?";
   const wv = $("#dqwarn"); if (wv) { const n = entrySum(e), m = +wv.dataset.max; wv.hidden = !(n != null && n > m); }
+  el.classList.toggle("ex", e.includes("+"));
   el.innerHTML = e === "" ? `<span class="num empty">${ask}</span>`
     : e.includes("+") ? `<span class="expr">${esc(e.replace(/\+/g, " + "))} =</span><span class="num">${fmtNum(entrySum(e) ?? 0)}</span>${u}`
     : `<span class="num">${esc(e)}</span>${u}`;
@@ -1591,13 +1611,13 @@ function renderSheet(){
     html = `<form class="pad stack scroll" id="editForm"><h1>${a.id ? "Edit product" : "New product"}</h1>
       ${a.id ? `<div class="photo">${prodPic(a, "xl")}<div class="btns"><label class="btn">${(S.imgs||{})[a.id] ? "Change photo" : "Add photo"}<input type="file" id="photoIn" data-id="${esc(a.id)}" accept="image/*" hidden></label>${(S.imgs||{})[a.id] ? `<button class="btn danger" type="button" data-act="delphoto" data-id="${esc(a.id)}">Remove photo</button>` : `<span class="muted small">Without a photo the app shows a drawing.</span>`}</div></div>` : ""}
       <label class="stack" style="gap:4px"><span class="muted small">Name</span><input type="text" id="f_name" value="${esc(a.name)}" required></label>
-      <div class="row"><label class="stack grow" style="gap:4px"><span class="muted small">Group</span><input type="text" id="f_grp" list="grplist" value="${esc(a.grp||"")}" placeholder="e.g. Supplies"></label>
+      <div class="row frow"><label class="stack grow" style="gap:4px"><span class="muted small">Group</span><input type="text" id="f_grp" list="grplist" value="${esc(a.grp||"")}" placeholder="e.g. Supplies"></label>
       <label class="stack grow" style="gap:4px"><span class="muted small">Area</span><input type="text" id="f_cat" list="catlist" value="${esc(a.cat)}" placeholder="e.g. Cleaning"></label></div>
       <datalist id="catlist">${cats.map(c=>`<option value="${esc(c)}">`).join("")}</datalist><datalist id="grplist">${grps.map(c=>`<option value="${esc(c)}">`).join("")}</datalist>
-      <div class="row"><label class="stack grow" style="gap:4px"><span class="muted small">Minimum in the store</span><input type="text" inputmode="decimal" id="f_min" value="${esc(a.min != null ? fmtNum(a.min) : "")}" placeholder="empty = none"></label>
-      <label class="stack grow" style="gap:4px"><span class="muted small">Minimum in the warehouse</span><input type="text" inputmode="decimal" id="f_lmin" value="${esc(a.lmin != null ? fmtNum(a.lmin) : "")}" placeholder="empty = none"></label></div>
+      <div class="row frow"><label class="stack grow" style="gap:4px"><span class="muted small">Min. in store</span><input type="text" inputmode="decimal" id="f_min" value="${esc(a.min != null ? fmtNum(a.min) : "")}" placeholder="empty = none"></label>
+      <label class="stack grow" style="gap:4px"><span class="muted small">Min. in warehouse</span><input type="text" inputmode="decimal" id="f_lmin" value="${esc(a.lmin != null ? fmtNum(a.lmin) : "")}" placeholder="empty = none"></label></div>
       <p class="muted small" style="margin:-6px 0 0">At or below the minimum the product shows up under “Order soon”.</p>
-      <div class="row"><label class="stack grow" style="gap:4px"><span class="muted small">Unit</span><input type="text" id="f_unit" value="${esc(a.unit)}" placeholder="Units"></label>
+      <div class="row frow"><label class="stack grow" style="gap:4px"><span class="muted small">Unit</span><input type="text" id="f_unit" value="${esc(a.unit)}" placeholder="Units"></label>
       <label class="stack grow" style="gap:4px"><span class="muted small">Item no. (optional)</span><input type="text" id="f_nr" value="${esc(a.nr||"")}"></label></div>
       <button class="btn primary big" type="submit">Save</button>
       ${a.id ? `<button class="btn danger" type="button" data-act="delart" data-id="${esc(a.id)}">Delete product</button>` : ""}
@@ -1610,7 +1630,7 @@ function renderSheet(){
   } else if (name === "fdq") {
     const a = S.articles.find(x => x.id === arg.art), c = S.counts[arg.cid]; if (!a || !c) { S.sheet = null; return renderSheet(); }
     const L = placeOf(c) === "lager";
-    html = dqHtml(a, L ? `Goods that arrived at the warehouse before the count of ${fmtDate(c.date)} but were not recorded. How much came in? The suggestion is the smallest possible amount.` : `A delivery before the count of ${fmtDate(c.date)} that was not recorded. How much came in? The suggestion is the smallest possible amount.`, `<button class="btn" data-act="fdqcancel">Cancel</button><button class="btn primary" data-act="fdqok">${L ? "Add goods in" : "Add delivery"}</button>`);
+    html = dqHtml(a, L ? `Goods in before the count of ${fmtDate(c.date)} that weren’t recorded. How much came in? Suggested: the least it can be.` : `A delivery before the count of ${fmtDate(c.date)} that wasn’t recorded. How much came in? Suggested: the least it can be.`, `<button class="btn" data-act="fdqcancel">Cancel</button><button class="btn primary" data-act="fdqok">${L ? "Add goods in" : "Add delivery"}</button>`);
   } else if (name === "import") {
     html = `<div class="pad stack"><h1>Load product list</h1>
       <p class="muted small" style="margin:0">Excel (.xlsx) or CSV. First column, or a column called “Product”, is the name. Optional columns: “Group”, “Area”, “Unit”, “Minimum”, “No”.</p>
@@ -1777,7 +1797,7 @@ const _render = render; render = function(){ _render(); renderQty(); if (S.ready
 // Start screen of the website (purple with the app icon): disappears as soon as the app has something to show.
 function hideSplash(){ if (window.splashReady) return window.splashReady(); const sp = document.getElementById("splash"); if (!sp || sp.classList.contains("gone")) return; sp.classList.add("gone"); setTimeout(() => sp.remove(), 400); }
 // New version: the website looks now and then whether a newer app was uploaded, and offers to switch.
-const APP_BUILD = "2026-12-11-25125e7d";
+const APP_BUILD = "2026-12-11-317a54e8";
 const Upd = { last: 0, shown: false,
   async check(force){
     if (APP_BUILD === "dev" || this.shown || window.claude || location.protocol !== "https:") return;

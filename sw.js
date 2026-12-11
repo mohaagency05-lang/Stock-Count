@@ -1,6 +1,6 @@
 // Keeps the app usable offline. Only the app's own files, the two Excel libraries and the font are stored;
 // the Google Sheet sync and anything else always go straight to the network. Error pages are never stored.
-const CACHE = "stock-count-v19";
+const CACHE = "stock-count-v20";
 const SHELL = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "icon-maskable-512.png"];
 const LIBRARIES = [
   "https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js",

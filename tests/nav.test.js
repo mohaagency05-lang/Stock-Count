@@ -1,10 +1,12 @@
 // Bottom menu, page titles, swipe between tabs, menu hidden while typing, keypad and delivery save bar above the menu.
 const L = require('./lib');
+// A one-finger swipe. Plain events with touch lists, because WebKit has no Touch constructor.
 const swipe = (p, x0, x1, y) => p.evaluate(([x0, x1, y]) => {
   const el = document.elementFromPoint(x0, y) || document.body;
-  const mk = x => new Touch({ identifier: 1, target: el, clientX: x, clientY: y });
-  el.dispatchEvent(new TouchEvent('touchstart', { touches: [mk(x0)], changedTouches: [mk(x0)], bubbles: true }));
-  el.dispatchEvent(new TouchEvent('touchend', { touches: [], changedTouches: [mk(x1)], bubbles: true }));
+  const fire = (type, touches, changed) => { const e = new Event(type, { bubbles: true, cancelable: true });
+    Object.defineProperty(e, 'touches', { value: touches }); Object.defineProperty(e, 'changedTouches', { value: changed }); el.dispatchEvent(e); };
+  const t = x => ({ identifier: 1, target: el, clientX: x, clientY: y, pageX: x, pageY: y + scrollY });
+  fire('touchstart', [t(x0)], [t(x0)]); fire('touchend', [], [t(x1)]);
 }, [x0, x1, y]);
 const title = p => p.textContent('.ptitle');
 (async () => {

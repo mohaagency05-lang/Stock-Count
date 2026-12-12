@@ -1,0 +1,15 @@
+{
+  "name": "stock-count",
+  "private": true,
+  "description": "Weekly stock count app for the store (website on GitHub Pages).",
+  "scripts": {
+    "build": "node tools/build.js",
+    "test": "node tests/run.js",
+    "test:webkit": "BROWSER=webkit node tests/run.js"
+  },
+  "devDependencies": {
+    "jszip": "3.10.1",
+    "playwright": "1.63.0",
+    "xlsx": "0.18.5"
+  }
+}

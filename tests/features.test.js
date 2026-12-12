@@ -1,0 +1,76 @@
+// Thrown away, finish check (more than possible / not counted yet / forgot a delivery), WASTE in the Excel template, larger text.
+const L = require('./lib'); const ok = L.ok;
+(async () => {
+  const b = await L.launch();
+  const p = await L.phone(b, { html: L.page({ head: 'site', hook: true }), seed: true });
+  await L.open(p, { wait: 3200 });
+  ok('start screen gone after load', (await p.locator('#splash').count()) === 0);
+  // ---- thrown away ----
+  await p.click('[data-tab="dlv"]'); await p.click('[data-act="wstnew"]'); await p.waitForTimeout(150);
+  ok('title Thrown away, reason Expired preselected', (await p.textContent('.dl-head h1')) === 'Thrown away' && await p.getAttribute('[data-why="expired"]', 'aria-pressed') === 'true');
+  ok('Expiring chip shown', (await p.locator('[data-dlvf="exp"]').count()) === 1);
+  await p.click('#dlist2 [data-dqa="o000"]'); ok('keypad asks "How many thrown away?"', (await p.textContent('#dqv')).includes('thrown away'));
+  await p.click('[data-dkey="2"]'); await p.click('[data-act="dqok"]');
+  ok('row pill shows −2', (await p.textContent('#dlist2 [data-dqa="o000"] .dqp')) === '−2');
+  await p.screenshot({ path: 'features-waste-draft.png' });
+  await p.click('[data-act="dlvsave"]'); await p.waitForTimeout(200);
+  ok('list: pill + −2', (await p.textContent('.dg-head')).includes('Thrown away · Expired') && (await p.textContent('.dl-row .v.w')).includes('−2'));
+  ok('month summary', (await p.textContent('#main')).includes('Thrown away in December 2026: Acai bucket 2'));
+  await p.screenshot({ path: 'features-waste-list.png', fullPage: false });
+  await p.click('[data-tab="dash"]'); await p.waitForTimeout(150);
+  const acai = (await p.locator('.prod', { hasText: 'Acai bucket' }).first().textContent()).replace(/\s+/g, ' ');
+  ok('dashboard 93 and −2 thrown away: ' + acai.slice(0, 70), /93 Units/.test(acai) && acai.includes('−2 thrown away'));
+  // ---- finish check ----
+  await p.click('[data-tab="count"]'); await p.click('[data-act="start"]'); await p.waitForTimeout(200);
+  for (const k of '120') await p.click(`[data-key="${k}"]`); await p.click('[data-act="next"]'); await p.waitForTimeout(150);
+  ok('no typo dialog for 120', !(await p.locator('.sheet').count()));
+  await p.click('[data-act="finishsheet"]'); await p.waitForTimeout(150);
+  const fin = (await p.textContent('.sheet')).replace(/\s+/g, ' ');
+  ok('finish: more than possible (1), 27 more: ' + fin.slice(0, 220), fin.includes('More than possible (1)') && fin.includes('Now 120 Units, last count 95 − 2 thrown away. That is 27 more than possible.'));
+  ok('finish: not counted yet (87), 5 rows + Show all', fin.includes('Not counted yet (87)') && (await p.locator('.sheet button.fc-row').count()) === 5 && fin.includes('Show all 87'));
+  await p.screenshot({ path: 'features-finish.png' });
+  await p.click('.sheet [data-act="fdq"]'); await p.waitForTimeout(100);
+  ok('forgot-delivery keypad prefilled 27', (await p.textContent('#dqv')).replace(/\s+/g, '').startsWith('27'));
+  await p.screenshot({ path: 'features-fdq.png' });
+  await p.click('[data-dkey="del"]'); await p.click('[data-dkey="3"]'); await p.click('[data-dkey="0"]'); await p.click('[data-act="fdqok"]'); await p.waitForTimeout(150);
+  ok('back on finish sheet, rise box gone', (await p.textContent('.sheet h1')) === 'Finish this stock count?' && !(await p.textContent('.sheet')).includes('More than possible'));
+  const fx = await p.evaluate(() => { const c = __t.openCount(), d = Object.values(__t.S.dels).find(x => x.late); return d && { qty: d.qty, late: d.late, before: d.at < __t.countedAt(c, 'o000'), b: d.b.startsWith('fx'), date: d.date === c.date }; });
+  ok('late delivery saved before the count: ' + JSON.stringify(fx), fx && fx.qty === 30 && fx.before && fx.b && fx.date);
+  await p.click('.sheet [data-act="finall"]'); ok('show all → 87 rows', (await p.locator('.sheet button.fc-row').count()) === 87);
+  await p.locator('.sheet button.fc-row').nth(2).click(); await p.waitForTimeout(150);
+  ok('tap row jumps to Coconut flakes', !(await p.locator('.sheet').count()) && (await p.textContent('.article .name')) === 'Coconut flakes');
+  await p.click('[data-act="prev"]'); await p.waitForTimeout(100);
+  const prevName = await p.textContent('.article .name');
+  const was = await p.evaluate(n => { const a = __t.S.articles.find(x => x.name === n), c = __t.countsList().filter(x => x.status === 'abgeschlossen').sort((x, y) => x.date < y.date ? 1 : -1)[0]; return c.qty[a.id]; }, prevName);
+  for (const k of String(was + 15)) await p.click(`[data-key="${k}"]`); await p.click('[data-act="next"]'); await p.waitForTimeout(100);
+  await p.click('[data-act="finishsheet"]'); await p.waitForTimeout(100);
+  ok(`${prevName} ${was} → ${was + 15} flagged`, (await p.textContent('.sheet')).includes(prevName));
+  await p.click('[data-act="finish"]'); await p.waitForTimeout(250);
+  const det = (await p.textContent('#main')).replace(/\s+/g, ' ');
+  ok('history detail shows the box with + Delivery, no Fix', det.includes('More than possible (1)') && (await p.locator('#main [data-act="fdq"]').count()) === 1 && (await p.locator('#main .fc [data-jump]').count()) === 0);
+  await p.screenshot({ path: 'features-detail.png' });
+  // ---- Excel template with WASTE ----
+  const dlP = p.waitForEvent('download', { timeout: 8000 }).catch(() => null);
+  await p.click('#main [data-act="exporttpl"]'); await p.waitForTimeout(1200);
+  if (await p.locator('[data-act="dlfile"]').count()) await p.click('[data-act="dlfile"]');
+  const dl = await dlP; if (dl) { await dl.saveAs('features.xlsx');
+    const x = await L.xlsxCells('features.xlsx', ['L5', 'L6']);
+    ok('template: L5 WASTE, L6 = 2 (Acai): ' + JSON.stringify(x), x.L5 === 'WASTE' && x.L6 === '2'); } else ok('template download', false);
+  // ---- larger text ----
+  await p.click('[data-tab="articles"]'); await p.waitForTimeout(100);
+  await p.click('[data-act="bigtext"]'); await p.waitForTimeout(100);
+  ok('larger text on: zoom 1.15', await p.evaluate(() => document.documentElement.classList.contains('big') && getComputedStyle(document.querySelector('#main')).zoom === '1.15'));
+  await p.reload(); await p.waitForTimeout(700);
+  ok('still on after reload', await p.evaluate(() => document.documentElement.classList.contains('big')));
+  await p.click('[data-tab="dash"]'); await p.waitForTimeout(150); await p.screenshot({ path: 'features-big-dash.png' });
+  const wide = await p.evaluate(() => document.documentElement.scrollWidth); ok('no sideways scrolling with larger text: ' + wide, wide <= 390);
+  await p.click('[data-tab="count"]'); await p.click('[data-act="start"]').catch(() => {}); await p.waitForTimeout(200);
+  ok('keypad not zoomed', await p.evaluate(() => document.body.classList.contains('kp') && getComputedStyle(document.querySelector('#main')).zoom === '1'));
+  await p.click('[data-tab="dlv"]'); await p.click('[data-act="dlvnew"]'); await p.waitForTimeout(150); await p.screenshot({ path: 'features-big-dlv.png' });
+  const bar = await p.evaluate(() => { const r = document.querySelector('.dlvbar .btn').getBoundingClientRect(), n = document.querySelector('#tabs').getBoundingClientRect(); return [Math.round(r.bottom), Math.round(n.top)]; });
+  ok('save bar above the menu with larger text ' + bar, bar[0] <= bar[1]);
+  await p.click('[data-act="dlvcancel"]');
+  await p.click('[data-tab="articles"]'); await p.click('[data-act="bigtext"]');
+  ok('larger text off', await p.evaluate(() => !document.documentElement.classList.contains('big')));
+  await L.done(b);
+})();

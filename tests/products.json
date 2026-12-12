@@ -1,0 +1,706 @@
+[
+{
+"id": "o000",
+"name": "Acai bucket",
+"grp": "Toppings",
+"cat": "Toppings",
+"unit": "Units",
+"nr": ""
+},
+{
+"id": "o001",
+"name": "Condensed milk",
+"grp": "Toppings",
+"cat": "Toppings",
+"unit": "Units",
+"nr": ""
+},
+{
+"id": "o002",
+"name": "Powdered milk",
+"grp": "Toppings",
+"cat": "Toppings",
+"unit": "Units",
+"nr": ""
+},
+{
+"id": "o003",
+"name": "Coconut flakes",
+"grp": "Toppings",
+"cat": "Toppings",
+"unit": "Kilo",
+"nr": ""
+},
+{
+"id": "o004",
+"name": "Ovomaltine muesli",
+"grp": "Toppings",
+"cat": "Toppings",
+"unit": "Units",
+"nr": ""
+},
+{
+"id": "o005",
+"name": "Keto granola",
+"grp": "Toppings",
+"cat": "Toppings",
+"unit": "Units",
+"nr": ""
+},
+{
+"id": "o006",
+"name": "Oats",
+"grp": "Toppings",
+"cat": "Toppings",
+"unit": "Kilo",
+"nr": ""
+},
+{
+"id": "o007",
+"name": "Plain granola",
+"grp": "Toppings",
+"cat": "Toppings",
+"unit": "Units",
+"nr": ""
+},
+{
+"id": "o008",
+"name": "Almonds",
+"grp": "Toppings",
+"cat": "Toppings",
+"unit": "Kilo",
+"nr": ""
+},
+{
+"id": "o009",
+"name": "Cashew nuts",
+"grp": "Toppings",
+"cat": "Toppings",
+"unit": "Kilo",
+"nr": ""
+},
+{
+"id": "o010",
+"name": "Paçoca Zero",
+"grp": "Toppings",
+"cat": "Toppings",
+"unit": "Units",
+"nr": ""
+},
+{
+"id": "o011",
+"name": "Bee Honey",
+"grp": "Toppings",
+"cat": "Toppings",
+"unit": "Units",
+"nr": ""
+},
+{
+"id": "o012",
+"name": "Peanut butter",
+"grp": "Toppings",
+"cat": "Toppings",
+"unit": "Units",
+"nr": ""
+},
+{
+"id": "o013",
+"name": "Pistachio cream",
+"grp": "Toppings",
+"cat": "Toppings",
+"unit": "Units",
+"nr": ""
+},
+{
+"id": "o014",
+"name": "Hazelnut Choco Cream",
+"grp": "Toppings",
+"cat": "Toppings",
+"unit": "Units",
+"nr": ""
+},
+{
+"id": "o015",
+"name": "Whey protein",
+"grp": "Toppings",
+"cat": "Toppings",
+"unit": "Units",
+"nr": ""
+},
+{
+"id": "o016",
+"name": "Plant protein",
+"grp": "Toppings",
+"cat": "Toppings",
+"unit": "Units",
+"nr": ""
+},
+{
+"id": "o017",
+"name": "Collagen",
+"grp": "Toppings",
+"cat": "Toppings",
+"unit": "Units",
+"nr": ""
+},
+{
+"id": "o018",
+"name": "Chia seeds",
+"grp": "Toppings",
+"cat": "Toppings",
+"unit": "Kilo",
+"nr": ""
+},
+{
+"id": "o019",
+"name": "Flaxseed",
+"grp": "Toppings",
+"cat": "Toppings",
+"unit": "Kilo",
+"nr": ""
+},
+{
+"id": "o020",
+"name": "Sunflower seeds",
+"grp": "Toppings",
+"cat": "Toppings",
+"unit": "Kilo",
+"nr": ""
+},
+{
+"id": "o021",
+"name": "Cacao nibs",
+"grp": "Toppings",
+"cat": "Toppings",
+"unit": "Kilo",
+"nr": ""
+},
+{
+"id": "o022",
+"name": "Coco chips",
+"grp": "Toppings",
+"cat": "Toppings",
+"unit": "Units",
+"nr": ""
+},
+{
+"id": "o023",
+"name": "Matcha powder",
+"grp": "Toppings",
+"cat": "Toppings",
+"unit": "Kilo",
+"nr": ""
+},
+{
+"id": "o024",
+"name": "Strawberry puree",
+"grp": "Toppings",
+"cat": "Toppings",
+"unit": "Units",
+"nr": ""
+},
+{
+"id": "o025",
+"name": "Mango puree",
+"grp": "Toppings",
+"cat": "Toppings",
+"unit": "Units",
+"nr": ""
+},
+{
+"id": "o026",
+"name": "Yoghurt",
+"grp": "Toppings",
+"cat": "Toppings",
+"unit": "Units",
+"nr": ""
+},
+{
+"id": "o027",
+"name": "Classic",
+"grp": "Supplies",
+"cat": "Serving Supplies",
+"unit": "Package",
+"nr": ""
+},
+{
+"id": "o028",
+"name": "Works",
+"grp": "Supplies",
+"cat": "Serving Supplies",
+"unit": "Package",
+"nr": ""
+},
+{
+"id": "o029",
+"name": "Oak",
+"grp": "Supplies",
+"cat": "Serving Supplies",
+"unit": "Package",
+"nr": ""
+},
+{
+"id": "o030",
+"name": "Spoons (Package)",
+"grp": "Supplies",
+"cat": "Serving Supplies",
+"unit": "Package",
+"nr": ""
+},
+{
+"id": "o031",
+"name": "Spoons (Box)",
+"grp": "Supplies",
+"cat": "Serving Supplies",
+"unit": "Box",
+"nr": ""
+},
+{
+"id": "o032",
+"name": "Straws",
+"grp": "Supplies",
+"cat": "Serving Supplies",
+"unit": "Package",
+"nr": ""
+},
+{
+"id": "o033",
+"name": "Lids",
+"grp": "Supplies",
+"cat": "Serving Supplies",
+"unit": "Package",
+"nr": ""
+},
+{
+"id": "o034",
+"name": "Coffee cups",
+"grp": "Supplies",
+"cat": "Serving Supplies",
+"unit": "Package",
+"nr": ""
+},
+{
+"id": "o035",
+"name": "Coffee cup lids",
+"grp": "Supplies",
+"cat": "Serving Supplies",
+"unit": "Package",
+"nr": ""
+},
+{
+"id": "o036",
+"name": "Oatmeal bowls",
+"grp": "Supplies",
+"cat": "Serving Supplies",
+"unit": "Package",
+"nr": ""
+},
+{
+"id": "o037",
+"name": "Napkins",
+"grp": "Supplies",
+"cat": "Serving Supplies",
+"unit": "Package",
+"nr": ""
+},
+{
+"id": "o038",
+"name": "Paper bags",
+"grp": "Supplies",
+"cat": "Delivery",
+"unit": "Box",
+"nr": ""
+},
+{
+"id": "o039",
+"name": "Cup holders",
+"grp": "Supplies",
+"cat": "Delivery",
+"unit": "Row",
+"nr": ""
+},
+{
+"id": "o040",
+"name": "Stickers",
+"grp": "Supplies",
+"cat": "Delivery",
+"unit": "Units",
+"nr": ""
+},
+{
+"id": "o041",
+"name": "Staples",
+"grp": "Supplies",
+"cat": "Delivery",
+"unit": "Package",
+"nr": ""
+},
+{
+"id": "o042",
+"name": "Dish Soap",
+"grp": "Supplies",
+"cat": "Cleaning",
+"unit": "Units",
+"nr": ""
+},
+{
+"id": "o043",
+"name": "Bleach",
+"grp": "Supplies",
+"cat": "Cleaning",
+"unit": "Units",
+"nr": ""
+},
+{
+"id": "o044",
+"name": "Floor cleaner",
+"grp": "Supplies",
+"cat": "Cleaning",
+"unit": "Units",
+"nr": ""
+},
+{
+"id": "o045",
+"name": "Kitchen paper",
+"grp": "Supplies",
+"cat": "Cleaning",
+"unit": "Units",
+"nr": ""
+},
+{
+"id": "o046",
+"name": "Toilett cleaner",
+"grp": "Supplies",
+"cat": "Cleaning",
+"unit": "Units",
+"nr": ""
+},
+{
+"id": "o047",
+"name": "Toilett paper",
+"grp": "Supplies",
+"cat": "Cleaning",
+"unit": "Units",
+"nr": ""
+},
+{
+"id": "o048",
+"name": "Hand soap",
+"grp": "Supplies",
+"cat": "Cleaning",
+"unit": "Units",
+"nr": ""
+},
+{
+"id": "o049",
+"name": "Hand paper",
+"grp": "Supplies",
+"cat": "Cleaning",
+"unit": "Units",
+"nr": ""
+},
+{
+"id": "o050",
+"name": "Glass cleaner",
+"grp": "Supplies",
+"cat": "Cleaning",
+"unit": "Units",
+"nr": ""
+},
+{
+"id": "o051",
+"name": "Sponges",
+"grp": "Supplies",
+"cat": "Cleaning",
+"unit": "Units",
+"nr": ""
+},
+{
+"id": "o052",
+"name": "Gloves M",
+"grp": "Supplies",
+"cat": "Cleaning",
+"unit": "Units",
+"nr": ""
+},
+{
+"id": "o053",
+"name": "Desinfectant",
+"grp": "Supplies",
+"cat": "Cleaning",
+"unit": "Units",
+"nr": ""
+},
+{
+"id": "o054",
+"name": "Blue Trash bags",
+"grp": "Supplies",
+"cat": "Cleaning",
+"unit": "Roll",
+"nr": ""
+},
+{
+"id": "o055",
+"name": "Black trash bags",
+"grp": "Supplies",
+"cat": "Cleaning",
+"unit": "Roll",
+"nr": ""
+},
+{
+"id": "o056",
+"name": "Plastic Folie",
+"grp": "Supplies",
+"cat": "Cleaning",
+"unit": "Units",
+"nr": ""
+},
+{
+"id": "o057",
+"name": "Main printer paper",
+"grp": "Supplies",
+"cat": "Printing",
+"unit": "Units",
+"nr": ""
+},
+{
+"id": "o058",
+"name": "Envelopes",
+"grp": "Supplies",
+"cat": "Printing",
+"unit": "Units",
+"nr": ""
+},
+{
+"id": "o059",
+"name": "Oak Matcha Tea",
+"grp": "Other",
+"cat": "Drinks",
+"unit": "Units",
+"nr": ""
+},
+{
+"id": "o060",
+"name": "Still Water",
+"grp": "Other",
+"cat": "Drinks",
+"unit": "Units",
+"nr": ""
+},
+{
+"id": "o061",
+"name": "Sparkling Water",
+"grp": "Other",
+"cat": "Drinks",
+"unit": "Units",
+"nr": ""
+},
+{
+"id": "o062",
+"name": "CoconutWater",
+"grp": "Other",
+"cat": "Drinks",
+"unit": "Units",
+"nr": ""
+},
+{
+"id": "o063",
+"name": "Oat Milk",
+"grp": "Other",
+"cat": "Drinks",
+"unit": "Units",
+"nr": ""
+},
+{
+"id": "o064",
+"name": "Oat Barista",
+"grp": "Other",
+"cat": "Drinks",
+"unit": "Units",
+"nr": ""
+},
+{
+"id": "o065",
+"name": "Coconut Milk",
+"grp": "Other",
+"cat": "Drinks",
+"unit": "Units",
+"nr": ""
+},
+{
+"id": "o066",
+"name": "Almond Milk",
+"grp": "Other",
+"cat": "Drinks",
+"unit": "Units",
+"nr": ""
+},
+{
+"id": "o067",
+"name": "Cow Milk",
+"grp": "Other",
+"cat": "Drinks",
+"unit": "Units",
+"nr": ""
+},
+{
+"id": "o068",
+"name": "Oak Bar Chocolate Prailine",
+"grp": "Other",
+"cat": "Snacks",
+"unit": "Units",
+"nr": ""
+},
+{
+"id": "o069",
+"name": "Oak Bar Cookies and Cream",
+"grp": "Other",
+"cat": "Snacks",
+"unit": "Units",
+"nr": ""
+},
+{
+"id": "o070",
+"name": "Oak Bar Strawberry",
+"grp": "Other",
+"cat": "Snacks",
+"unit": "Units",
+"nr": ""
+},
+{
+"id": "o071",
+"name": "OakPac",
+"grp": "Other",
+"cat": "Snacks",
+"unit": "Units",
+"nr": ""
+},
+{
+"id": "o072",
+"name": "Peanut Butter 500gr",
+"grp": "Other",
+"cat": "Other",
+"unit": "Units",
+"nr": ""
+},
+{
+"id": "o073",
+"name": "Mini Keto Granola Bags",
+"grp": "Other",
+"cat": "Other",
+"unit": "Units",
+"nr": ""
+},
+{
+"id": "o074",
+"name": "Coffee Beans",
+"grp": "Other",
+"cat": "Other",
+"unit": "Units",
+"nr": ""
+},
+{
+"id": "o075",
+"name": "Matchaland cans",
+"grp": "Other",
+"cat": "Other",
+"unit": "Units",
+"nr": ""
+},
+{
+"id": "o076",
+"name": "Parrots",
+"grp": "Merchandise",
+"cat": "Merchandise",
+"unit": "Units",
+"nr": ""
+},
+{
+"id": "o077",
+"name": "Straw Bottle White",
+"grp": "Merchandise",
+"cat": "Merchandise",
+"unit": "Units",
+"nr": ""
+},
+{
+"id": "o078",
+"name": "Straw Bottle Black",
+"grp": "Merchandise",
+"cat": "Merchandise",
+"unit": "Units",
+"nr": ""
+},
+{
+"id": "o080",
+"name": "European Tour Bag",
+"grp": "Merchandise",
+"cat": "Merchandise",
+"unit": "Units",
+"nr": ""
+},
+{
+"id": "o081",
+"name": "Black Tote Bag",
+"grp": "Merchandise",
+"cat": "Merchandise",
+"unit": "Units",
+"nr": ""
+},
+{
+"id": "o082",
+"name": "European Tour T-Shirt",
+"grp": "Merchandise",
+"cat": "Merchandise",
+"unit": "Units",
+"nr": ""
+},
+{
+"id": "o085",
+"name": "Stay Cool Bottle White",
+"grp": "Merchandise",
+"cat": "Merchandise",
+"unit": "Units",
+"nr": ""
+},
+{
+"id": "o086",
+"name": "Stay Cool Bottle Black",
+"grp": "Merchandise",
+"cat": "Merchandise",
+"unit": "Units",
+"nr": ""
+},
+{
+"id": "o087",
+"name": "Stainless Bottle Green",
+"grp": "Merchandise",
+"cat": "Merchandise",
+"unit": "Units",
+"nr": ""
+},
+{
+"id": "o088",
+"name": "Stainless Bottle Purple",
+"grp": "Merchandise",
+"cat": "Merchandise",
+"unit": "Units",
+"nr": ""
+},
+{
+"id": "o083",
+"name": "Short Sleeve",
+"grp": "Merchandise",
+"cat": "Uniforms",
+"unit": "Units",
+"nr": ""
+},
+{
+"id": "o084",
+"name": "Long Sleeve",
+"grp": "Merchandise",
+"cat": "Uniforms",
+"unit": "Units",
+"nr": ""
+}
+]

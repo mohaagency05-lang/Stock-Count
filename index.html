@@ -292,6 +292,18 @@ nav.tabs button{flex:1 1 auto;min-width:0;font-size:clamp(12px,3.5vw,15px);paddi
 .chips{display:flex;gap:8px;flex-wrap:wrap}
 .chipf{border:2px solid var(--line);background:var(--surface);border-radius:99px;padding:7px 14px;font-size:15px;font-weight:700;color:var(--muted)}
 .chipf[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);color:var(--fg)}
+/* Dashboard search and the movements of one product */
+.dash [hidden]{display:none!important}
+button.prod{width:100%;border:0;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button.prod:active{background:var(--accent-soft)}
+.sheet .ahead{display:flex;gap:12px;align-items:center}
+.mvsum{display:flex;flex-wrap:wrap;gap:6px}
+.mvsum span{border-radius:99px;padding:5px 11px;background:var(--accent-soft);font-size:15px;font-weight:700}
+.mvr{padding:12px 14px}
+.mvr .v{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:18px;margin-left:auto}
+.mvr .v.in{color:var(--ok)} .mvr .v.out{color:var(--danger)}
+.mvd{width:12px;height:12px;border-radius:50%;flex:0 0 auto;background:var(--accent)}
+.mvd.in{background:var(--ok)} .mvd.out{background:var(--danger)}
 .dqp{min-width:48px;height:38px;padding:0 12px;border-radius:99px;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:18px;border:2px solid var(--line);color:var(--accent);font-variant-numeric:tabular-nums;white-space:nowrap;flex:0 0 auto}
 .dqp.on{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
 .dlvbar{position:sticky;bottom:0;z-index:5;padding:14px 0 calc(12px + env(safe-area-inset-bottom,0px));background:linear-gradient(to bottom,transparent,var(--bg) 26%)}
@@ -413,7 +425,7 @@ input[type=date]::-webkit-datetime-edit{padding:0}
 (function(){
 "use strict";
 // ---------- State ----------
-const S = { articles: [], counts: {}, mode: "lokal", ready: false, tab: "dash", idx: 0, entry: "", entryKey: "", fresh: true, sheet: null, detail: null, offline: false, area: "", sortMode: false, checked: "", dgrp: "", dfilt: "", imgs: {}, pq: "", kp: false, dels: {}, dlvAll: false, dlvDraft: null, dlvF: "", dlvQ: "", dq: "", dqFresh: true, place: "laden" };
+const S = { articles: [], counts: {}, mode: "lokal", ready: false, tab: "dash", idx: 0, entry: "", entryKey: "", fresh: true, sheet: null, detail: null, offline: false, area: "", sortMode: false, checked: "", dgrp: "", dfilt: "", imgs: {}, pq: "", kp: false, dels: {}, dlvAll: false, dlvDraft: null, dlvF: "", dlvQ: "", dq: "", dqFresh: true, place: "laden", dsq: "", mvAll: false };
 const SAMPLE = [["Acai bucket", "Toppings", "Units", "Toppings"], ["Condensed milk", "Toppings", "Units", "Toppings"], ["Powdered milk", "Toppings", "Units", "Toppings"], ["Coconut flakes", "Toppings", "Kilo", "Toppings"], ["Ovomaltine muesli", "Toppings", "Units", "Toppings"], ["Keto granola", "Toppings", "Units", "Toppings"], ["Oats", "Toppings", "Kilo", "Toppings"], ["Plain granola", "Toppings", "Units", "Toppings"], ["Almonds", "Toppings", "Kilo", "Toppings"], ["Cashew nuts", "Toppings", "Kilo", "Toppings"], ["Paçoca Zero", "Toppings", "Units", "Toppings"], ["Honey", "Toppings", "Units", "Toppings"], ["Peanut butter", "Toppings", "Units", "Toppings"], ["Pistachio cream", "Toppings", "Units", "Toppings"], ["Hazelnut Choco Cream", "Toppings", "Units", "Toppings"], ["Whey protein", "Toppings", "Units", "Toppings"], ["Plant protein", "Toppings", "Units", "Toppings"], ["Collagen", "Toppings", "Units", "Toppings"], ["Chia seeds", "Toppings", "Kilo", "Toppings"], ["Flaxseed", "Toppings", "Kilo", "Toppings"], ["Sunflower seeds", "Toppings", "Kilo", "Toppings"], ["Cacao nibs", "Toppings", "Kilo", "Toppings"], ["Coco chips", "Toppings", "Units", "Toppings"], ["Matcha powder", "Toppings", "Kilo", "Toppings"], ["Strawberry puree", "Toppings", "Units", "Toppings"], ["Mango puree", "Toppings", "Units", "Toppings"], ["Yoghurt", "Toppings", "Units", "Toppings"], ["Classic", "Serving Supplies", "Package", "Supplies"], ["Works", "Serving Supplies", "Package", "Supplies"], ["Oak", "Serving Supplies", "Package", "Supplies"], ["Spoons (Package)", "Serving Supplies", "Package", "Supplies"], ["Spoons (Box)", "Serving Supplies", "Box", "Supplies"], ["Straws", "Serving Supplies", "Package", "Supplies"], ["Lids", "Serving Supplies", "Package", "Supplies"], ["Coffee cups", "Serving Supplies", "Package", "Supplies"], ["Coffee cup lids", "Serving Supplies", "Package", "Supplies"], ["Oatmeal bowls", "Serving Supplies", "Package", "Supplies"], ["Napkins", "Serving Supplies", "Package", "Supplies"], ["Paper bags", "Delivery", "Box", "Supplies"], ["Cup holders", "Delivery", "Row", "Supplies"], ["Stickers", "Delivery", "Units", "Supplies"], ["Staples", "Delivery", "Package", "Supplies"], ["Dish Soap", "Cleaning", "Units", "Supplies"], ["Bleach", "Cleaning", "Units", "Supplies"], ["Floor cleaner", "Cleaning", "Units", "Supplies"], ["Kitchen paper", "Cleaning", "Units", "Supplies"], ["Toilett cleaner", "Cleaning", "Units", "Supplies"], ["Toilett paper", "Cleaning", "Units", "Supplies"], ["Hand soap", "Cleaning", "Units", "Supplies"], ["Hand paper", "Cleaning", "Units", "Supplies"], ["Glass cleaner", "Cleaning", "Units", "Supplies"], ["Sponges", "Cleaning", "Units", "Supplies"], ["Gloves M", "Cleaning", "Units", "Supplies"], ["Desinfectant", "Cleaning", "Units", "Supplies"], ["Blue Trash bags", "Cleaning", "Roll", "Supplies"], ["Black trash bags", "Cleaning", "Roll", "Supplies"], ["Plastic Folie", "Cleaning", "Units", "Supplies"], ["Main printer paper", "Printing", "Units", "Supplies"], ["Envelopes", "Printing", "Units", "Supplies"], ["Oak Matcha Tea", "Drinks", "Units", "Other"], ["Still Water", "Drinks", "Units", "Other"], ["Sparkling Water", "Drinks", "Units", "Other"], ["CoconutWater", "Drinks", "Units", "Other"], ["Oat Milk", "Drinks", "Units", "Other"], ["Oat Barista", "Drinks", "Units", "Other"], ["Coconut Milk", "Drinks", "Units", "Other"], ["Almond Milk", "Drinks", "Units", "Other"], ["Cow Milk", "Drinks", "Units", "Other"], ["Oak Bar Chocolate Prailine", "Snacks", "Units", "Other"], ["Oak Bar Cookies and Cream", "Snacks", "Units", "Other"], ["Oak Bar Strawberry", "Snacks", "Units", "Other"], ["OakPac", "Snacks", "Units", "Other"], ["Peanut Butter 500gr", "Other", "Units", "Other"], ["Mini Keto Granola Bags", "Other", "Units", "Other"], ["Coffee Beans", "Other", "Units", "Other"], ["Matchaland cans", "Other", "Units", "Other"], ["Parrots", "Merchandise", "Units", "Merchandise"], ["Straw Bottle White", "Merchandise", "Units", "Merchandise"], ["Straw Bottle Black", "Merchandise", "Units", "Merchandise"], ["European Tour Bag", "Merchandise", "Units", "Merchandise"], ["Black Tote Bag", "Merchandise", "Units", "Merchandise"], ["European Tour T-Shirt", "Merchandise", "Units", "Merchandise"], ["Stay Cool Bottle White", "Merchandise", "Units", "Merchandise"], ["Stay Cool Bottle Black", "Merchandise", "Units", "Merchandise"], ["Stainless Bottle Green", "Merchandise", "Units", "Merchandise"], ["Stainless Bottle Purple", "Merchandise", "Units", "Merchandise"], ["Short Sleeve", "Uniforms", "Units", "Merchandise"], ["Long Sleeve", "Uniforms", "Units", "Merchandise"]];
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -1204,29 +1216,89 @@ function viewDash(){
     const o = its.filter(x=>x.st==="ok").length, l = its.filter(x=>x.st==="low").length, z = its.filter(x=>x.st==="out").length;
     return `<button class="gcard ${groupClass(g)}" data-dgrp="${esc(g)}" aria-pressed="${S.dgrp === g}">${groupArt(g)}<span class="gt"><b>${esc(g)}</b><span class="gs">${!its.length ? "Not counted yet" : its.length + " products · " + (l || z ? [l && l+" low", z && z+" out"].filter(Boolean).join(", ") : "all good")}</span>
       <span class="mix"${its.length ? "" : " hidden"}><i style="width:${o/t*100}%;background:var(--okc)"></i><i style="width:${l/t*100}%;background:var(--lowc)"></i><i style="width:${z/t*100}%;background:var(--outc)"></i></span></span></button>`; }).join("");
-  const list = S.dfilt === "order" ? null : D.items.filter(x => (S.dfilt === "exp" ? D.expMap[x.a.id] : x.q != null && (!S.dfilt || x.st === S.dfilt)) && (!S.dgrp || gOf(x.a) === S.dgrp));
-  const rowHtml = x => { const a = x.a, ex = D.expMap[a.id], col = x.st === "out" ? "var(--outc)" : x.st === "low" ? "var(--lowc)" : "var(--okc)"; return `<div class="prod">${prodPic(a)}<span class="pn"><b>${esc(a.name)}</b>${x.st === "out" ? `<span class="st out">Out</span>` : x.st === "low" ? `<span class="st low">Low</span>` : ""}</span>
-      <span class="q">${x.q != null ? fmtNum(x.q)+` <span class="muted small">${esc(a.unit||"")}</span>` : `<span class="muted small">not counted</span>`}${x.d && !x.ds && !x.ws ? `<span class="chg ${x.d > 0 ? "up" : "down"}">${fmtDiff(x.d)}</span>` : ""}</span>
-      ${(p => p.length ? `<span class="wk">${p.join(" · ")}</span>` : "")([x.ds && `<b class="dsn">+${fmtNum(x.ds)} ${LG ? "goods in" : "delivered"}</b>`, x.ws && (LG ? `<b class="whn">−${fmtNum(x.ws)} to the store</b>` : `<b class="wsn">−${fmtNum(x.ws)} thrown away</b>`), wh[a.id] != null && `<span class="whn">Warehouse ${fmtNum(wh[a.id])}</span>`, x.w != null && x.q > 0 && `${weeksTxt(x.w)} · uses about ${fmtUse(x.u)} a week`].filter(Boolean))}
-      ${x.q != null ? `<span class="lv" aria-hidden="true"><i style="width:${x.q > 0 ? Math.max(4, Math.round(x.lvl*100)) : 0}%;background:${col}"></i></span>` : ""}
-      ${ex ? `<span class="exl">${ex.d < 0 ? "Expired" : "Expires"} ${fmtDate(ex.e)}${ex.d >= 0 ? " ("+(ex.d === 0 ? "today" : "in "+ex.d+" day"+(ex.d===1?"":"s"))+")" : ""}</span>` : ""}</div>`; };
-  const ordered = S.dfilt === "order";
-  const shown = ordered ? (S.dgrp ? ord.filter(x => gOf(x.a) === S.dgrp) : ord) : list;
-  let cur = null;
-  const rows = ordered ? (shown.length ? `<div class="list">${shown.map(x => rowHtml(x)).join("")}</div>` : "") : list.map(x => { const a = x.a, ex = D.expMap[a.id]; let h = "";
-    if (gOf(a) !== cur) { h = (cur !== null ? `</div>` : "") + `<h2>${tag(a)}</h2><div class="list">`; cur = gOf(a); }
-    const col = x.st === "out" ? "var(--outc)" : x.st === "low" ? "var(--lowc)" : "var(--okc)";
-    return h + rowHtml(x); }).join("") + (cur !== null ? "</div>" : "");
   const flabel = { order: "Order soon", ok: "In stock", low: "Running low", out: "Out of stock", exp: "Expiring within 30 days" }[S.dfilt];
+  const q = normName(S.dsq || "");
   return `<div class="scroll pad stack dash">
     ${placeSw()}
     ${hero(LG ? "Warehouse stock" : "Stock overview", `${LG ? "Warehouse count" : "Count"} of ${weekday(D.c.date)}, ${fmtDate(D.c.date)} · ${counted.length} products${oc ? " · a new count is in progress" : ""}`)}
-    <div class="kpis">${kpi("k5 wide","order",ord.length,LG ? "Order from the supplier: out, low or gone within 2 weeks" : "Order soon: out, low or gone within 2 weeks")}${kpi("k1","ok",n("ok"),"In stock")}${kpi("k2","low",n("low"),"Low")}${kpi("k3","out",n("out"),"Out")}${kpi("k4","exp",Object.keys(D.expMap).length,"Expiring")}</div>
-    <div class="groups">${gcards}</div>
-    <div class="row" id="dlist"><span class="grow small muted">${S.dgrp || flabel ? "Showing "+esc([S.dgrp, flabel].filter(Boolean).join(" · "))+` (${shown.length})` : "Bar = stock compared with the highest of the last 8 counts. Weeks left come from how fast it went down between counts."}</span>${S.dgrp || S.dfilt ? `<button class="iconbtn" data-act="dclear">Show all</button>` : ""}</div>
-    ${ordered && shown.length ? `<div class="row" style="gap:8px">${LG ? "" : `<button class="btn primary grow" data-act="fillup">Deliver from warehouse</button>`}<button class="btn grow" data-act="copyorder">Copy list</button></div>` : ""}
-    ${rows || `<div class="card muted">Nothing here right now.</div>`}
+    <input type="search" id="dsq" placeholder="Find a product …" autocomplete="off" value="${esc(S.dsq || "")}" aria-label="Find a product">
+    <div class="kpis"${q ? " hidden" : ""}>${kpi("k5 wide","order",ord.length,LG ? "Order from the supplier: out, low or gone within 2 weeks" : "Order soon: out, low or gone within 2 weeks")}${kpi("k1","ok",n("ok"),"In stock")}${kpi("k2","low",n("low"),"Low")}${kpi("k3","out",n("out"),"Out")}${kpi("k4","exp",Object.keys(D.expMap).length,"Expiring")}</div>
+    <div class="groups"${q ? " hidden" : ""}>${gcards}</div>
+    <div id="dbody">${dashBody(D, ord, wh, flabel)}</div>
   </div>`;
+}
+// Search words a product can be found by: name, number, group and area.
+const dsKey = a => normName([a.name, a.nr, a.grp, a.cat, a.unit].filter(Boolean).join(" "));
+// The list part of the Dashboard. While something is typed in the search box it shows every product that matches
+// (counted or not, the tiles' filters don't apply); otherwise the list for the tile or group that is picked.
+function dashBody(D, ord, wh, flabel){
+  const LG = D.P === "lager", q = normName(S.dsq || "");
+  const rowHtml = x => { const a = x.a, ex = D.expMap[a.id], col = x.st === "out" ? "var(--outc)" : x.st === "low" ? "var(--lowc)" : "var(--okc)"; return `<button class="prod" data-mv="${esc(a.id)}">${prodPic(a)}<span class="pn"><b>${esc(a.name)}</b>${x.st === "out" ? `<span class="st out">Out</span>` : x.st === "low" ? `<span class="st low">Low</span>` : ""}</span>
+      <span class="q">${x.q != null ? fmtNum(x.q)+` <span class="muted small">${esc(a.unit||"")}</span>` : `<span class="muted small">not counted</span>`}${x.d && !x.ds && !x.ws ? `<span class="chg ${x.d > 0 ? "up" : "down"}">${fmtDiff(x.d)}</span>` : ""}</span>
+      ${(p => p.length ? `<span class="wk">${p.join(" · ")}</span>` : "")([x.ds && `<b class="dsn">+${fmtNum(x.ds)} ${LG ? "goods in" : "delivered"}</b>`, x.ws && (LG ? `<b class="whn">−${fmtNum(x.ws)} to the store</b>` : `<b class="wsn">−${fmtNum(x.ws)} thrown away</b>`), wh[a.id] != null && `<span class="whn">Warehouse ${fmtNum(wh[a.id])}</span>`, x.w != null && x.q > 0 && `${weeksTxt(x.w)} · uses about ${fmtUse(x.u)} a week`].filter(Boolean))}
+      ${x.q != null ? `<span class="lv" aria-hidden="true"><i style="width:${x.q > 0 ? Math.max(4, Math.round(x.lvl*100)) : 0}%;background:${col}"></i></span>` : ""}
+      ${ex ? `<span class="exl">${ex.d < 0 ? "Expired" : "Expires"} ${fmtDate(ex.e)}${ex.d >= 0 ? " ("+(ex.d === 0 ? "today" : "in "+ex.d+" day"+(ex.d===1?"":"s"))+")" : ""}</span>` : ""}</button>`; };
+  const grouped = list => { let cur = null;
+    return list.map(x => { const a = x.a; let h = "";
+      if (gOf(a) !== cur) { h = (cur !== null ? `</div>` : "") + `<h2>${tag(a)}</h2><div class="list">`; cur = gOf(a); }
+      return h + rowHtml(x); }).join("") + (cur !== null ? "</div>" : ""); };
+  if (q) {
+    const hits = D.items.filter(x => dsKey(x.a).includes(q));
+    return `<div class="row" id="dlist"><span class="grow small muted">${hits.length ? hits.length + " product" + (hits.length === 1 ? "" : "s") + " found. Tap one to see its movements." : ""}</span><button class="iconbtn" data-act="dsqclear">Clear</button></div>
+      ${hits.length ? grouped(hits) : `<div class="card muted">No product matches “${esc(S.dsq.trim())}”.</div>`}`;
+  }
+  const ordered = S.dfilt === "order";
+  const list = ordered ? null : D.items.filter(x => (S.dfilt === "exp" ? D.expMap[x.a.id] : x.q != null && (!S.dfilt || x.st === S.dfilt)) && (!S.dgrp || gOf(x.a) === S.dgrp));
+  const shown = ordered ? (S.dgrp ? ord.filter(x => gOf(x.a) === S.dgrp) : ord) : list;
+  const rows = ordered ? (shown.length ? `<div class="list">${shown.map(x => rowHtml(x)).join("")}</div>` : "") : grouped(list);
+  return `<div class="row" id="dlist"><span class="grow small muted">${S.dgrp || flabel ? "Showing "+esc([S.dgrp, flabel].filter(Boolean).join(" · "))+` (${shown.length})` : "Bar = stock compared with the highest of the last 8 counts. Weeks left come from how fast it went down between counts. Tap a product to see its movements."}</span>${S.dgrp || S.dfilt ? `<button class="iconbtn" data-act="dclear">Show all</button>` : ""}</div>
+    ${ordered && shown.length ? `<div class="row" style="gap:8px">${LG ? "" : `<button class="btn primary grow" data-act="fillup">Deliver from warehouse</button>`}<button class="btn grow" data-act="copyorder">Copy list</button></div>` : ""}
+    ${rows || `<div class="card muted">Nothing here right now.</div>`}`;
+}
+// Dashboard search: only the list part is drawn again, so the box keeps the focus and the keyboard stays open.
+function applyDsq(){
+  const D = dashData(); if (!D) return;
+  const q = !!normName(S.dsq || "");
+  document.querySelectorAll("#main .dash .kpis, #main .dash .groups").forEach(el => el.hidden = q);
+  if (!S.dfilt && !S.dgrp) document.querySelectorAll("#main .dash [aria-pressed]").forEach(b => { if (b.dataset.dfilt != null || b.dataset.dgrp != null) b.setAttribute("aria-pressed", "false"); });
+  const box = $("#dbody"); if (box) box.innerHTML = dashBody(D, S.orderList || [], D.P === "lager" ? {} : whStock(), "");
+}
+
+// ---------- Movements of one product (tap a product on the Dashboard) ----------
+// Everything that changed the stock of one product at the place shown (store or warehouse), newest first:
+// counts (with what was used since the count before), deliveries, goods in and thrown away.
+function movesOf(id, P = S.place){
+  const L = P === "lager", ev = [];
+  const cs = countsList(P).filter(c => c.qty[id] != null);
+  cs.forEach((c, i) => { const prev = cs.slice(i + 1).find(x => x.status === "abgeschlossen");
+    const used = prev && c.status === "abgeschlossen" ? usedBetween(id, prev, c) : null;
+    ev.push({ t: countedAt(c, id), type: "count", c, v: c.qty[id], used, diff: prev ? r3(c.qty[id] - prev.qty[id]) : null }); });
+  movesList().filter(d => d.art === id && FLOW[P].includes(kindOf(d))).forEach(d => {
+    const k = kindOf(d), inn = k === FLOW[P][0];
+    ev.push({ t: d.at, type: k, d, v: d.qty, inn,
+      label: k === "w" ? "Thrown away" : k === "in" ? "Goods in" : L ? "To the store" : "Delivered" }); });
+  return ev.sort((a, b) => b.t - a.t);
+}
+function mvSheetHtml(id){
+  const a = S.articles.find(x => x.id === id); if (!a) return "";
+  const P = S.place, L = P === "lager", u = esc(a.unit || "");
+  const D = dashData(P), x = D && D.items.find(i => i.a.id === id), wh = L ? null : whStock()[id];
+  const ev = movesOf(id, P), shown = S.mvAll ? ev : ev.slice(0, 30);
+  const day = ms => { const d = new Date(ms), iso = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); return weekday(iso) + ", " + fmtDate(iso); };
+  const sum = [x && x.q != null ? `<span>Now ${fmtNum(x.q)} ${u}</span>` : `<span>Not counted yet${L ? " in the warehouse" : ""}</span>`,
+    x && x.u ? `<span>Uses about ${fmtUse(x.u)} a week</span>` : "", x && x.w != null && x.q > 0 ? `<span>${weeksTxt(x.w)}</span>` : "",
+    wh != null ? `<span class="whn">Warehouse ${fmtNum(wh)}</span>` : ""].filter(Boolean).join("");
+  const row = e => {
+    if (e.type === "count") { const c = e.c, open = c.status === "offen";
+      const sub = [weekday(c.date) + ", " + fmtDate(c.date), open ? "in progress" : "",
+        e.used ? "used " + fmtNum(e.used.u) + " since the count before" + (e.used.w ? " (" + fmtNum(e.used.w) + " of it thrown away)" : "") : e.diff ? fmtDiff(e.diff) + " since the count before" : ""].filter(Boolean).join(" · ");
+      return `<div class="item mvr"><span class="mvd cnt" aria-hidden="true"></span><span class="t"><b>${L ? "Warehouse count" : "Counted"}</b><span class="muted small">${esc(sub)}</span></span><span class="v">${fmtNum(e.v)} <span class="muted small">${u}</span></span></div>`; }
+    const d = e.d, sub = [day(d.at), e.type === "w" ? WHY[d.why] || "Other" : "", d.late ? "added after the count" : ""].filter(Boolean).join(" · ");
+    return `<div class="item mvr"><span class="mvd ${e.inn ? "in" : "out"}" aria-hidden="true"></span><span class="t"><b>${e.label}</b><span class="muted small">${esc(sub)}</span></span><span class="v ${e.inn ? "in" : "out"}">${e.inn ? "+" : "−"}${fmtNum(e.v)} <span class="muted small">${u}</span></span></div>`; };
+  return `<div class="pad stack" style="gap:10px"><div class="ahead">${prodPic(a, "lg")}<span class="t stack" style="gap:2px"><h1 style="margin:0">${esc(a.name)}</h1><span class="muted small">${esc([L ? "Warehouse" : "Store", a.unit, areaLabel(a)].filter(Boolean).join(" · "))}</span></span></div>
+      <div class="mvsum">${sum}</div></div>
+    <div class="scroll pad"><h2 style="margin-top:0">Movements</h2>${ev.length ? `<div class="list" id="mvlist">${shown.map(row).join("")}</div>${ev.length > shown.length ? `<button class="btn" style="width:100%;margin-top:10px" data-act="mvall">Show all ${ev.length}</button>` : ""}` : `<div class="card muted">No counts or deliveries for this product yet.</div>`}</div>
+    <div class="pad"><button class="btn" style="width:100%" data-act="close">Close</button></div>`;
 }
 
 // ---------- Shared storage for the website version: a Google Sheet behind a password ----------
@@ -1662,6 +1734,8 @@ function renderSheet(){
       <button class="btn" data-act="dlfile">Download</button><button class="btn" data-act="close">Close</button></div>`;
   } else if (name === "text") {
     html = `<div class="pad stack"><h1>Order list</h1><textarea readonly id="txtOut">${esc(arg)}</textarea><p class="muted small" style="margin:0">Select the text and copy it.</p><button class="btn" data-act="close">Close</button></div>`;
+  } else if (name === "mv") {
+    html = mvSheetHtml(arg); if (!html) { S.sheet = null; return renderSheet(); }
   } else if (name === "confirm") {
     html = `<div class="pad stack"><h1>${esc(arg.title)}</h1><p style="margin:0">${esc(arg.text)}</p>
       <button class="btn danger big" data-act="confirmyes">${esc(arg.yes)}</button><button class="btn" data-act="close">Cancel</button></div>`;
@@ -1710,8 +1784,9 @@ document.addEventListener("click", e => {
   if (t.dataset.dlvf != null) { S.dlvF = t.dataset.dlvf; return render(); }
   if (t.dataset.place) return setPlace(t.dataset.place);
   if (t.dataset.why) { if (S.dlvDraft) { S.dlvDraft.why = t.dataset.why; saveDraft(); } return render(); }
-  if (t.dataset.dgrp != null) { S.dgrp = S.dgrp === t.dataset.dgrp ? "" : t.dataset.dgrp; render(); return S.dgrp && showDashList(); }
-  if (t.dataset.dfilt != null) { S.dfilt = S.dfilt === t.dataset.dfilt ? "" : t.dataset.dfilt; render(); return S.dfilt && showDashList(); }
+  if (t.dataset.mv) { S.mvAll = false; return openSheet("mv", t.dataset.mv); }
+  if (t.dataset.dgrp != null) { S.dsq = ""; S.dgrp = S.dgrp === t.dataset.dgrp ? "" : t.dataset.dgrp; render(); return S.dgrp && showDashList(); }
+  if (t.dataset.dfilt != null) { S.dsq = ""; S.dfilt = S.dfilt === t.dataset.dfilt ? "" : t.dataset.dfilt; render(); return S.dfilt && showDashList(); }
   const act = t.dataset.act, id = t.dataset.id;
   switch (act) {
     case "start": return startCount();
@@ -1762,6 +1837,8 @@ document.addEventListener("click", e => {
     case "backup": return exportBackup();
     case "exporttpl": return exportTemplate(t.dataset.mk);
     case "dclear": S.dgrp = ""; S.dfilt = ""; return render();
+    case "dsqclear": S.dsq = ""; return render();
+    case "mvall": S.mvAll = true; return renderSheet();
     case "sharefile": { const f = S.sheet.arg.file; navigator.share({ files: [f], title: f.name }).then(() => closeSheet(), () => {}); return; }
     case "dlfile": { const f = S.sheet.arg.file; closeSheet(); return downloadBlob(f, f.name); }
     case "copyorder": return copyOrder(S.orderList || []);
@@ -1781,6 +1858,7 @@ document.addEventListener("change", async e => {
   if (c) { const arts = countArts(); const i = arts.findIndex(a => c.qty[a.id] == null); goTo(i >= 0 ? i : 0); } else render();
 });
 document.addEventListener("input", e => { if (e.target.id === "pq") { S.pq = e.target.value; applyPq(); }
+  if (e.target.id === "dsq") { if (!S.dsq && (S.dfilt || S.dgrp)) { S.dfilt = ""; S.dgrp = ""; } S.dsq = e.target.value; applyDsq(); }
   if (e.target.id === "dlq") { S.dlvQ = e.target.value; filterRows("#dlist2", S.dlvQ, "#dlqEmpty"); } });
 // After tapping a dashboard tile, bring the filtered list into view if it starts far down the screen.
 function showDashList(){ const el = $("#dlist"); if (el && el.getBoundingClientRect().top > window.innerHeight * 0.55) el.scrollIntoView({ behavior: "smooth", block: "start" }); }
@@ -1797,7 +1875,7 @@ const _render = render; render = function(){ _render(); renderQty(); if (S.ready
 // Start screen of the website (purple with the app icon): disappears as soon as the app has something to show.
 function hideSplash(){ if (window.splashReady) return window.splashReady(); const sp = document.getElementById("splash"); if (!sp || sp.classList.contains("gone")) return; sp.classList.add("gone"); setTimeout(() => sp.remove(), 400); }
 // New version: the website looks now and then whether a newer app was uploaded, and offers to switch.
-const APP_BUILD = "2026-12-11-317a54e8";
+const APP_BUILD = "2026-12-15-6f4ffa3e";
 const Upd = { last: 0, shown: false,
   async check(force){
     if (APP_BUILD === "dev" || this.shown || window.claude || location.protocol !== "https:") return;

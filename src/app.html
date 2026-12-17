@@ -551,7 +551,9 @@ const Store = {
     }, () => { gotC = true; S.offline = true; done(); });
   },
   saveLocal(){ try { localStorage.setItem(LS_KEY, JSON.stringify({articles:S.articles, counts:S.counts, dels:S.dels || {}})); } catch(e) { toast("Could not save"); }
-    try { localStorage.setItem("sc-imgs", JSON.stringify(S.imgs || {})); } catch(e) {} },
+    // Photos are big: only write them again when one was added, changed or removed (not on every counted product).
+    const im = S.imgs || {}, isig = imgSig(im);
+    if (isig !== this.imgSig) { try { localStorage.setItem("sc-imgs", JSON.stringify(im)); this.imgSig = isig; } catch(e) {} } },
   loadImgs(){ try { S.imgs = JSON.parse(localStorage.getItem("sc-imgs") || "{}"); } catch(e) { S.imgs = {}; } },
   saveImg(id, src){
     if (S.mode === "sheet") { this.saveLocal(); return Sync.put("img:"+id, src ? { src } : null); }
@@ -859,9 +861,17 @@ $("#fileInput").addEventListener("change", async e => {
   } catch(err) { toast("Datei konnte nicht gelesen werden"); }
 });
 
+// A short fingerprint of the photos (id, size, end of the data) instead of comparing megabytes of picture data.
+const imgSig = im => Object.keys(im).sort().map(k => k + ":" + (im[k] || "").length + (im[k] || "").slice(-24)).join("|");
 // ---------- Counting logic ----------
+let starting = false;
 async function startCount(){
-  if (S.mode === "sheet" && !openCount()) { try { await Promise.race([Sync.pull(), new Promise(r => setTimeout(r, 4000))]); } catch(e) {} }
+  if (starting) return;
+  // Look once more for a count another phone already started, but show at once that the tap worked and wait 1.5 s at most
+  // (a second count of the same day is merged into the first one anyway).
+  if (S.mode === "sheet" && !openCount()) { starting = true;
+    document.querySelectorAll('[data-act="start"]').forEach(b => { b.disabled = true; b.textContent = "Starting …"; });
+    try { await Promise.race([Sync.pull(), new Promise(r => setTimeout(r, 1500))]); } catch(e) {} finally { starting = false; } }
   let c = openCount();
   if (!c) {
     const id = today() + "-" + uid();
@@ -1332,7 +1342,7 @@ const Sync = {
     const mv = k => k.startsWith("del:") || k.startsWith("wst:") || k.startsWith("lin:");
     Object.keys(data).forEach(k => { if (mv(k) && data[k] && data[k].art) dels[k.slice(4)] = k[0] === "w" ? { ...data[k], k: "w" } : k[0] === "l" ? { ...data[k], k: "in" } : data[k]; });
     Object.keys(this.pending).forEach(k => { if (!mv(k)) return; const id = k.slice(4); if (this.pending[k]) dels[id] = this.pending[k]; else delete dels[id]; });
-    const sig = JSON.stringify([arts, counts, imgs, dels]);
+    const sig = JSON.stringify([arts, counts, imgSig(imgs), dels]); // photos only by a short fingerprint: they are big
     const wasOff = S.offline; if (S.offline) S.offline = false;
     if (sig === this.sig && !this.local && !push.size && !gone.length) return wasOff ? softRender() : undefined;
     this.sig = sig; this.local = false; S.articles = arts.map(x => ({ ...x })); S.counts = JSON.parse(JSON.stringify(counts)); S.imgs = imgs; S.dels = JSON.parse(JSON.stringify(dels));

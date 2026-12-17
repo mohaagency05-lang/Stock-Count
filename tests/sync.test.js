@@ -69,5 +69,16 @@ async function twoPhones(b){
     ok('warehouse: deleted count is gone from the sheet', !('lcount:' + lid in store) && !('count:' + lid in store));
     await A.context().close(); await B.context().close(); }
 
+  { // Start count with a slow sheet: the button answers at once and the keypad opens after 1.5 s at most
+    const store = {}; const d = L.seed(); store.artikel = { items: d.articles };
+    const P = await L.phone(b, { store, html: L.page({ sync: true }), name: 'slow' });
+    await P.route('**script.google.com**', async r => { await new Promise(x => setTimeout(x, 3000)); r.fallback(); });
+    await L.open(P, { login: true }); await P.waitForTimeout(3500); await P.click('[data-tab="count"]');
+    const t = Date.now(); await P.click('#main [data-act="start"]');
+    ok('slow sheet: Start button shows "Starting …" right away', /Starting/.test(await P.locator('#main [data-act="start"]').textContent()));
+    await P.waitForSelector('.keys', { timeout: 5000 }); const ms = Date.now() - t;
+    ok('slow sheet: keypad opens within 2.5 s (' + ms + ' ms)', ms < 2500);
+    await P.context().close(); }
+
   await L.done(b);
 })();

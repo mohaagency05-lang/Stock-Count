@@ -435,6 +435,22 @@ th{text-transform:none;letter-spacing:0}
 .dlvbar .btn{box-shadow:0 6px 18px -10px rgba(0,0,0,.35)}
 nav.tabs button,nav.tabs button[aria-current="page"]{font-weight:400}
 nav.tabs button[aria-current="page"]{font-weight:700}
+/* ---- Motion: press, tab highlight, growing sheets, slides, undo ---- */
+#app{overflow-x:clip}
+button,label.btn{transition:transform .14s cubic-bezier(.2,.8,.2,1),background-color .15s ease}
+button:not(:disabled):active,label.btn:active{transform:scale(.96)}
+.item:not(:disabled):active,button.prod:not(:disabled):active,.fc-row:not(:disabled):active,.dl-row button:active{transform:scale(.985)}
+.keys button:not(:disabled):active{transform:scale(.94)}
+nav.tabs .tind{position:absolute;left:0;top:0;border-radius:99px;background:var(--accent-soft);pointer-events:none;opacity:0}
+nav.tabs .tind.on{opacity:1}
+nav.tabs .tind.anim{transition:transform .32s cubic-bezier(.2,.8,.2,1),width .32s cubic-bezier(.2,.8,.2,1)}
+nav.tabs button{position:relative;z-index:1}
+nav.tabs.hasind button[aria-current="page"] .ti{background:transparent}
+.toast.act{pointer-events:auto;display:flex;white-space:nowrap;align-items:center;gap:14px;padding:8px 8px 8px 18px}
+.toast.act button{border:0;border-radius:10px;background:var(--accent-soft);color:var(--accent);font:inherit;font-weight:700;padding:8px 14px}
+@keyframes cameback{0%{opacity:0;transform:scale(.94)}35%{opacity:1;transform:scale(1.015);background:var(--accent-soft)}70%{transform:none;background:var(--accent-soft)}100%{transform:none}}
+.cameback{animation:cameback .9s cubic-bezier(.2,.8,.2,1)}
+@media (prefers-reduced-motion: reduce){button:active,label.btn:active,.item:active,button.prod:active,.keys button:active{transform:none!important}.cameback{animation:none}}
 </style>
 
 <div id="app">
@@ -944,7 +960,9 @@ function lastQty(artId, beforeCount){
 }
 function goTo(i){
   const arts = countArts(); if (!arts.length) return render();
-  S.idx = Math.max(0, Math.min(arts.length-1, i));
+  const ni = Math.max(0, Math.min(arts.length-1, i));
+  if (S.tab === "count" && S.kp && ni !== S.idx) S.anim = { slide: Math.sign(ni - S.idx), sel: ".article", dist: 36 };
+  S.idx = ni;
   const c = openCount(); const v = c ? c.qty[arts[S.idx].id] : null;
   S.entry = v != null ? fmtNum(v) : ""; S.fresh = true; S.entryKey = c ? c.id+"|"+arts[S.idx].id : ""; render();
 }
@@ -999,7 +1017,39 @@ function applyBig(){ let on = false; try { on = localStorage.getItem(BIG_KEY) ==
 applyBig();
 // ---------- UI helpers ----------
 let toastT;
-function toast(msg){ let t = $(".toast"); if (!t) { t = document.createElement("div"); t.className = "toast"; t.setAttribute("role","status"); document.body.appendChild(t); } t.textContent = msg; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(()=> t.hidden = true, 2600); }
+// toast("Saved") or toast("Count deleted", { label: "Undo", run }) – with an action it stays 5 s and the button can be tapped.
+function toast(msg, act){ let t = $(".toast"); if (!t) { t = document.createElement("div"); t.className = "toast"; t.setAttribute("role","status"); document.body.appendChild(t); }
+  t.textContent = msg; t.classList.toggle("act", !!act); t.hidden = false; clearTimeout(toastT);
+  if (act) { const b = document.createElement("button"); b.type = "button"; b.textContent = act.label; b.addEventListener("click", e => { e.stopPropagation(); clearTimeout(toastT); t.hidden = true; t.classList.remove("act"); act.run(); }); t.appendChild(b); }
+  toastT = setTimeout(()=> { t.hidden = true; t.classList.remove("act"); }, act ? 5000 : 2600); }
+// ---------- Motion ----------
+const RM = () => window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+const EASE = "cubic-bezier(.2,.8,.2,1)";
+// Where the last tap was (a list row or card), so a sheet or a count's details can grow out of it.
+let lastTap = null;
+document.addEventListener("click", e => { const el = e.target.closest && e.target.closest("button.item,button.prod,.gcard,.kpi,.fc-row"); if (el) lastTap = { r: el.getBoundingClientRect(), t: Date.now() }; }, true);
+const tapRect = () => lastTap && Date.now() - lastTap.t < 600 ? lastTap.r : null;
+// Slide a view in: dir 1 = forward (comes from the right), -1 = back (from the left).
+function slideIn(el, dir, dist = 44){ if (!el || !dir || RM() || !el.animate) return;
+  el.animate([{ transform: `translateX(${dir * dist}px)`, opacity: .3 }, { transform: "none", opacity: 1 }], { duration: 240, easing: EASE }); }
+// Grow an element out of the rectangle that was tapped (it stays where it is, only its visible part opens up).
+function growFrom(el, from, round = "22px 22px 0 0"){ if (!el || !from || RM() || !el.animate) return false;
+  const r = el.getBoundingClientRect(); if (!r.width || !r.height) return false;
+  const dy = Math.max(-r.top, from.top - r.top), top = 0, left = Math.max(0, from.left - r.left), right = Math.max(0, r.right - from.right), bottom = Math.max(0, r.height - from.height);
+  el.animate([{ transform: `translateY(${dy}px)`, clipPath: `inset(${top}px ${right}px ${bottom}px ${left}px round 16px)` },
+              { transform: "none", clipPath: `inset(0px 0px 0px 0px round ${round})` }], { duration: 320, easing: EASE });
+  return true; }
+// The highlight behind the current tab slides to the new tab.
+function placeTind(){ const nav = $("#tabs"); if (!nav) return; let ind = nav.querySelector(".tind");
+  if (!ind) { ind = document.createElement("span"); ind.className = "tind"; ind.setAttribute("aria-hidden", "true"); nav.prepend(ind); nav.classList.add("hasind"); }
+  const cur = nav.querySelector('button[aria-current="page"] .ti'); if (!cur || !nav.offsetWidth) { ind.classList.remove("on"); return; }
+  const n = nav.getBoundingClientRect(), r = cur.getBoundingClientRect();
+  const was = ind.classList.contains("on"); ind.classList.toggle("anim", was && !RM());
+  ind.style.width = r.width + "px"; ind.style.height = r.height + "px"; ind.style.transform = `translate(${r.left - n.left}px, ${r.top - n.top}px)`; ind.classList.add("on"); }
+window.addEventListener("resize", () => { const i = $("#tabs .tind"); if (i) i.classList.remove("on"); placeTind(); });
+// After an undo: show the restored row coming back.
+function showCameBack(sel){ const el = document.querySelector(sel); if (!el) return; el.scrollIntoView({ block: "center", behavior: RM() ? "auto" : "smooth" });
+  el.classList.remove("cameback"); void el.offsetWidth; el.classList.add("cameback"); el.addEventListener("animationend", () => el.classList.remove("cameback"), { once: true }); }
 function openSheet(name, arg){ S.sheet = {name, arg}; renderSheet(); }
 function closeSheet(){ S.sheet = null; renderSheet(); }
 
@@ -1023,6 +1073,10 @@ function render(){
   if (S.tab === "articles") applyPq();
   if (S.tab === "dlv" && S.dlvDraft) filterRows("#dlist2", S.dlvQ, "#dlqEmpty");
   renderSheet();
+  placeTind();
+  if (S.anim) { const a = S.anim; S.anim = null; const el = m.firstElementChild;
+    if (a.grow) { if (!growFrom(el, a.grow, "0px")) slideIn(el, 1); } else if (a.slide) slideIn(a.sel ? m.querySelector(a.sel) : el, a.slide, a.dist); }
+  if (S.cameBack) { const sel = S.cameBack; S.cameBack = null; requestAnimationFrame(() => showCameBack(sel)); }
 }
 const Hdr = { view: "" };
 document.addEventListener("gesturestart", e => e.preventDefault());
@@ -1030,6 +1084,7 @@ document.addEventListener("touchmove", e => { if (e.touches.length > 1) e.preven
 const TABS = ["count", "dlv", "dash", "history", "articles"];
 const TITLES = { count: "Count", dlv: "Deliveries", dash: "Dashboard", history: "History", articles: "Products" };
 function goTab(tab, dir){
+  if (dir === undefined) { const i = TABS.indexOf(S.tab), j = TABS.indexOf(tab); dir = i < 0 || j < 0 ? 0 : Math.sign(j - i); }
   if (S.tab === "count") commitEntry();
   S.tab = tab; S.detail = null;
   if (tab === "count" && openCount()) goTo(S.idx); else render();
@@ -1700,6 +1755,7 @@ const dqHtml = (a, lead, btns) => `<div class="pad stack scroll" style="gap:10px
       <div class="navrow">${btns}</div></div>`;
 function renderSheet(){
   let bg = $(".sheet-bg"); document.body.classList.toggle("sheet-open", !!S.sheet); if (!S.sheet) { if (bg) bg.remove(); return; }
+  const fresh = !bg;
   if (!bg) { bg = document.createElement("div"); bg.className = "sheet-bg"; document.body.appendChild(bg); bg.addEventListener("click", e => { if (e.target === bg) closeSheet(); }); }
   const {name, arg} = S.sheet; let html = "";
   if (name === "search") {
@@ -1779,6 +1835,9 @@ function renderSheet(){
       <button class="btn danger big" data-act="confirmyes">${esc(arg.yes)}</button><button class="btn" data-act="close">Cancel</button></div>`;
   }
   bg.innerHTML = `<div class="sheet${name === "dq" || name === "fdq" ? " kps" : ""}" role="dialog" aria-modal="true">${html}</div>`;
+  if (fresh && !RM() && bg.animate) { bg.animate([{ backgroundColor: "rgba(0,0,0,0)" }, { backgroundColor: getComputedStyle(bg).backgroundColor }], { duration: 220, easing: "ease-out" });
+    const from = (name === "mv" || name === "edit") ? tapRect() : null; lastTap = null;
+    if (!growFrom(bg.firstElementChild, from)) bg.firstElementChild.animate([{ transform: "translateY(24px)", opacity: .4 }, { transform: "none", opacity: 1 }], { duration: 240, easing: EASE }); }
   if (name === "search") { const q = $("#q"); q.addEventListener("input", renderResults); renderResults(); setTimeout(()=>q.focus(), 50); }
   if (name === "dq" || name === "fdq") renderDq();
   if (name === "exp" || name === "note") { $("#extraForm").addEventListener("submit", e => { e.preventDefault(); setExtra(name, $("#f_extra").value.trim()); }); setTimeout(()=>{ const f = $("#f_extra"); if (!f) return; f.focus(); if (name === "exp" && f.showPicker) { try { f.showPicker(); } catch(e) {} } }, 50); }
@@ -1811,11 +1870,11 @@ document.addEventListener("click", e => {
   const t = e.target.closest("button"); if (!t) return;
   if (t.dataset.tab) {
     // Tapping the tab you are on: back to the top (or back to the list from a count's details).
-    if (t.dataset.tab === S.tab) { if (S.tab === "history" && S.detail) { S.detail = null; return render(); } return window.scrollTo({ top: 0, behavior: "smooth" }); }
+    if (t.dataset.tab === S.tab) { if (S.tab === "history" && S.detail) { S.detail = null; S.anim = { slide: -1 }; return render(); } return window.scrollTo({ top: 0, behavior: "smooth" }); }
     return goTab(t.dataset.tab); }
   if (t.dataset.key) return key(t.dataset.key);
   if (t.dataset.jump != null) { closeSheet(); let i = countArts().findIndex(a => a.id === t.dataset.jump); if (i < 0) { S.area = ""; i = countArts().findIndex(a => a.id === t.dataset.jump); } return goTo(i); }
-  if (t.dataset.open) { S.detail = t.dataset.open; return render(); }
+  if (t.dataset.open) { S.detail = t.dataset.open; S.anim = { grow: tapRect() }; return render(); }
   if (t.dataset.edit) return openSheet("edit", t.dataset.edit);
   if (t.dataset.dkey) return dkey(t.dataset.dkey);
   if (t.dataset.dqa) { const q = S.dlvDraft && S.dlvDraft.items[t.dataset.dqa]; S.dq = q != null ? fmtNum(q) : ""; S.dqFresh = true; return openSheet("dq", t.dataset.dqa); }
@@ -1867,9 +1926,10 @@ document.addEventListener("click", e => {
     case "pick": importMode = t.dataset.mode; return $("#fileInput").click();
     case "sample": S.articles = SAMPLE.map(([name,cat,unit,grp], i) => ({ id: "o"+String(i).padStart(3,"0"), name, grp, cat, unit, nr:"" })); Store.saveArticles(); return render();
     case "add": return openSheet("edit", "");
-    case "delart": return openSheet("confirm", { title:"Delete product?", text:"The product is removed from the list. Old counts stay saved.", yes:"Delete", run:()=>{ S.articles = S.articles.filter(a=>a.id!==id); Store.saveArticles(); } });
+    case "delart": return openSheet("confirm", { title:"Delete product?", text:"The product is removed from the list. Old counts stay saved.", yes:"Delete", run:()=>{ const i = S.articles.findIndex(a=>a.id===id), a0 = S.articles[i]; S.articles = S.articles.filter(a=>a.id!==id); Store.saveArticles();
+      if (a0) toast("Product deleted", { label: "Undo", run: () => { if (S.articles.some(a=>a.id===a0.id)) return; S.articles.splice(Math.min(i, S.articles.length), 0, a0); Store.saveArticles(); S.tab = "articles"; S.cameBack = `[data-edit="${CSS.escape(a0.id)}"]`; render(); } }); } });
     case "confirmyes": { const r = S.sheet.arg.run; closeSheet(); r(); return render(); }
-    case "back": S.detail = null; return render();
+    case "back": S.detail = null; S.anim = { slide: -1 }; return render();
     case "export": return exportCount(S.counts[id]);
     case "exportall": return exportAll();
     case "backup": return exportBackup();
@@ -1883,7 +1943,8 @@ document.addEventListener("click", e => {
     case "orderall": S.orderAll = !S.orderAll; return render();
     case "delphoto": setPhoto(id, null); return openSheet("edit", id);
     case "reopen": S.counts[id].status = "offen"; delete S.counts[id].closed; touch(S.counts[id], "s"); Store.saveCount(S.counts[id], 0); S.tab = "count"; S.detail = null; return startCount();
-    case "delcount": return openSheet("confirm", { title:"Delete stock count?", text:"The count of "+fmtDate(S.counts[id].date)+" will be deleted for good.", yes:"Delete for good", run:()=>{ const c0 = S.counts[id]; delete S.counts[id]; Store.deleteCount(id, c0); S.detail = null; } });
+    case "delcount": return openSheet("confirm", { title:"Delete stock count?", text:"The count of "+fmtDate(S.counts[id].date)+" will be deleted for good.", yes:"Delete for good", run:()=>{ const c0 = S.counts[id]; delete S.counts[id]; Store.deleteCount(id, c0); S.detail = null;
+      if (c0) toast("Count deleted", { label: "Undo", run: () => { if (S.counts[c0.id]) return; S.counts[c0.id] = c0; Store.saveCount(c0, 0); S.tab = "history"; S.detail = null; S.place = placeOf(c0); S.cameBack = `[data-open="${CSS.escape(c0.id)}"]`; render(); } }); } });
   }
 });
 document.addEventListener("change", async e => {
@@ -1913,7 +1974,7 @@ const _render = render; render = function(){ _render(); renderQty(); if (S.ready
 // Start screen of the website (purple with the app icon): disappears as soon as the app has something to show.
 function hideSplash(){ if (window.splashReady) return window.splashReady(); const sp = document.getElementById("splash"); if (!sp || sp.classList.contains("gone")) return; sp.classList.add("gone"); setTimeout(() => sp.remove(), 400); }
 // New version: the website looks now and then whether a newer app was uploaded, and offers to switch.
-const APP_BUILD = "2026-12-17-28ea2a36";
+const APP_BUILD = "2026-12-17-c4c8e8c4";
 const Upd = { last: 0, shown: false,
   async check(force){
     if (APP_BUILD === "dev" || this.shown || window.claude || location.protocol !== "https:") return;
